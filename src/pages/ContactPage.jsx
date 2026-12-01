@@ -3,7 +3,6 @@ import { colors } from "../theme/colors";
 import { useSEO } from "../utils/useSEO";
 import whatsappIcon from "../assets/icons/whatsapp.png";
 import rwandaFlag from "../assets/flags/rwanda.png";
-import southSudanFlag from "../assets/flags/south-sudan.png";
 import phoneIcon from "../assets/icons/phone.png";
 import locationIcon from "../assets/icons/location.png";
 import emailIcon from "../assets/icons/email.png";
@@ -374,7 +373,7 @@ export const ContactPage = () => {
                 </label>
                 <textarea
                   id="message"
-                  placeholder="Tell us about your dream East African experience..."
+                  placeholder="Tell us your dates, where you want to go and how many people are travelling..."
                   rows={4}
                   value={form.message}
                   onChange={(e) => handleChange("message", e.target.value)}

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import PropTypes from "prop-types";
 import { useSEO } from "../utils/useSEO";
 import { colors } from "../theme/colors";
@@ -9,8 +9,10 @@ import {
   IconCopy,
 } from "@tabler/icons-react";
 import { SERVICES_LIST, SERVICES_COPY, PROMISE_CARDS } from "../api/datasets/servicesdata";
+import { fetchListings } from "../api/APIHandler";
 import PageHeader from "../components/PageHeader";
 import ServiceCard from "../components/ServiceCard";
+import { BookingModal } from "../components/BookingModal";
 import { trackEvent } from "../utils/analytics";
 
 // ─── Keyframe injection ───────────────────────────────────────────────────────
@@ -134,6 +136,38 @@ const STYLES = `
     font-family: inherit;
     transition: background 0.2s, transform 0.15s;
   }
+
+  @keyframes skelPulse { 0%,100% { opacity: 0.5 } 50% { opacity: 1 } }
+  .hotel-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 700px) {
+    .hotel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1000px) {
+    .hotel-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .hotel-skel {
+    background: ${colors.sand};
+    border-radius: 8px;
+    animation: skelPulse 1.3s ease-in-out infinite;
+  }
+  .hotel-book {
+    width: 100%;
+    min-height: 46px;
+    border: none;
+    border-radius: 10px;
+    background: ${colors.jungle};
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 16px;
+  }
+  .hotel-book:hover { background: ${colors.brand}; }
 `;
 
 if (typeof document !== "undefined" && !document.getElementById("services-styles")) {
@@ -270,7 +304,7 @@ const ContactSection = ({ copy, prefillService }) => {
               onClick={() =>
                 trackEvent(
                   "Lead",
-                  `Whatsapp Contact ${trip.title}`,
+                  `Whatsapp Contact ${prefillService || "Services"}`,
                   "Services Page"
                 )
               }
@@ -302,7 +336,7 @@ const ContactSection = ({ copy, prefillService }) => {
         <div style={{ display: "none", flexDirection: "column", gap: 12 }} className="lg:flex">
           {PROMISE_CARDS.map((card) => (
             <div
-              key={card.id}
+              key={card.title}
               style={{
                 background: colors.cream,
                 padding: "16px",
@@ -314,7 +348,7 @@ const ContactSection = ({ copy, prefillService }) => {
                 {card.title}
               </h3>
               <p style={{ color: colors.textMuted, fontSize: 14, lineHeight: 1.5 }}>
-                {card.description}
+                {card.body}
               </p>
             </div>
           ))}
@@ -329,12 +363,101 @@ ContactSection.propTypes = {
   prefillService: PropTypes.string,
 };
 
-// Improved color definitions for better contrast
-const improvedColors = {
-  ...colors,
-  textMuted: "#4a5568", // Darker gray for better readability
-  brand: "#2d3748", // Darker blue-gray for better contrast
-  gold: "#d69e2e", // Slightly more saturated gold
+// ─── Stays from the admin listing library ─────────────────────────────────────
+
+const PLACEHOLDER = "/images/img_placeholder.png";
+
+const HotelSkeleton = () => (
+  <div
+    style={{
+      background: "#fff",
+      border: `1px solid ${colors.sand}`,
+      borderRadius: 16,
+      overflow: "hidden",
+    }}
+  >
+    <div className="hotel-skel" style={{ height: 180, borderRadius: 0 }} />
+    <div style={{ padding: 18 }}>
+      <div className="hotel-skel" style={{ height: 12, width: "35%", marginBottom: 12 }} />
+      <div className="hotel-skel" style={{ height: 20, width: "75%", marginBottom: 10 }} />
+      <div className="hotel-skel" style={{ height: 12, width: "100%", marginBottom: 8 }} />
+      <div className="hotel-skel" style={{ height: 12, width: "60%" }} />
+      <div className="hotel-skel" style={{ height: 46, marginTop: 20, borderRadius: 10 }} />
+    </div>
+  </div>
+);
+
+const HotelCard = ({ hotel, onBook }) => {
+  const gallery = Array.isArray(hotel.gallery) ? hotel.gallery : [];
+  const cover = hotel.image || gallery[0] || PLACEHOLDER;
+
+  return (
+    <article
+      style={{
+        background: "#fff",
+        border: `1px solid ${colors.sand}`,
+        borderRadius: 16,
+        overflow: "hidden",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
+      <img
+        src={cover}
+        alt={hotel.title}
+        loading="lazy"
+        onError={(event) => {
+          if (event.currentTarget.dataset.fallback) return;
+          event.currentTarget.dataset.fallback = "true";
+          event.currentTarget.src = PLACEHOLDER;
+        }}
+        style={{ width: "100%", height: 180, objectFit: "cover", display: "block" }}
+      />
+      <div style={{ padding: "18px 20px 20px", display: "flex", flexDirection: "column", flex: 1 }}>
+        <p
+          style={{
+            margin: "0 0 6px",
+            color: colors.gold,
+            fontSize: 11,
+            fontWeight: 800,
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+          }}
+        >
+          {hotel.country || "Rwanda"}
+        </p>
+        <h3
+          style={{
+            fontFamily: "'Nunito', sans-serif",
+            fontSize: 18,
+            color: colors.brand,
+            margin: "0 0 8px",
+          }}
+        >
+          {hotel.title}
+        </h3>
+        {hotel.subtitle ? (
+          <p style={{ color: colors.textMuted, fontSize: 13.5, lineHeight: 1.6, margin: "0 0 12px" }}>
+            {hotel.subtitle}
+          </p>
+        ) : null}
+        <div style={{ marginTop: "auto", paddingTop: 10 }}>
+          <span style={{ fontSize: 12, color: colors.textMuted }}>
+            {hotel.price ? `From ${hotel.currency || "USD"} ${Number(hotel.price).toLocaleString()}` : "Ask us for a rate"}
+            {hotel.duration ? ` · ${hotel.duration}` : ""}
+          </span>
+          <button type="button" className="hotel-book" onClick={() => onBook(hotel)}>
+            Book this stay
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+};
+
+HotelCard.propTypes = {
+  hotel: PropTypes.object.isRequired,
+  onBook: PropTypes.func.isRequired,
 };
 
 // ─── ServicesPage ─────────────────────────────────────────────────────────────
@@ -342,19 +465,59 @@ const improvedColors = {
 /**
  * ServicesPage
  *
- * Props:
- *   setPage  – navigate to a named page (for back-nav or CTA links)
+ * Service cards link directly to their public service page.
  */
-export const ServicesPage = ({ setPage }) => {
+export const ServicesPage = () => {
   const { state } = useLocation();
+  const navigate = useNavigate();
   const initialServiceId = state?.id ?? null;
 
   const [highlightedId, setHighlightedId] = useState(initialServiceId);
-  const [contactPrefill, setContactPrefill] = useState(null);
   const contactRef = useRef(null);
   const cardRefs = useRef({});
 
+  const [hotels, setHotels] = useState([]);
+  const [hotelsLoading, setHotelsLoading] = useState(true);
+  const [hotelsError, setHotelsError] = useState("");
+  const [bookingTarget, setBookingTarget] = useState(null);
+
   const visibleServices = SERVICES_LIST;
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadHotels() {
+      try {
+        const data = await fetchListings({ type: "HOTEL" });
+        if (!cancelled) setHotels(Array.isArray(data) ? data : []);
+      } catch {
+        if (!cancelled) {
+          setHotelsError("We could not load our stays just now. Please try again in a moment.");
+        }
+      } finally {
+        if (!cancelled) setHotelsLoading(false);
+      }
+    }
+
+    loadHotels();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleBookStay = (hotel) => {
+    trackEvent("Booking Intent", `Opened booking for ${hotel.title}`, "Services Page");
+    setBookingTarget({
+      id: hotel.id,
+      title: hotel.title,
+      price: Number(hotel.price) || 0,
+      currency: hotel.currency || "USD",
+      duration: hotel.duration || "Flexible",
+      country: hotel.country || "Rwanda",
+      difficulty: hotel.difficulty || "Not set",
+      serviceLabel: "Hotel Bookings",
+    });
+  };
 
   useSEO({
     title: "Our Services | Safaris, Transfers & More | Rwanda Noble Tours & Travel",
@@ -366,16 +529,14 @@ export const ServicesPage = ({ setPage }) => {
     ],
   });
 
-  const handleContact = (serviceName) => {
-    setContactPrefill(serviceName);
+  const handleContact = (serviceId) => {
+    const service = SERVICES_LIST.find((item) => item.id === serviceId);
     trackEvent(
       "Lead",
-      `Contact Us ${serviceName}`,
+      `Explore ${service?.name ?? serviceId}`,
       "Service Page"
-    )
-    setTimeout(() => {
-      contactRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 50);
+    );
+    navigate(`/services/${serviceId}`);
   };
 
   useEffect(() => {
@@ -408,7 +569,7 @@ export const ServicesPage = ({ setPage }) => {
                 margin: "0 0 14px",
               }}
             >
-              Everything you need for your adventure
+              Guides, cars and rooms
             </h1>
             <p className="hide-on-small"
               style={{
@@ -419,8 +580,8 @@ export const ServicesPage = ({ setPage }) => {
                 margin: "0 auto",
               }}
             >
-              From guided safaris to airport transfers and visa support, every service is
-              handled with the same local knowledge and care that defines Rwanda Noble Tours.
+              From a gorilla trek to an airport pickup, one team handles the plan. You get a
+              guide who lives here and a price written down before you commit.
             </p>
           </div>
         </section>
@@ -453,19 +614,98 @@ export const ServicesPage = ({ setPage }) => {
           </div>
         </section>
 
+        {/* Stays on offer, straight from the admin listing library */}
+        <section style={{ background: colors.cream, padding: "20px 24px 72px" }}>
+          <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+            <SectionLabel>Where you can stay</SectionLabel>
+            <h2
+              style={{
+                fontFamily: "'Nunito', sans-serif",
+                fontSize: "clamp(24px, 3.5vw, 34px)",
+                color: colors.brand,
+                margin: "0 0 10px",
+              }}
+            >
+              Rooms and lodges we book
+            </h2>
+            <p
+              style={{
+                color: colors.textMuted,
+                fontSize: 15,
+                lineHeight: 1.7,
+                maxWidth: 620,
+                margin: "0 0 28px",
+              }}
+            >
+              These are places our team has stayed in and can recommend. Pick one and tell us
+              your dates. We will check the rate and confirm the room.
+            </p>
+
+            {hotelsLoading ? (
+              <div className="hotel-grid">
+                {[0, 1, 2].map((n) => (
+                  <HotelSkeleton key={n} />
+                ))}
+              </div>
+            ) : hotelsError ? (
+              <div
+                style={{
+                  background: "#fff",
+                  border: `1px solid ${colors.sand}`,
+                  borderRadius: 16,
+                  padding: 28,
+                  color: colors.textMuted,
+                }}
+              >
+                <p style={{ margin: "0 0 8px", fontWeight: 700, color: colors.brand }}>
+                  {hotelsError}
+                </p>
+                <p style={{ margin: 0, fontSize: 14 }}>
+                  In the meantime, send us a message and we will send you our current list.
+                </p>
+              </div>
+            ) : hotels.length === 0 ? (
+              <div
+                style={{
+                  background: "#fff",
+                  border: `1px solid ${colors.sand}`,
+                  borderRadius: 16,
+                  padding: 28,
+                  color: colors.textMuted,
+                  fontSize: 14.5,
+                  lineHeight: 1.7,
+                }}
+              >
+                We are adding new properties all the time. Tell us where you want to stay and
+                your budget, and we will find a room for you.
+              </div>
+            ) : (
+              <div className="hotel-grid">
+                {hotels.map((hotel) => (
+                  <HotelCard key={hotel.id} hotel={hotel} onBook={handleBookStay} />
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
         {/* Contact section — cream section, white card, matching About page's tone */}
         <section style={{ background: colors.cream, padding: "0 24px 80px" }}>
           <div style={{ maxWidth: 1100, margin: "0 auto" }} ref={contactRef}>
-            <ContactSection copy={SERVICES_COPY} prefillService={contactPrefill} />
+            <ContactSection copy={SERVICES_COPY} />
           </div>
         </section>
       </main>
+
+      {bookingTarget ? (
+        <BookingModal
+          trip={bookingTarget}
+          isOpen
+          onClose={() => setBookingTarget(null)}
+        />
+      ) : null}
     </div>
   );
-};
-
-ServicesPage.propTypes = {
-  setPage: PropTypes.func.isRequired,
 };
 
 export default ServicesPage;

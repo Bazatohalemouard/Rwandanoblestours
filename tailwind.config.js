@@ -19,6 +19,23 @@ export default {
           800: '#783323',
           900: '#622c1f',
         },
+        brand: {
+          DEFAULT: '#3D1F1F',
+          dark: '#2A1515',
+          light: '#5C3030',
+        },
+        gold: {
+          DEFAULT: '#C8922A',
+          light: '#E8B84B',
+          pale: '#FDF3DC',
+        },
+        cream: '#FAF7F2',
+        sand: '#EDE8DF',
+        jungle: '#2D5A27',
+        mist: '#7B9EA6',
+        charcoal: '#1A1A1A',
+        muted: '#6B6258',
+
       },
       fontFamily: {
         display: ['"Nunito"', 'sans-serif'],

@@ -30,7 +30,7 @@ export const Categories = ({categories = [], setPage}) => {
                             letterSpacing: "-0.02em",
                         }}
                     >
-                        What Will You Discover?
+                        What Kind of Trip?
                     </h2>
                 </div>
                 <div

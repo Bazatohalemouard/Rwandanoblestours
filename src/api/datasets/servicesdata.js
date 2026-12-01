@@ -10,167 +10,252 @@ import {
   IconShieldCheck,
   IconHeartHandshake,
 } from "@tabler/icons-react";
+
 /**
- * servicesData.js
- * All static content for the Services page.
- * No JSX, no component logic — pure data only.
+ * servicesdata.js
+ * Static words for the Services pages. No JSX, no component logic.
  */
 
 // ─── Page-level copy ─────────────────────────────────────────────────────────
 export const SERVICES_COPY = {
-  badge: "Everything your journey needs",
-  headline: "We Handle",
-  headlineEm: "Every Detail.",
+  badge: "Trips, rides and rooms",
+  headline: "Everything you need",
+  headlineEm: "in one place.",
   subheadline:
-    "Whether you're landing at Kigali airport for the first time or planning a multi-country safari across East Africa, our services travel with you from the first click to the final farewell.",
-  ctaLabel: "Get in Touch",
-  ctaSubtext: "Custom quotes within 24 hours",
-  contactLabel: "Ready to travel?",
-  contactHeadline: "Let's Plan Your Trip Together",
+    "Land at Kigali airport or set off from home. We arrange the guide, the car, the room and the paperwork, so you can spend your time watching gorillas in Volcanoes or driving the shore of Lake Kivu.",
+  ctaLabel: "Get in touch",
+  ctaSubtext: "We reply within one working day",
+  contactLabel: "Ready when you are",
+  contactHeadline: "Tell us what you have in mind",
   contactBody:
-    "Tell us where you want to go and we'll take it from there — itinerary, transfers, accommodation, guides and all. Our team responds within 24 hours.",
-  contactCta: "Send Us a Message",
-  contactAlt: "Or call us directly",
+    "Give us your dates, your budget and the places you want to see. We will send back a simple plan with prices for the guides, transfers and rooms. No obligation, and no pushy follow-ups.",
+  contactCta: "Send us a message",
+  contactAlt: "Or call us",
   phone: "+250 788 608 794",
   email: "customer.support@rwandanoble.tours",
   whatsapp: "https://wa.me/250788608794",
 };
 
 // ─── Services ─────────────────────────────────────────────────────────────────
-// icon  → Tabler outline icon class (ti-{name}, never -filled)
-// color → accent hue used for the icon glow, matches the brand palette
-
 export const SERVICES_LIST = [
   {
     id: "tours",
     name: "Tours & Safaris",
-    tagline: "Our signature experience",
+    tagline: "With guides who know the trails",
     description:
-      "We plan and lead tours that match what you actually want to do — not a fixed programme. Our guides are specialists in wildlife, local history, and culture, and they work around your pace and interests. Whether you're joining a small group or booking a private trip, every detail is arranged for you. All you need to do is show up.",
+      "We build the day around what you want to see. Track gorillas in Volcanoes, walk the canopy at Nyungwe, look for lions in Akagera or spend a slow afternoon on Lake Kivu. Join a small group or travel privately. We arrange the permits, the car and the guide, and you set the pace.",
     icon: IconTrekking,
     isPrimary: true,
     highlights: [
-      "Private, small-group & family tours",
-      "Day trips & multi-week expeditions",
-      "Wildlife safaris & gorilla trekking",
-      "Cultural & community immersion tours",
-      "Birdwatching & nature walks",
-      "Custom itineraries built around you",
+      "Private, small group and family trips",
+      "Day trips and longer circuits",
+      "Gorilla tracking and wildlife drives",
+      "Village visits and cultural evenings",
+      "Birdwatching and forest walks",
+      "Plans built around your dates",
     ],
   },
   {
     id: "car-rentals",
     name: "Car Rentals",
-    tagline: "Go at your own pace",
+    tagline: "Drive it yourself or ride with us",
     description:
-      "Our vehicles are road-ready, fully insured, and suited to both urban driving and rough terrain. Choose to drive yourself on your own schedule, or travel with one of our drivers who knows the roads well. Cross-border permits are arranged on request.",
+      "Our cars are serviced and insured for city streets and upcountry roads. Take the wheel yourself, or ask for one of our drivers who knows the way. If you want to cross into Uganda or Tanzania, we arrange the permit.",
     icon: IconCarSuv,
     isPrimary: false,
     highlights: [
-      "Self-drive - full independence, your schedule",
-      "Chauffeured — sit back, local driver included",
-      "Inter-city transfers — long-distance comfort",
-      "4×4 & off-road safari vehicles",
-      "Minivans & people carriers for groups",
-      "Insurance & roadside cover included",
+      "Self-drive, on your own schedule",
+      "Driver included if you prefer to sit back",
+      "Long drops between Kigali, Musanze and Kivu",
+      "4x4s for rough roads",
+      "Minivans for groups",
+      "Insurance and roadside help included",
     ],
   },
   {
     id: "taxi",
     name: "Transport Services",
-    tagline: "Reliable rides, any time",
+    tagline: "A car when you need one",
     description:
-      "Need a ride across town or a long-distance transfer between destinations? We operate on fixed, pre-agreed rates with no surge pricing or hidden charges. Book in advance or on short notice via WhatsApp or Email, and receive confirmation within minutes. Our drivers are punctual, professional, and familiar with the area.",
+      "Need a lift across Kigali, a drop at the airport or a ride to Musanze? We quote one price before you get in. There is no surge pricing and no surprise at the end. Message us on WhatsApp or by email and we will confirm your driver.",
     icon: IconCar,
     isPrimary: false,
     highlights: [
-      "In-city rides — quick, on-demand pickups",
-      "Inter-city journeys — comfortable long-distance",
-      "Scheduled bookings — set your time in advance",
-      "Fixed rates quoted upfront, no hidden fees",
-      "Saloon cars, SUVs & minivans available",
+      "Rides around Kigali",
+      "Longer trips between towns",
+      "Book ahead or at short notice",
+      "One fixed price, quoted up front",
+      "Saloon cars, SUVs and minivans",
     ],
   },
   {
     id: "hotels",
     name: "Hotel Bookings",
-    tagline: "Rest as well as you explored",
+    tagline: "A good place to sleep",
     description:
-      "We source and book accommodation across all categories. From luxury lodges and boutique hotels to budget-friendly guesthouses. As established partners with properties across the region, we have access to rates and availability not always listed publicly. Tell us your preference and budget, and we'll handle the rest.",
+      "We book rooms in Kigali, by Lake Kivu, near Volcanoes and inside the parks. That can be a simple guesthouse or a lodge with a view over the savanna. Tell us your budget and we will find a bed that suits you.",
     icon: IconBuildingEstate,
     isPrimary: false,
     highlights: [
-      "Luxury lodges & five-star resorts",
-      "Boutique & design hotels",
-      "Eco-lodges & tented safari camps",
-      "Mid-range hotels & guesthouses",
-      "Budget accommodation & hostels",
-      "Exclusive partner rates & room upgrades",
-      "Bundled with full trip packages on request",
+      "Lodges and larger hotels",
+      "Small guesthouses and quiet rooms",
+      "Tented camps for safari nights",
+      "Lakeside and mountain stays",
+      "Rates we have agreed with the owners",
+      "Rooms bundled into trip packages",
     ],
   },
   {
     id: "airport-transfers",
     name: "Airport Transfers",
-    tagline: "First impressions done right",
+    tagline: "Someone waiting at arrivals",
     description:
-      "We track your flight and have a driver at arrivals before you clear the gate — no waiting, no confusion. You'll be met by name, assisted with your bags, and on your way in a clean, air-conditioned vehicle within minutes. Departures are handled with the same reliability; we get you to the terminal on time, every time.",
+      "We follow your flight, so a driver is there when you land. We hold a sign with your name, help with your bags and drive you to your hotel in a clean car. Going home, we get you to the terminal with time to spare.",
     icon: IconBuildingAirport,
     isPrimary: false,
     highlights: [
-      "Named meet & greet at the arrivals gate",
-      "Real-time flight tracking — we adjust to delays",
-      "Private & shared transfer options",
-      "Executive, standard & group vehicles available",
-      "Available around the clock, every day of the year",
+      "Your name on a board at arrivals",
+      "We adjust if your flight is late",
+      "Private cars or shared shuttles",
+      "Cars for one person or a whole group",
+      "Early morning and late night pickups",
     ],
   },
   {
     id: "visa",
-    name: "Visa & Travel Advisory",
-    tagline: "Paperwork handled, worries gone",
+    name: "Visa & Travel Advice",
+    tagline: "The paperwork, explained",
     description:
-      "Entry requirements vary by destination and change without much notice. Our team stays up to date so you don't have to. We guide you through the right visa category, the application process, and any health or documentation requirements before you travel. If anything changes closer to your departure date, we'll let you know and help you sort it.",
+      "Entry rules change, and it helps to have someone check them for you. We tell you which visa to apply for, what documents to carry and what health rules apply. If anything changes before you fly, we will let you know.",
     icon: IconIdBadge2,
     isPrimary: false,
     highlights: [
-      "Single & multiple-entry visa guidance",
-      "Tourist visa applications & e-visa support",
-      "Vaccination & health entry requirements",
-      "Travel insurance recommendations",
-      "Document checklist & pre-departure briefing",
-      "Real-time updates if requirements change",
+      "Tourist visa guidance",
+      "Help with the e-visa form",
+      "Yellow fever and health requirements",
+      "Travel insurance advice",
+      "A short checklist before you leave",
     ],
   },
 ];
 
-// ─── Trust signals ────────────────────────────────────────────────────────────
+// ─── Public service pages ─────────────────────────────────────────────────────
+// Older listings predate the `service` field, so the type is kept as a fallback.
+export const SERVICE_TYPE_BY_SLUG = {
+  tours: "TRIP",
+  hotels: "HOTEL",
+  "car-rentals": "CAR_RENTAL",
+  "airport-transfers": "TRANSFER",
+  taxi: "TRANSFER",
+  visa: "OTHER",
+};
+
+export const SERVICE_PAGE_COPY = {
+  tours: {
+    eyebrow: "Out on the trail",
+    heading: "Trips you can book now",
+    intro:
+      "Our guides lead every trip below. Choose the one that fits your time and interests, then we will confirm permits, rooms and pickup with you.",
+    emptyTitle: "We are still writing up our trips",
+    emptyBody:
+      "Tell us where you want to go and when. We will put together a private plan and send you a price within a working day.",
+    cta: "Plan a private trip",
+    inquiry: "I would like to plan a trip",
+    bookLabel: "Book this trip",
+  },
+  hotels: {
+    eyebrow: "Places to stay",
+    heading: "Hotels and lodges we book",
+    intro:
+      "Rooms in Kigali, on Lake Kivu and close to the parks. Book through us and you get an agreed rate and one person to deal with.",
+    emptyTitle: "No rooms listed here yet",
+    emptyBody:
+      "Send us your destination, dates and budget. We will find a room and send you the price.",
+    cta: "Ask for a room",
+    inquiry: "I need help booking a room",
+    bookLabel: "Book this stay",
+  },
+  "car-rentals": {
+    eyebrow: "On the road",
+    heading: "Cars ready to go",
+    intro:
+      "Serviced and insured cars for Kigali and the upcountry roads. Drive yourself or add one of our drivers. Cross-border permits on request.",
+    emptyTitle: "No cars listed this week",
+    emptyBody:
+      "Our fleet changes with demand. Tell us your dates and the kind of car you want, and we will confirm a price.",
+    cta: "Ask for a car",
+    inquiry: "I would like to hire a car",
+    bookLabel: "Book this car",
+  },
+  "airport-transfers": {
+    eyebrow: "When you land",
+    heading: "Airport transfers, arranged",
+    intro:
+      "We track your flight and meet you at arrivals with your name on a board. Choose a private car or a shared ride, and we will take it from there.",
+    emptyTitle: "No transfer options listed yet",
+    emptyBody:
+      "Send us your flight time and how many are travelling, and we will quote a car within minutes.",
+    cta: "Ask for a transfer",
+    inquiry: "I need an airport transfer",
+    bookLabel: "Book this transfer",
+  },
+  taxi: {
+    eyebrow: "Around town",
+    heading: "Rides across Kigali",
+    intro:
+      "A lift across town or a longer drop to another city, at one agreed price. Book ahead or message us when you are ready to go.",
+    emptyTitle: "No rides listed right now",
+    emptyBody:
+      "Tell us where you are, where you are going and when. We will send back a driver and a fixed price.",
+    cta: "Ask for a ride",
+    inquiry: "I need a ride",
+    bookLabel: "Book this ride",
+  },
+  visa: {
+    eyebrow: "Before you fly",
+    heading: "Visas and entry rules",
+    intro:
+      "We keep an eye on visa categories, health rules and document lists, so you know what to carry before you travel.",
+    emptyTitle: "No advice packages listed",
+    emptyBody:
+      "Send us your nationality and destination and we will walk you through what you need.",
+    cta: "Ask a question",
+    inquiry: "I have a visa question",
+    bookLabel: "Ask for help",
+  },
+};
+
+export function getServiceBySlug(slug) {
+  return SERVICES_LIST.find((service) => service.id === slug) || null;
+}
+
+// ─── Small promises ───────────────────────────────────────────────────────────
 export const TRUST_STATS = [
   { num: "1,200+", label: "Trips completed", icon: "ti-route" },
   { num: "5", label: "Countries covered", icon: "ti-map" },
-  { num: "98%", label: "Client satisfaction", icon: "ti-star" },
-  { num: "24 hr", label: "Response guarantee", icon: "ti-clock" },
+  { num: "98%", label: "Happy travellers", icon: "ti-star" },
+  { num: "24 hr", label: "Usual reply time", icon: "ti-clock" },
 ];
 
 export const PROMISE_CARDS = [
   {
     icon: IconClockHour4,
-    title: "24-hour response",
-    body: "Every enquiry gets a personal reply within one business day — no bots, no templates.",
+    title: "A real reply",
+    body: "A person reads every message and answers within one working day.",
   },
   {
     icon: IconFileDescription,
-    title: "Free custom quote",
-    body: "We scope your trip and send a detailed, no-obligation itinerary and price breakdown.",
+    title: "A clear quote",
+    body: "We write down what is included and what it costs. You decide from there.",
   },
   {
     icon: IconShieldCheck,
-    title: "Fully insured & licensed",
-    body: "All vehicles, guides, and operations are covered under East African tourism regulations.",
+    title: "Licensed and insured",
+    body: "Our cars, guides and permits are in order, as the rules require.",
   },
   {
     icon: IconHeartHandshake,
-    title: "Local knowledge, personal care",
-    body: "Our team lives and works in the countries we take you to — no outsourced call centres.",
+    title: "People who live here",
+    body: "Our team works in the countries we take you to. You talk to us, not a call centre.",
   },
 ];

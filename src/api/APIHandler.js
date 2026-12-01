@@ -1,5 +1,10 @@
+import rwandaFlag from "../assets/flags/rwanda.png";
+import ugandaFlag from "../assets/flags/uganda.png";
+import tanzaniaFlag from "../assets/flags/tanzania.png";
+import kenyaFlag from "../assets/flags/kenya.png";
+import burundiFlag from "../assets/flags/burundi.png";
+
 const API_URL = import.meta.env.VITE_API_URL;
-const API_KEY = import.meta.env.VITE_API_KEY;
 
 /**
  * Generic API request helper
@@ -8,7 +13,6 @@ async function apiRequest(endpoint, options = {}) {
   const response = await fetch(`${API_URL}${endpoint}`, {
     headers: {
       "Content-Type": "application/json",
-      "X-API-KEY": API_KEY,
       ...(options.headers || {}),
     },
     ...options,
@@ -41,6 +45,21 @@ export async function fetchTrips() {
 }
 
 /**
+ * Fetch public listings, optionally scoped to a listing type or a service.
+ * Examples:
+ *   fetchListings({ type: "HOTEL" })
+ *   fetchListings({ service: "car-rentals" })
+ */
+export async function fetchListings({ type, service } = {}) {
+  const params = new URLSearchParams();
+  if (type) params.set("type", type);
+  if (service) params.set("service", service);
+
+  const query = params.toString();
+  return await apiRequest(`/api/listings${query ? `?${query}` : ""}`);
+}
+
+/**
  * Submit booking
  */
 export async function submitBooking(form, trip) {
@@ -50,13 +69,14 @@ export async function submitBooking(form, trip) {
       email: form.email,
       booking_date: new Date().toISOString().split("T")[0],
 
-      service: "Trip Booking",
+      service: trip.serviceLabel || "Trip Booking",
+      listing_id: trip.id ? String(trip.id) : undefined,
 
       trip_title: trip.title,
-      trip_duration: trip.duration,
-      trip_country: trip.country,
-      trip_price: trip.price.toString(),
-      trip_currency: trip.currency,
+      trip_duration: trip.duration || "",
+      trip_country: trip.country || "",
+      trip_price: String(trip.price ?? ""),
+      trip_currency: trip.currency || "",
 
       first_name: form.firstName,
       last_name: form.lastName,
@@ -88,6 +108,16 @@ export async function submitBooking(form, trip) {
       error: error.message,
     };
   }
+}
+
+/**
+ * Look up a booking by reference and the email it was made with.
+ */
+export async function trackBooking(reference, email) {
+  return await apiRequest("/api/track-booking", {
+    method: "POST",
+    body: JSON.stringify({ reference: reference.trim(), email: email.trim() }),
+  });
 }
 
 /**
@@ -137,7 +167,7 @@ export const fetchLocations = () =>
           bestTime: "Jun – Sep, Dec – Feb",
           rating: 4.9,
           reviews: 1240,
-          country_flag: "🇷🇼",
+          country_flag: rwandaFlag,
         },
         {
           id: 2,
@@ -150,7 +180,7 @@ export const fetchLocations = () =>
           bestTime: "Jun – Aug",
           rating: 4.7,
           reviews: 892,
-          country_flag: "🇷🇼",
+          country_flag: rwandaFlag,
         },
         {
           id: 3,
@@ -163,7 +193,7 @@ export const fetchLocations = () =>
           bestTime: "Year-round",
           rating: 4.6,
           reviews: 673,
-          country_flag: "🇷🇼",
+          country_flag: rwandaFlag,
         },
         {
           id: 4,
@@ -176,7 +206,7 @@ export const fetchLocations = () =>
           bestTime: "Jun – Sep",
           rating: 4.7,
           reviews: 541,
-          country_flag: "🇷🇼",
+          country_flag: rwandaFlag,
         },
         {
           id: 5,
@@ -189,7 +219,7 @@ export const fetchLocations = () =>
           bestTime: "Year-round",
           rating: 4.6,
           reviews: 1102,
-          country_flag: "🇷🇼",
+          country_flag: rwandaFlag,
         },
         {
           id: 6,
@@ -202,7 +232,7 @@ export const fetchLocations = () =>
           bestTime: "Jun – Sep",
           rating: 4.5,
           reviews: 318,
-          country_flag: "🇷🇼",
+          country_flag: rwandaFlag,
         },
 
         // ─── UGANDA ───────────────────────────────────────────
@@ -217,7 +247,7 @@ export const fetchLocations = () =>
           bestTime: "Jun – Aug, Dec – Feb",
           rating: 4.9,
           reviews: 2105,
-          country_flag: "🇺🇬",
+          country_flag: ugandaFlag,
         },
         {
           id: 8,
@@ -230,7 +260,7 @@ export const fetchLocations = () =>
           bestTime: "Jun – Sep",
           rating: 4.8,
           reviews: 1876,
-          country_flag: "🇺🇬",
+          country_flag: ugandaFlag,
         },
         {
           id: 9,
@@ -243,7 +273,7 @@ export const fetchLocations = () =>
           bestTime: "Dec – Feb, Jun – Sep",
           rating: 4.7,
           reviews: 1034,
-          country_flag: "🇺🇬",
+          country_flag: ugandaFlag,
         },
         {
           id: 10,
@@ -256,7 +286,7 @@ export const fetchLocations = () =>
           bestTime: "Jun – Sep",
           rating: 4.8,
           reviews: 987,
-          country_flag: "🇺🇬",
+          country_flag: ugandaFlag,
         },
         {
           id: 11,
@@ -269,7 +299,7 @@ export const fetchLocations = () =>
           bestTime: "Dec – Feb, Jun – Aug",
           rating: 4.7,
           reviews: 423,
-          country_flag: "🇺🇬",
+          country_flag: ugandaFlag,
         },
         {
           id: 12,
@@ -282,7 +312,7 @@ export const fetchLocations = () =>
           bestTime: "Year-round",
           rating: 4.6,
           reviews: 761,
-          country_flag: "🇺🇬",
+          country_flag: ugandaFlag,
         },
         {
           id: 13,
@@ -295,7 +325,7 @@ export const fetchLocations = () =>
           bestTime: "Jun – Sep",
           rating: 4.8,
           reviews: 312,
-          country_flag: "🇺🇬",
+          country_flag: ugandaFlag,
         },
 
         // ─── TANZANIA ─────────────────────────────────────────
@@ -310,7 +340,7 @@ export const fetchLocations = () =>
           bestTime: "Jul – Oct",
           rating: 5.0,
           reviews: 3841,
-          country_flag: "🇹🇿",
+          country_flag: tanzaniaFlag,
         },
         {
           id: 15,
@@ -323,7 +353,7 @@ export const fetchLocations = () =>
           bestTime: "Jun – Sep",
           rating: 4.9,
           reviews: 2967,
-          country_flag: "🇹🇿",
+          country_flag: tanzaniaFlag,
         },
         {
           id: 16,
@@ -336,20 +366,20 @@ export const fetchLocations = () =>
           bestTime: "Jan – Mar, Jun – Oct",
           rating: 4.9,
           reviews: 2214,
-          country_flag: "🇹🇿",
+          country_flag: tanzaniaFlag,
         },
         {
           id: 17,
           country: "Tanzania",
           name: "Zanzibar Archipelago",
           slug: "zanzibar",
-          tagline: "The Spice Island Paradise",
+          tagline: "The Spice Island",
           image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777734660/stone_island_zlqrmr.jpg",
           highlights: ["Stone Town UNESCO Site", "Spice Farm Tours", "Mnemba Atoll Snorkelling"],
           bestTime: "Jun – Oct",
           rating: 4.8,
           reviews: 3102,
-          country_flag: "🇹🇿",
+          country_flag: tanzaniaFlag,
         },
         {
           id: 18,
@@ -362,7 +392,7 @@ export const fetchLocations = () =>
           bestTime: "Jun – Oct",
           rating: 4.7,
           reviews: 1183,
-          country_flag: "🇹🇿",
+          country_flag: tanzaniaFlag,
         },
         {
           id: 19,
@@ -375,7 +405,7 @@ export const fetchLocations = () =>
           bestTime: "Jun – Oct",
           rating: 4.8,
           reviews: 874,
-          country_flag: "🇹🇿",
+          country_flag: tanzaniaFlag,
         },
         {
           id: 20,
@@ -388,7 +418,7 @@ export const fetchLocations = () =>
           bestTime: "Jun – Oct, Jan – Feb",
           rating: 4.6,
           reviews: 1021,
-          country_flag: "🇹🇿",
+          country_flag: tanzaniaFlag,
         },
 
         // ─── KENYA ────────────────────────────────────────────
@@ -403,7 +433,7 @@ export const fetchLocations = () =>
           bestTime: "Jul – Oct",
           rating: 5.0,
           reviews: 4210,
-          country_flag: "🇰🇪",
+          country_flag: kenyaFlag,
         },
         {
           id: 22,
@@ -416,7 +446,7 @@ export const fetchLocations = () =>
           bestTime: "Jun – Oct, Jan – Feb",
           rating: 4.8,
           reviews: 2341,
-          country_flag: "🇰🇪",
+          country_flag: kenyaFlag,
         },
         {
           id: 23,
@@ -429,7 +459,7 @@ export const fetchLocations = () =>
           bestTime: "Jun – Sep, Jan – Feb",
           rating: 4.7,
           reviews: 1567,
-          country_flag: "🇰🇪",
+          country_flag: kenyaFlag,
         },
         {
           id: 24,
@@ -442,7 +472,7 @@ export const fetchLocations = () =>
           bestTime: "Jun – Sep",
           rating: 4.8,
           reviews: 1089,
-          country_flag: "🇰🇪",
+          country_flag: kenyaFlag,
         },
         {
           id: 25,
@@ -455,7 +485,7 @@ export const fetchLocations = () =>
           bestTime: "Jun – Sep, Jan – Feb",
           rating: 4.7,
           reviews: 743,
-          country_flag: "🇰🇪",
+          country_flag: kenyaFlag,
         },
         // ─── BURUNDI ──────────────────────────────────────────
         {
@@ -469,7 +499,7 @@ export const fetchLocations = () =>
           bestTime: "Jun – Sep",
           rating: 4.7,
           reviews: 187,
-          country_flag: "🇧🇮",
+          country_flag: burundiFlag,
         },
         {
           id: 30,
@@ -482,7 +512,7 @@ export const fetchLocations = () =>
           bestTime: "May – Sep",
           rating: 4.8,
           reviews: 312,
-          country_flag: "🇧🇮",
+          country_flag: burundiFlag,
         },
         {
           id: 31,
@@ -495,20 +525,20 @@ export const fetchLocations = () =>
           bestTime: "Jun – Sep",
           rating: 4.5,
           reviews: 143,
-          country_flag: "🇧🇮",
+          country_flag: burundiFlag,
         },
         {
           id: 32,
           country: "Burundi",
           name: "Bujumbura",
           slug: "bujumbura",
-          tagline: "Burundi's Vibrant Lakeside Capital",
+          tagline: "Burundi's Lakeside Capital",
           image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1778222766/bj-lake-side_kaaziq.jpg",
           highlights: ["Livingstone-Stanley Monument", "Central Market", "Saga Beach Sunset"],
           bestTime: "Year-round",
           rating: 4.4,
           reviews: 276,
-          country_flag: "🇧🇮",
+          country_flag: burundiFlag,
         },
         {
           id: 33,
@@ -521,7 +551,7 @@ export const fetchLocations = () =>
           bestTime: "Year-round",
           rating: 4.6,
           reviews: 98,
-          country_flag: "🇧🇮",
+          country_flag: burundiFlag,
         },
       ]);
     }, 800)
@@ -534,7 +564,7 @@ export const fetchCountries = () => new Promise((resolve) => setTimeout(() => {
       name: "Rwanda",
       nickname: "Land of a Thousand Hills",
       highlight: "Home to half the world's remaining mountain gorillas",
-      desc: "Rwanda is Africa's cleanest and most organized country — a place where conservation and community go hand in hand. Half the world's remaining mountain gorillas call its misty volcanoes home, while golden monkeys play in bamboo forests below. Beyond the wildlife, Rwanda's people are its greatest story: from women-led basket weaving cooperatives to communities that rebuilt an entire nation through unity and purpose. Come for the gorillas, stay for the soul.",
+      desc: "Rwanda is a small country with a lot in it. You can track gorillas in the mist on the volcanoes, walk the canopy at Nyungwe, watch lions in Akagera and spend a day on Lake Kivu. In Kigali, visit the Genocide Memorial or sit with a basket weaving cooperative. The trails are well run and the people are warm. Most visitors leave wanting to come back.",
       stats: [
         { num: "3", label: "National Parks" },
         { num: "~600", label: "Mountain Gorillas" },
@@ -569,7 +599,7 @@ export const fetchCountries = () => new Promise((resolve) => setTimeout(() => {
       name: "Uganda",
       nickname: "Pearl of Africa",
       highlight: "More primate species than anywhere on Earth",
-      desc: "Uganda is where Africa's wildest nature meets its warmest people. No country on Earth packs more primate species into one place — gorillas in Bwindi, chimpanzees in Kibale, and over a thousand bird species filling the air. But Uganda's real magic is in its communities: sit with Batwa elders who know the forest like no one else, share a meal with a family in Fort Portal, or feel the energy of Kampala's streets. Raw nature, real people.",
+      desc: "Uganda has gorillas in Bwindi, chimpanzees in Kibale and more than a thousand bird species. You can raft the Nile at Jinja or take a boat to Murchison Falls. The people are just as memorable. Sit with Batwa elders, share a meal in Fort Portal or walk the markets in Kampala. It feels wilder than most places, in a good way.",
       stats: [
         { num: "10", label: "National Parks" },
         { num: "1,061", label: "Bird Species" },
@@ -580,7 +610,7 @@ export const fetchCountries = () => new Promise((resolve) => setTimeout(() => {
         "Gorilla Trekking in Bwindi",
         "Chimpanzee Tracking in Kibale",
         "White-Water Rafting on the Nile",
-        "World-Class Birding in Queen Elizabeth NP",
+        "Birding in Queen Elizabeth NP",
         "Rwenzori Mountain Hiking",
         "Nile Source Boat Cruise in Jinja",
         "Murchison Falls Sunset Safari",
@@ -603,8 +633,8 @@ export const fetchCountries = () => new Promise((resolve) => setTimeout(() => {
       id: "kenya",
       name: "Kenya",
       nickname: "Cradle of the Safari",
-      highlight: "The Great Migration: nature's most epic show",
-      desc: "Kenya is the country that defined safari for the world — and it still sets the standard. Watch 1.5 million wildebeest thunder across the Mara River in the greatest wildlife show on Earth, then stand in a Maasai village where centuries-old traditions are lived daily, not performed. From the coral reefs of Diani to the chaotic brilliance of Nairobi's streets, Kenya gives you wild Africa and human Africa at the same time.",
+      highlight: "The Great Migration, river crossings and big cats",
+      desc: "Kenya is where many people first picture a safari. In the Maasai Mara you can watch wildebeest cross the river and see lions hunting at dawn. A short flight takes you to the coast, where the water is warm at Diani. In Nairobi, try the street food and visit the National Museum. The Maasai welcoming you to a village are living their daily life, not putting on a show.",
       stats: [
         { num: "60+", label: "Parks & Reserves" },
         { num: "1,100+", label: "Bird Species" },
@@ -637,9 +667,9 @@ export const fetchCountries = () => new Promise((resolve) => setTimeout(() => {
     {
       id: "south-sudan",
       name: "South Sudan",
-      nickname: "The Untouched Frontier",
-      highlight: "One of Earth's last truly undiscovered migrations",
-      desc: "South Sudan is one of the last places on Earth where nature exists completely on its own terms. Over 1.2 million white-eared kob migrate across Boma National Park in a spectacle that almost no outsider has ever witnessed. Away from the parks, the Dinka and Mundari communities offer some of the most authentic human encounters on the continent — cattle camps, oral histories, and a resilience that is nothing short of extraordinary. This is frontier Africa, untouched and unforgettable.",
+      nickname: "The Far Frontier",
+      highlight: "A migration that few travellers ever see",
+      desc: "South Sudan sees few visitors, which is part of its pull. More than a million white-eared kob move across Boma National Park, and you can watch them with almost no one else around. In the villages, Dinka and Mundari families will tell you about their cattle and their history. Roads are rough and plans can change. We go with people who know the country well.",
       stats: [
         { num: "1.2M", label: "Kob Migration" },
         { num: "6", label: "National Parks" },
@@ -668,8 +698,8 @@ export const fetchCountries = () => new Promise((resolve) => setTimeout(() => {
       id: "tanzania",
       name: "Tanzania",
       nickname: "Land of Kilimanjaro & Serengeti",
-      highlight: "Summit, safari, and beach — all in one country",
-      desc: "Tanzania does everything at the highest level. It has Africa's tallest mountain, its most iconic savannah, and an island archipelago that has drawn traders and explorers for a thousand years. The Serengeti's lion prides and Ngorongoro's elephant herds share the stage with the Maasai, the Hadzabe bushmen, and Zanzibar's Swahili coastal culture — each community with a story that goes back centuries. In Tanzania, the wildlife is world-class and the people make it unforgettable.",
+      highlight: "Climb a mountain, see the Serengeti, then rest by the sea",
+      desc: "Tanzania has Kilimanjaro, the Serengeti and the islands of Zanzibar. You can watch lions in the Mara, cross the Ngorongoro Crater with elephants and then sleep on a beach in Stone Town. The Maasai, the Hadzabe and the Swahili coast all have long stories. We keep the pace slow enough to listen.",
       stats: [
         { num: "22", label: "National Parks" },
         { num: "5,895m", label: "Kilimanjaro Height" },
@@ -703,8 +733,8 @@ export const fetchCountries = () => new Promise((resolve) => setTimeout(() => {
       id: "burundi",
       name: "Burundi",
       nickname: "The Heart of Africa",
-      highlight: "Africa's most underrated lakeside paradise",
-      desc: "Burundi is Africa's best-kept secret, sitting quietly on the shores of Lake Tanganyika — the world's longest and second-deepest freshwater lake. Its forests shelter chimpanzees, its wetlands burst with rare birds, and its highlands roll endlessly into the horizon. What makes Burundi truly special is its culture: the Royal Drummers of Burundi are one of Africa's most powerful living traditions, and its communities — warm, welcoming, and proud — offer a depth of human connection that more-visited destinations simply cannot match. Come before everyone else does.",
+      highlight: "Quiet lake shores and forest trails",
+      desc: "Burundi sits on Lake Tanganyika, a long, deep lake with quiet shores. You can track chimpanzees in Kibira forest, birdwatch in the Rusizi delta and hear the Royal Drummers in Gishora. There are few crowds. People are glad to see you, and the tea highlands go on for miles. It is a good place to slow down.",
       stats: [
         { num: "3", label: "National Parks" },
         { num: "673km", label: "Lake Tanganyika Shore" },

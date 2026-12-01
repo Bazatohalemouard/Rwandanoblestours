@@ -224,6 +224,7 @@ Pagination.propTypes = {
 export const TripsPage = ({ setPage }) => {
   const [trips, setTrips] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [tripsError, setTripsError] = useState("");
   const [country, setCountry] = useState("All");
   const [category, setCategory] = useState("All");
   const [countries, setCountries] = useState([]);
@@ -235,7 +236,7 @@ export const TripsPage = ({ setPage }) => {
 
   useSEO({
     title: "Trips | Rwanda Noble Tours & Travel",
-    description: "Explore our range of exciting trips and safaris across East Africa. Find the perfect adventure for you.",
+    description: "Browse guided trips in Rwanda, Uganda, Kenya, Tanzania and beyond. Filter by country and choose your dates.",
     breadcrumbs: [
       { name: "Home", url: "/" },
       { name: "Trips", url: "/trips" },
@@ -258,21 +259,41 @@ export const TripsPage = ({ setPage }) => {
   }, []);
 
   useEffect(() => {
-    fetchTrips().then((data) => {
-      setTrips(data);
-      setLoading(false);
-    });
+    let active = true;
+    fetchTrips()
+      .then((data) => {
+        if (active) setTrips(data);
+      })
+      .catch(() => {
+        if (active) setTripsError("We could not load the trips just now. Please try again in a moment.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {
-    fetchCountries().then((data) => {
-      const countriesWithAll = [
-        { id: "all", name: "All" },
-        ...data
-      ];
-      setCountries(countriesWithAll);
-      setCountriesLoading(false);
-    });
+    let active = true;
+    fetchCountries()
+      .then((data) => {
+        const countriesWithAll = [
+          { id: "all", name: "All" },
+          ...data
+        ];
+        if (active) setCountries(countriesWithAll);
+      })
+      .catch(() => {
+        if (active) setCountries([{ id: "all", name: "All" }]);
+      })
+      .finally(() => {
+        if (active) setCountriesLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const categories = [
@@ -301,17 +322,22 @@ export const TripsPage = ({ setPage }) => {
     : MOBILE_COLUMNS * MOBILE_ROWS;
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / itemsPerPage));
+  const safePage = Math.min(currentPage, totalPages);
 
-  // Reset back to page 1 whenever the filters change, the result set
-  // changes, or the page size changes (mobile ↔ large screen).
-  useEffect(() => {
+  const handleCountry = (value) => {
+    setCountry(value);
     setCurrentPage(1);
-  }, [country, category, isLargeScreen, filtered.length]);
+  };
+
+  const handleCategory = (value) => {
+    setCategory(value);
+    setCurrentPage(1);
+  };
 
   const paginated = useMemo(() => {
-    const start = (currentPage - 1) * itemsPerPage;
+    const start = (safePage - 1) * itemsPerPage;
     return filtered.slice(start, start + itemsPerPage);
-  }, [filtered, currentPage, itemsPerPage]);
+  }, [filtered, safePage, itemsPerPage]);
 
   const handlePageChange = (page) => {
     if (page < 1 || page > totalPages) return;
@@ -333,25 +359,38 @@ export const TripsPage = ({ setPage }) => {
         countries={countries}
         categories={categories}
         country={country}
-        setCountry={setCountry}
+        setCountry={handleCountry}
         category={category}
-        setCategory={setCategory}
+        setCategory={handleCategory}
         tripCount={filtered.length}
       />
 
       <div className="tp-section">
         {(loading || countriesLoading) && <Spinner />}
 
-        {!loading && !countriesLoading && filtered.length === 0 && (
-          <div className="tp-empty">
-            <div style={{ fontSize: 48, marginBottom: 16 }}>🔍</div>
-            <p style={{ color: colors.textMuted, fontSize: 16 }}>
-              No trips match your filters. Try adjusting them.
+        {!loading && !countriesLoading && tripsError && (
+          <div className="tp-empty" role="alert">
+            <p style={{ color: colors.brand, fontSize: 16, fontWeight: 700, margin: "0 0 6px" }}>
+              Trips are taking a moment
+            </p>
+            <p style={{ color: colors.textMuted, fontSize: 15, lineHeight: 1.7, margin: 0 }}>
+              {tripsError} If you need help now, send us a note and we will reply with ideas.
             </p>
           </div>
         )}
 
-        {!loading && !countriesLoading && filtered.length > 0 && (
+        {!loading && !countriesLoading && !tripsError && filtered.length === 0 && (
+          <div className="tp-empty">
+            <p style={{ color: colors.brand, fontSize: 16, fontWeight: 700, margin: "0 0 6px" }}>
+              Nothing under those filters
+            </p>
+            <p style={{ color: colors.textMuted, fontSize: 15, lineHeight: 1.7, margin: 0 }}>
+              Try another country or category. If you still do not see it, message us and we will build the trip with you.
+            </p>
+          </div>
+        )}
+
+        {!loading && !countriesLoading && !tripsError && filtered.length > 0 && (
           <>
             <div className="tp-grid">
               {paginated.map((trip) => (
@@ -360,7 +399,7 @@ export const TripsPage = ({ setPage }) => {
             </div>
 
             <Pagination
-              currentPage={currentPage}
+              currentPage={safePage}
               totalPages={totalPages}
               onPageChange={handlePageChange}
             />

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route, useNavigate, useLocation } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
@@ -8,13 +9,35 @@ import { AboutPage } from "./pages/AboutPage";
 import { ContactPage } from "./pages/ContactPage";
 import { TripDetailsPage } from "./pages/TripDetailsPage";
 import ServicesPage from "./pages/ServicesPage";
+import ServiceDetailPage from "./pages/ServiceDetailPage";
+import TrackBookingPage from "./pages/TrackBookingPage";
 import PageTracking from "./utils/PageTracking";
 import { trackEvent } from "./utils/analytics";
+import { AdminAuthProvider } from "./admin/AuthContext";
+import { AdminGate } from "./admin/AdminGate";
 
+const AdminLayout = lazy(() => import("./admin/AdminLayout"));
+const AdminLoginPage = lazy(() => import("./admin/pages/LoginPage"));
+const AdminForgotPasswordPage = lazy(() => import("./admin/pages/ForgotPasswordPage"));
+const AdminResetPasswordPage = lazy(() => import("./admin/pages/ResetPasswordPage"));
+const AdminDashboardPage = lazy(() => import("./admin/pages/DashboardPage"));
+const AdminListingsPage = lazy(() => import("./admin/pages/ListingsPage"));
+const AdminBookingsPage = lazy(() => import("./admin/pages/BookingsPage"));
+const AdminMessagesPage = lazy(() => import("./admin/pages/MessagesPage"));
+const AdminSettingsPage = lazy(() => import("./admin/pages/SettingsPage"));
+
+function AdminFallback() {
+  return (
+    <div className="grid min-h-screen place-items-center bg-[#FAF7F2]">
+      <span className="h-9 w-9 animate-spin rounded-full border-2 border-[#EDE8DF] border-t-[#C8922A]" />
+    </div>
+  );
+}
 
 export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
+  const isAdmin = location.pathname.startsWith("/admin");
 
   const setPage = (page, payload = null, section = null) => {
     const routes = {
@@ -24,6 +47,7 @@ export default function App() {
       about: "/about",
       contact: "/contact",
       services: "/services",
+      track: "/track",
     };
 
     trackEvent(
@@ -46,6 +70,7 @@ export default function App() {
     const path = location.pathname;
     if (path === "/") return "home";
     if (path.startsWith("/trips/")) return "trip-detail";
+    if (path.startsWith("/services")) return "services";
     return path.replace("/", "") || "home";
   };
 
@@ -70,21 +95,46 @@ export default function App() {
         }
       `}</style>
 
-      <Navbar activePage={getActivePage()} setPage={setPage} />
+      {!isAdmin ? <Navbar activePage={getActivePage()} setPage={setPage} /> : null}
       <main>
-        <PageTracking />
-        <Routes>
-          <Route path="/" element={<HomePage setPage={setPage} />} />
-          <Route path="/locations" element={<LocationsPage setPage={setPage} />} />
-          <Route path="/trips" element={<TripsPage setPage={setPage} />} />
-          <Route path="/trips/:tripId" element={<TripDetailsPage setPage={setPage} />} />
-          <Route path="/about" element={<AboutPage setPage={setPage} />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/services" element={<ServicesPage setPage={setPage} />} />
-          <Route path="*" element={<HomePage setPage={setPage} />} />
-        </Routes>
+        {!isAdmin ? <PageTracking /> : null}
+        <AdminAuthProvider>
+          <Suspense fallback={<AdminFallback />}>
+            <Routes>
+              <Route path="/" element={<HomePage setPage={setPage} />} />
+              <Route path="/locations" element={<LocationsPage setPage={setPage} />} />
+              <Route path="/trips" element={<TripsPage setPage={setPage} />} />
+              <Route path="/trips/:tripId" element={<TripDetailsPage setPage={setPage} />} />
+              <Route path="/about" element={<AboutPage setPage={setPage} />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/services" element={<ServicesPage setPage={setPage} />} />
+              <Route path="/services/:slug" element={<ServiceDetailPage />} />
+              <Route path="/track" element={<TrackBookingPage />} />
+
+              <Route path="/admin/login" element={<AdminLoginPage />} />
+              <Route path="/admin/forgot-password" element={<AdminForgotPasswordPage />} />
+              <Route path="/admin/reset-password" element={<AdminResetPasswordPage />} />
+              <Route
+                path="/admin"
+                element={
+                  <AdminGate>
+                    <AdminLayout />
+                  </AdminGate>
+                }
+              >
+                <Route index element={<AdminDashboardPage />} />
+                <Route path="listings" element={<AdminListingsPage />} />
+                <Route path="bookings" element={<AdminBookingsPage />} />
+                <Route path="messages" element={<AdminMessagesPage />} />
+                <Route path="settings" element={<AdminSettingsPage />} />
+              </Route>
+
+              <Route path="*" element={<HomePage setPage={setPage} />} />
+            </Routes>
+          </Suspense>
+        </AdminAuthProvider>
       </main>
-      <Footer setPage={setPage} />
+      {!isAdmin ? <Footer setPage={setPage} /> : null}
     </>
   );
 }

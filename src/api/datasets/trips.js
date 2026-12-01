@@ -6,7 +6,7 @@ const trips = [
     {
         id: 1,
         title: "Rwanda Gorilla Trekking",
-        subtitle: "Trek deep into Volcanoes National Park for an intimate, face-to-face encounter with mountain gorillas in their misty highland home — a once-in-a-lifetime wildlife moment.",
+        subtitle: "Three days around Volcanoes National Park. You trek to see a gorilla family, then spend the rest of the time in the highlands with a guide who knows the trails.",
         duration: "3 Days",
         groupSize: "2–8",
         difficulty: "Moderate",
@@ -18,7 +18,7 @@ const trips = [
         highlights: [
             "Gorilla trekking permit fully included",
             "Expert ORTPN-certified naturalist guide",
-            "Luxury volcanic-view lodge stay",
+            "Lodge with volcano views",
             "Volcano panorama hike on rest day",
         ],
         itinerary: [
@@ -33,7 +33,7 @@ const trips = [
     {
         id: 101,
         title: "Kigali City Tour & Cultural Experience",
-        subtitle: "Discover one of Africa's cleanest, safest and most visionary capitals — from art-filled galleries and vibrant markets to moving genocide memorials and rooftop dining.",
+        subtitle: "Two days in Kigali. We visit the Genocide Memorial, Inema Arts Centre and Kimironko Market, then eat on a rooftop as the city lights come on.",
         duration: "2 Days",
         groupSize: "2–12",
         difficulty: "Easy",
@@ -59,7 +59,7 @@ const trips = [
     {
         id: 102,
         title: "Rwanda Genocide Memorial & Healing Safari",
-        subtitle: "A profound journey through Rwanda's darkest chapter and remarkable rebirth — pairing memorial visits and community engagement with wildlife encounters in Akagera.",
+        subtitle: "Five days looking at Rwanda's history and its wildlife. Memorial visits and a village stay first, then game drives in Akagera.",
         duration: "5 Days",
         groupSize: "2–10",
         difficulty: "Easy",
@@ -69,7 +69,7 @@ const trips = [
         category: ["Historical", "Cultural & Heritage", "Parks & Wildlife"],
         image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1778223347/rwanda-genocide-memorial_iboujz.jpg",
         highlights: [
-            "Kigali Genocide Memorial — guided reflection with a survivor",
+            "Kigali Genocide Memorial, guided reflection with a survivor",
             "Village homestay with a reconciliation cooperative",
             "Akagera National Park Big Five game drives",
             "Lake Ihema boat safari amid hippo pods",
@@ -88,7 +88,7 @@ const trips = [
     {
         id: 103,
         title: "Nyungwe Chimp Trek",
-        subtitle: "Plunge into one of Africa's oldest rainforests to track chimpanzees, cross a thrilling canopy walkway, and discover colobus monkeys in an untouched primeval wilderness.",
+        subtitle: "Four days in Nyungwe Forest. Track chimpanzees, walk the canopy bridge and take the waterfall trail, with a local guide on every walk.",
         duration: "4 Days",
         groupSize: "2–6",
         difficulty: "Moderate",
@@ -116,7 +116,7 @@ const trips = [
     {
         id: 104,
         title: "Lake Kivu Weekend Escape",
-        subtitle: "Unwind on the shores of one of Africa's most beautiful lakes — island-hopping by boat, touring artisan coffee farms, and watching the sun melt into volcanic silhouettes.",
+        subtitle: "A slow weekend on Lake Kivu. Boat to the islands, visit a coffee farm and eat fresh fish by the water.",
         duration: "3 Days",
         groupSize: "2–6",
         difficulty: "Easy",
@@ -143,7 +143,7 @@ const trips = [
     {
         id: 105,
         title: "Akagera Big Five Safari",
-        subtitle: "Rwanda's only savanna park tells an extraordinary conservation story — track lions, elephants and rhinos reintroduced after extinction in a landscape of glittering lakes and open plains.",
+        subtitle: "Three days in Akagera, Rwanda's savanna park. Morning and evening game drives, plus a boat trip on Lake Ihema.",
         duration: "3 Days",
         groupSize: "2–10",
         difficulty: "Easy",
@@ -170,7 +170,7 @@ const trips = [
     {
         id: 106,
         title: "Volcanoes National Park Hike & Culture",
-        subtitle: "Go beyond gorillas — summit volcanic craters, visit Dian Fossey's legendary research cabin and share tea with Batwa pygmy communities who once called this forest home.",
+        subtitle: "Four days in the north. Hike a volcano crater, visit Dian Fossey's old research site and spend time with a Batwa community.",
         duration: "4 Days",
         groupSize: "2–8",
         difficulty: "Moderate",
@@ -198,7 +198,7 @@ const trips = [
     {
         id: 107,
         title: "Rwanda Nile Trail Cycling & Community Tour",
-        subtitle: "Cycle the breathtaking Congo Nile Trail along Lake Kivu, riding through Rwanda’s rolling hills, lakeside villages, coffee communities, and vibrant cultural sites for an immersive grassroots adventure.",
+        subtitle: "Five days cycling the Congo Nile Trail. You ride past fishing villages and coffee farms, with a support vehicle carrying your bags.",
         duration: "5 Days",
         groupSize: "2–8",
         difficulty: "Moderate",
@@ -217,7 +217,7 @@ const trips = [
             { day: 1, title: "Kigali Arrival & Transfer", desc: "Welcome briefing and transfer to the Congo Nile Trail starting point near Lake Kivu" },
             { day: 2, title: "Gisenyi to Kibuye Trail Ride", desc: "Cycle through lakeside villages, fishing communities, and panoramic hill trails" },
             { day: 3, title: "Coffee & Community Experience", desc: "Visit coffee washing stations, local cooperatives, and community cultural sites along the trail" },
-            { day: 4, title: "Karongi to Nyamasheke", desc: "Ride through forest sections, local farms, and vibrant rural communities with cultural exchanges" },
+            { day: 4, title: "Karongi to Nyamasheke", desc: "Ride through forest sections, small farms and villages, with a stop to meet local families" },
             { day: 5, title: "Rusizi Finish & Departure", desc: "Final Nile Trail ride with Lake Kivu views before return transfer and departure" },
         ],
         rating: 4.6,
@@ -227,7 +227,7 @@ const trips = [
     {
         id: 108,
         title: "Rwanda Scenic & Cultural Expedition",
-        subtitle: "Discover Rwanda’s breathtaking landscapes, rich wildlife, vibrant communities, and cultural heritage through an immersive journey blending adventure, relaxation, scenic viewpoints, and authentic local experiences.",
+        subtitle: "Six days across Rwanda. Kigali, the gorillas, a cultural village, Nyungwe Forest and a last night by Lake Kivu.",
         duration: "6 Days",
         groupSize: "2–6",
         difficulty: "Moderate",
@@ -240,14 +240,14 @@ const trips = [
             "Gorilla trekking experience in Volcanoes National Park",
             "Scenic Lake Kivu sunsets and panoramic hill viewpoints",
             "Cultural encounters at Iby’Iwacu Cultural Village and local artisan communities",
-            "Canopy walkway adventure and chimpanzee tracking in Nyungwe Forest",
+            "Canopy walkway and chimpanzee tracking in Nyungwe Forest",
         ],
         itinerary: [
-            { day: 1, title: "Discover Kigali", desc: "Explore Kigali’s vibrant markets, art centres, Kigali Genocide Memorial, and modern city landmarks" },
-            { day: 2, title: "Journey to Volcanoes National Park", desc: "Scenic countryside drive with golden monkey trekking and volcano viewpoints" },
-            { day: 3, title: "Gorilla Trekking Adventure", desc: "Guided mountain gorilla trekking experience through the lush rainforest of Volcanoes National Park" },
+            { day: 1, title: "Start in Kigali", desc: "Visit Kigali’s markets, art centres, the Genocide Memorial and the newer parts of the city" },
+            { day: 2, title: "Drive to Volcanoes National Park", desc: "Scenic countryside drive with golden monkey trekking and volcano viewpoints" },
+            { day: 3, title: "Gorilla Trekking", desc: "Guided mountain gorilla trekking experience through the lush rainforest of Volcanoes National Park" },
             { day: 4, title: "Iby’Iwacu Cultural Experience", desc: "Visit Iby’Iwacu Cultural Village for traditional dance performances, royal heritage experiences, local food tasting, drumming sessions, and community interaction" },
-            { day: 5, title: "Nyungwe Forest Exploration", desc: "Canopy walkway adventure, chimpanzee tracking, forest trails, Gisakura tea plantation visits, and cultural exchanges with local communities" },
+            { day: 5, title: "Nyungwe Forest Exploration", desc: "Canopy walkway, chimpanzee tracking, forest trails, a Gisakura tea estate visit and time with local families" },
             { day: 6, title: "Lake Kivu Escape", desc: "Relax by Lake Kivu with scenic boat experiences, lakeside coffee spots, sunset views, and return departure" },
         ],
         rating: 4.9,
@@ -257,7 +257,7 @@ const trips = [
     {
         id: 110,
         title: "Kigali Arts & Gallery",
-        subtitle: "Taste and see Rwanda's creative renaissance — a curated weekend of gallery openings, chef-led market tours, rooftop cocktails and supper clubs in Africa's most forward-thinking city.",
+        subtitle: "Spend a weekend with Kigali's artists and chefs. Visit galleries, walk the market with a cook and end the day on a rooftop.",
         duration: "3 Days",
         groupSize: "2–12",
         difficulty: "Easy",
@@ -284,7 +284,7 @@ const trips = [
     {
         id: 111,
         title: "Twin Lakes & Tea Experience",
-        subtitle: "Explore Rwanda's serene southern highlands — visit twin Lakes Burera and Ruhondo framed by volcanoes, wander terraced tea plantations and visit ancient caves.",
+        subtitle: "Four days in the northern highlands. Boat on Lakes Burera and Ruhondo, walk a tea estate and visit the Musanze caves.",
         duration: "4 Days",
         groupSize: "2–8",
         difficulty: "Easy",
@@ -301,7 +301,7 @@ const trips = [
         ],
         itinerary: [
             { day: 1, title: "Drive North", desc: "Scenic drive to Musanze, caves exploration" },
-            { day: 2, title: "Twin Lakes", desc: "Full-day on the lakes — kayak and boat tour" },
+            { day: 2, title: "Twin Lakes", desc: "Full-day on the lakes, kayak and boat tour" },
             { day: 3, title: "Tea Country", desc: "Mulindi tea estate tour and highland walk" },
             { day: 4, title: "Cultural Evening & Depart", desc: "Village drumming, return to Kigali" },
         ],
@@ -312,7 +312,7 @@ const trips = [
     {
         id: 112,
         title: "Gorillas & Golden Monkeys Trek",
-        subtitle: "Double your primate encounters in a single Volcanoes National Park expedition — track the endangered mountain gorillas in the morning and playful golden monkeys in the afternoon.",
+        subtitle: "Four days in Volcanoes National Park. One morning with the mountain gorillas, another with the golden monkeys.",
         duration: "4 Days",
         groupSize: "2–8",
         difficulty: "Moderate",
@@ -325,7 +325,7 @@ const trips = [
             "Both gorilla and golden monkey permits included",
             "Expert primatologist guide for both treks",
             "Volcanic landscape sunset hike",
-            "Luxury lodge with fireplace and volcano views",
+            "Lodge with a fireplace and volcano views",
         ],
         itinerary: [
             { day: 1, title: "Arrive Musanze", desc: "Briefing, evening at lodge" },
@@ -339,8 +339,8 @@ const trips = [
     },
     {
         id: 113,
-        title: "Rwanda Adventure Safari",
-        subtitle: "An action-packed Rwanda circuit for the adventurous traveller — golden monkey trekking on volcanic slopes, Big Five game drives in Akagera, a hippo boat cruise on Lake Ihema and an authentic village cultural exchange.",
+        title: "Rwanda Safari Circuit",
+        subtitle: "Seven days moving from the volcanoes to Akagera. Golden monkeys, game drives, a boat trip on Lake Ihema and a village lunch.",
         duration: "7 Days",
         groupSize: "2–8",
         difficulty: "Moderate",
@@ -351,14 +351,14 @@ const trips = [
         image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779018007/akagera-boat-cruise_fznjvj.jpg",
         highlights: [
             "Golden monkey trek deep into Volcanoes National Park forest",
-            "Akagera open-vehicle Big Five game drives — lion, rhino & elephant",
+            "Akagera open-vehicle Big Five game drives, lion, rhino & elephant",
             "Hippo boat cruise on Lake Ihema at golden hour",
-            "Immersive village cultural exchange with a local community",
+            "A day with a village community, including lunch",
         ],
         itinerary: [
             { day: 1, title: "Arrive Kigali", desc: "City orientation, Genocide Memorial & welcome dinner" },
             { day: 2, title: "Volcanoes NP", desc: "Golden monkey trek followed by volcano ridge hike" },
-            { day: 3, title: "Village Exchange", desc: "Community cultural immersion and local lunch" },
+            { day: 3, title: "Village Exchange", desc: "Village visit and local lunch" },
             { day: 4, title: "Drive to Akagera", desc: "En-route nature stop, arrive park, evening sundowner" },
             { day: 5, title: "Game Drives", desc: "Morning & afternoon open-vehicle Big Five safari" },
             { day: 6, title: "Lake Ihema", desc: "Hippo & croc boat cruise, lakeside sundowner" },
@@ -371,7 +371,7 @@ const trips = [
     {
         id: 114,
         title: "Kigali Wetlands & Green Spaces Discovery",
-        subtitle: "Trade the city buzz for Kigali's restored wetlands, spot rescued grey crowned cranes, cycle through papyrus marshes and close the day on a hilltop sunset over the Land of a Thousand Hills.",
+        subtitle: "Two days in Kigali's green spaces. Visit the rescued cranes at Umusambi, cycle Nyandungu and hike up for sunset.",
         duration: "2 Days",
         groupSize: "2–10",
         difficulty: "Easy",
@@ -397,7 +397,7 @@ const trips = [
     {
         id: 115,
         title: "Kigali After Dark: Flavors & Rooftop Sunsets",
-        subtitle: "A two-day deep dive into Kigali's social pulse, sampling brochettes and street snacks at the markets locals love, then climbing to the city's best rooftop bars for sundowners and skyline views at night.",
+        subtitle: "Two days eating and drinking in Kigali. Street food at Kimironko, a coffee tasting, a cooking class and a rooftop at night.",
         duration: "2 Days",
         groupSize: "2–10",
         difficulty: "Easy",
@@ -423,7 +423,7 @@ const trips = [
     {
         id: 116,
         title: "Gishwati-Mukura Chimpanzee & Canopy Discovery",
-        subtitle: "Track a small, wild community of chimpanzees through Rwanda's newest and quietest national park, where golden monkeys, L'Hoest's monkeys and over 200 bird species share two regenerating forests far from the crowds.",
+        subtitle: "Three days in Gishwati-Mukura, Rwanda's quietest park. Track chimpanzees and walk through forest that is still growing back.",
         duration: "3 Days",
         groupSize: "2–6",
         difficulty: "Moderate",
@@ -450,7 +450,7 @@ const trips = [
     {
         id: 117,
         title: "Buhanga Sacred Forest & Musanze Royal Trail",
-        subtitle: "Step into the forest where Rwanda's first king is said to have founded the kingdom, then continue into Musanze's living culture with drumming, dance and a taste of highland village life.",
+        subtitle: "Three days in Musanze. Walk the sacred forest at Buhanga, hear the old royal stories and watch Intore dancers.",
         duration: "3 Days",
         groupSize: "2–8",
         difficulty: "Easy",
@@ -477,7 +477,7 @@ const trips = [
     {
         id: 118,
         title: "Karongi & Lake Kivu Islands Escape",
-        subtitle: "Slow down on the Karongi shoreline, boat out to Lake Kivu's quiet islands, share a fishing village sunset and wake up to mist rolling off the water.",
+        subtitle: "Three days in Karongi. Boat out to the islands, visit a fishing village and watch the mist lift off Lake Kivu.",
         duration: "3 Days",
         groupSize: "2–8",
         difficulty: "Easy",
@@ -504,7 +504,7 @@ const trips = [
     {
         id: 119,
         title: "Royal Heritage & Memorial Experience",
-        subtitle: "Trace Rwanda's monarchy from the King's Palace in Nyanza to the Ethnographic Museum in Huye, then pause for quiet reflection at the Murambi Genocide Memorial before returning to Kigali.",
+        subtitle: "Three days tracing Rwanda's royal history. The King's Palace in Nyanza, the museum in Huye and a quiet visit to Murambi.",
         duration: "3 Days",
         groupSize: "2–10",
         difficulty: "Easy",
@@ -531,7 +531,7 @@ const trips = [
     {
         id: 120,
         title: "Eastern Lakes & Legacy Trail",
-        subtitle: "Glide across Lake Muhazi's calm waters, settle into a working lakeside farm in Bugesera, and pause at Nyamata and Ntarama for a quiet, guided reflection on Rwanda's history.",
+        subtitle: "Three days east of Kigali. Boat on Lake Muhazi, spend a day on a farm in Bugesera and visit the memorials at Nyamata and Ntarama.",
         duration: "3 Days",
         groupSize: "2–8",
         difficulty: "Easy",
@@ -558,7 +558,7 @@ const trips = [
     {
         id: 121,
         title: "Explore Rwanda: Culture, Eco-Parks & Lakes",
-        subtitle: "A nine-day circuit built around Rwanda's lesser known treasures alongside its icons, weaving through wetlands, royal heritage, a quiet chimpanzee forest, lake islands and a Big Five safari.",
+        subtitle: "Nine days around Rwanda. Wetlands, a chimpanzee forest, royal history, Lake Kivu and Akagera, without rushing.",
         duration: "9 Days",
         groupSize: "2–8",
         difficulty: "Moderate",
@@ -593,7 +593,7 @@ const trips = [
     {
         id: 122,
         title: "Half-Day Wellness Reset in Kigali",
-        subtitle: "A two to three hour reset for delegates staying in Kigali, pairing a guided wetland walk at Nyandungu Eco-Park with a same-afternoon spa session before your next session.",
+        subtitle: "Two or three hours for people in Kigali on business. A walk in Nyandungu Eco-Park and a massage before your next meeting.",
         duration: "Half Day",
         groupSize: "1–6",
         difficulty: "Easy",
@@ -618,7 +618,7 @@ const trips = [
     {
         id: 123,
         title: "Kigali Executive Golf Escape",
-        subtitle: "Built for delegates who want a working morning on the fairway, this day pairs 18 holes at the Gary Player designed Kigali Golf Resort with a clubhouse networking lunch ten minutes from the Convention Centre.",
+        subtitle: "A morning of golf at Kigali Golf Resort, lunch at the clubhouse and a transfer back in time for the afternoon.",
         duration: "1 Day",
         groupSize: "2–12",
         difficulty: "Easy",
@@ -643,7 +643,7 @@ const trips = [
     {
         id: 124,
         title: "One-Day Gorilla Trekking",
-        subtitle: "The same hour with a habituated gorilla family that overnight guests pay for, fitted into a single working day: an early hotel pickup, the drive to Volcanoes National Park, the trek itself, and a return to Kigali by evening.",
+        subtitle: "A long day trip from Kigali. Early start, gorilla trek in Volcanoes National Park, and back in the city by evening.",
         duration: "1 Day",
         groupSize: "1–8",
         difficulty: "Moderate",
@@ -668,7 +668,7 @@ const trips = [
     {
         id: 125,
         title: "Akagera Big Five: One Day Safari",
-        subtitle: "A single long day from a Kigali hotel to Akagera National Park and back, covering a Big Five game drive and a Lake Ihema boat safari for delegates who want a safari story without adding a night to their itinerary.",
+        subtitle: "A full day from Kigali to Akagera and back. Game drive, boat safari on Lake Ihema, and dinner in the city.",
         duration: "1 Day",
         groupSize: "2–10",
         difficulty: "Easy",
@@ -693,7 +693,7 @@ const trips = [
     {
         id: 126,
         title: "A Day at Lake Muhazi",
-        subtitle: "An hour from the Kigali Convention Centre, Lake Muhazi's calm water and lakeside lawns give offsite teams room for facilitated team-building exercises, a boat-based icebreaker and a working lunch away from the conference floor.",
+        subtitle: "A day by Lake Muhazi for teams. Room for group activities on the lawn, a boat trip and lunch away from the office.",
         duration: "1 Day",
         groupSize: "8–40",
         difficulty: "Easy",
@@ -718,7 +718,7 @@ const trips = [
     {
         id: 127,
         title: "Half-Day Kigali Orientation",
-        subtitle: "For delegates with one open afternoon, a guided loop through the Kigali Genocide Memorial, Kimironko Market and Inema Arts Centre that fits inside three to four hours without disrupting the event schedule.",
+        subtitle: "An afternoon in Kigali for people short on time. The Genocide Memorial, Kimironko Market and Inema Arts Centre.",
         duration: "Half Day",
         groupSize: "1–15",
         difficulty: "Easy",
@@ -743,7 +743,7 @@ const trips = [
     {
         id: 128,
         title: "Lake Kivu Wellness Retreat",
-        subtitle: "A two-day decompression for delegates extending their stay after a Kigali conference, trading the Convention Centre for a Lake Kivu lodge with spa treatments, a sunset boat cruise and enough quiet to work at your own pace.",
+        subtitle: "Two days by Lake Kivu after a conference. Spa time, a sunset boat and a late checkout before your flight.",
         duration: "2 Days",
         groupSize: "2–10",
         difficulty: "Easy",
@@ -772,7 +772,7 @@ const trips = [
     {
         id: 2,
         title: "Uganda Gorilla Trekking & Safari",
-        subtitle: "The ultimate primate expedition — two separate gorilla treks in Bwindi's ancient forest combined with Big Five game drives and a scenic Kazinga Channel boat cruise in Queen Elizabeth NP.",
+        subtitle: "Seven days in Uganda. Two gorilla treks in Bwindi, game drives in Queen Elizabeth and a boat trip on the Kazinga Channel.",
         duration: "7 Days",
         groupSize: "2–10",
         difficulty: "Moderate",
@@ -789,7 +789,7 @@ const trips = [
         ],
         itinerary: [
             { day: 1, title: "Arrive Entebbe", desc: "Transfer to Bwindi" },
-            { day: 2, title: "Gorilla Trek I", desc: "Bwindi gorilla habituation" },
+            { day: 2, title: "Gorilla Trek I", desc: "Gorilla trek in Bwindi" },
             { day: 3, title: "Drive to QENP", desc: "Scenic Rift Valley drive" },
             { day: 4, title: "Game Drive", desc: "Big Five at QENP" },
             { day: 5, title: "Boat Cruise", desc: "Kazinga Channel" },
@@ -803,7 +803,7 @@ const trips = [
     {
         id: 201,
         title: "Murchison Falls Explorer",
-        subtitle: "Witness the world's most powerful waterfall where the entire Nile squeezes through a 7-metre gorge — then cruise upstream spotting elephants, hippos and shoebill storks on its banks.",
+        subtitle: "Five days at Murchison Falls. Boat to the base of the falls, hike to the top and look for shoebills in the delta.",
         duration: "5 Days",
         groupSize: "2–8",
         difficulty: "Easy",
@@ -822,7 +822,7 @@ const trips = [
             { day: 1, title: "Arrive Masindi", desc: "Transfer to park, evening at lodge" },
             { day: 2, title: "Nile Cruise", desc: "Morning boat cruise to base of falls" },
             { day: 3, title: "Falls Summit", desc: "Hike to top of falls, afternoon game drive" },
-            { day: 4, title: "Full Game Drive", desc: "North bank — lions, elephants & giraffes" },
+            { day: 4, title: "Full Game Drive", desc: "North bank, lions, elephants & giraffes" },
             { day: 5, title: "Shoebill Hunt & Depart", desc: "Delta wetlands search, fly to Entebbe" },
         ],
         rating: 4.6,
@@ -832,7 +832,7 @@ const trips = [
     {
         id: 202,
         title: "Bwindi Gorilla Habituation Experience",
-        subtitle: "Spend an extraordinary four hours with a gorilla family still being habituated to humans — an extended, more intimate encounter that goes far deeper than the standard one-hour trek.",
+        subtitle: "Four days in Bwindi. Spend four hours with a gorilla family that researchers are still getting used to people.",
         duration: "4 Days",
         groupSize: "2–4",
         difficulty: "Moderate",
@@ -859,8 +859,8 @@ const trips = [
     },
     {
         id: 203,
-        title: "Uganda Chimpanzee Tracking — Kibale Forest",
-        subtitle: "Kibale National Park is the undisputed chimpanzee capital of Africa — home to over 1,500 chimps. Track habituated families through dense tropical forest with expert guides.",
+        title: "Uganda Chimpanzee Tracking, Kibale Forest",
+        subtitle: "Four days in Kibale Forest. Track chimpanzees in the morning, then walk the Bigodi wetlands in the afternoon.",
         duration: "4 Days",
         groupSize: "2–8",
         difficulty: "Easy–Moderate",
@@ -888,7 +888,7 @@ const trips = [
     {
         id: 206,
         title: "Queen Elizabeth National Park Safari",
-        subtitle: "Uganda's most diverse park offers tree-climbing lions, elephant herds, flamingo-fringed crater lakes and hippo-packed waterways — all within a single extraordinary landscape.",
+        subtitle: "Four days in Queen Elizabeth National Park. Tree-climbing lions in Ishasha, a Kazinga boat trip and a walk in Kyambura Gorge.",
         duration: "4 Days",
         groupSize: "2–10",
         difficulty: "Easy",
@@ -898,8 +898,8 @@ const trips = [
         category: ["Parks & Wildlife", "Eco-Parks"],
         image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777732605/queen_elizabeth_bssclm.jpg",
         highlights: [
-            "Famous Ishasha tree-climbing lions",
-            "Kazinga Channel boat cruise — massive hippo pods",
+            "Ishasha tree-climbing lions",
+            "Kazinga Channel boat cruise, massive hippo pods",
             "Crater lakes scenic drive and flamingo viewing",
             "Guided chimp tracking in Kyambura Gorge",
         ],
@@ -915,8 +915,8 @@ const trips = [
     },
     {
         id: 207,
-        title: "Source of the Nile & Jinja Adventure",
-        subtitle: "Stand at the precise spot where the world's longest river begins — then kayak it, raft Class V rapids on it, and explore the colonial-era charm of Jinja, Uganda's adventure capital.",
+        title: "Source of the Nile & Jinja",
+        subtitle: "Four days in Jinja. See where the Nile starts, raft the rapids and walk through the old town.",
         duration: "4 Days",
         groupSize: "2–10",
         difficulty: "Moderate",
@@ -933,7 +933,7 @@ const trips = [
         ],
         itinerary: [
             { day: 1, title: "Arrive Jinja", desc: "Boat to Source of the Nile, riverside hotel" },
-            { day: 2, title: "Nile Rafting", desc: "Full-day white-water rafting — all levels welcome" },
+            { day: 2, title: "Nile Rafting", desc: "Full-day white-water rafting, all levels welcome" },
             { day: 3, title: "Kayak & Bungee", desc: "Kayaking, optional bungee, sunset cruise" },
             { day: 4, title: "Heritage Walk & Depart", desc: "Jinja town walk, transfer to Entebbe" },
         ],
@@ -944,7 +944,7 @@ const trips = [
     {
         id: 209,
         title: "Kidepo Valley Wilderness Safari",
-        subtitle: "Uganda's most remote and raw national park offers untouched savanna, vast horizons and wildlife encounters without another tourist in sight — an Africa that feels genuinely undiscovered.",
+        subtitle: "Five days in Kidepo, Uganda's far north. Fly in, drive the Narus Valley and visit a Karamojong community.",
         duration: "5 Days",
         groupSize: "2–8",
         difficulty: "Easy",
@@ -954,7 +954,7 @@ const trips = [
         category: ["Parks & Wildlife", "Eco-Parks", "Cultural & Heritage"],
         image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777733421/kidepo_park_n30wza.jpg",
         highlights: [
-            "Remote fly-in safari with almost zero other tourists",
+            "Fly-in safari with very few other visitors",
             "Cheetah, caracal and bat-eared fox sightings",
             "Karamojong nomadic warrior cultural visit",
             "Walking safari with armed ranger on open plains",
@@ -963,17 +963,17 @@ const trips = [
             { day: 1, title: "Fly to Kidepo", desc: "Charter flight, afternoon game drive" },
             { day: 2, title: "Full Wilderness", desc: "Morning & evening game drives, walking safari" },
             { day: 3, title: "Karamojong Village", desc: "Cultural immersion with semi-nomadic community" },
-            { day: 4, title: "Narus Valley", desc: "Full day in Narus Valley — lions, elephants, plains" },
+            { day: 4, title: "Narus Valley", desc: "Full day in Narus Valley, lions, elephants, plains" },
             { day: 5, title: "Fly Entebbe", desc: "Morning drive, charter flight out" },
         ],
         rating: 4.9,
         reviews: 33,
-        badge: "Hidden Gem",
+        badge: "Far North",
     },
     {
         id: 212,
         title: "Uganda Birding Safari",
-        subtitle: "Uganda boasts over 1,060 bird species — more per square kilometre than almost anywhere on Earth. This dedicated birding circuit targets the iconic shoebill stork and over 300 additional species.",
+        subtitle: "Eight days birding across Uganda. Mabamba for the shoebill, Kibale, Queen Elizabeth and the Bwindi forest.",
         duration: "8 Days",
         groupSize: "2–6",
         difficulty: "Easy–Moderate",
@@ -984,14 +984,14 @@ const trips = [
         image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779030951/uganda-bird-watching_uhdc6x.jpg",
         highlights: [
             "Shoebill stork search in Mabamba Swamp",
-            "Birding in Bwindi — Albertine Rift endemics",
-            "Kibale Forest — 335 species including all Albertine endemics",
+            "Birding in Bwindi, Albertine Rift endemics",
+            "Kibale Forest, 335 species including all Albertine endemics",
             "Expert Uganda Bird Guides Club member throughout",
         ],
         itinerary: [
             { day: 1, title: "Entebbe Wetlands", desc: "Botanical garden birding & Mabamba swamp" },
             { day: 2, title: "Shoebill Search", desc: "Dawn canoe into Mabamba for shoebill" },
-            { day: 3, title: "Kibale", desc: "Forest birding — 335 species targeted" },
+            { day: 3, title: "Kibale", desc: "Forest birding, 335 species targeted" },
             { day: 4, title: "Bigodi Wetlands", desc: "Wetland & forest edge birds, papyrus specials" },
             { day: 5, title: "Queen Elizabeth", desc: "Kazinga waterbirds, Maramagambo forest" },
             { day: 6, title: "Bwindi Entry", desc: "Albertine Rift endemic birding at Ruhija" },
@@ -1008,7 +1008,7 @@ const trips = [
     {
         id: 5,
         title: "Serengeti Great Migration",
-        subtitle: "Witness the world's largest wildlife movement — over two million wildebeest and zebra crossing crocodile-filled rivers in a life-or-death spectacle across the infinite Serengeti plains.",
+        subtitle: "Eight days in northern Tanzania. Ngorongoro Crater, the Serengeti plains and the Mara River, with time for the migration.",
         duration: "8 Days",
         groupSize: "2–10",
         difficulty: "Easy",
@@ -1040,7 +1040,7 @@ const trips = [
     {
         id: 13,
         title: "Zanzibar Spice & Sea",
-        subtitle: "Island life at its finest — wander the labyrinthine alleys of UNESCO Stone Town, inhale the perfume of clove-laden spice farms, and snorkel the crystal waters of Mnemba Atoll.",
+        subtitle: "Six days in Zanzibar. Stone Town, a spice farm, Jozani Forest and a boat out to Mnemba Atoll.",
         duration: "6 Days",
         groupSize: "2–12",
         difficulty: "Easy",
@@ -1051,7 +1051,7 @@ const trips = [
         image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1778225333/stonetown-zanzibar_vixdcg.jpg",
         highlights: [
             "UNESCO Stone Town Swahili architecture walking tour",
-            "Spice farm tour — cloves, vanilla, black pepper",
+            "Spice farm tour, cloves, vanilla, black pepper",
             "Snorkelling on Mnemba Atoll marine reserve",
             "Traditional dhow sunset cruise",
         ],
@@ -1070,7 +1070,7 @@ const trips = [
     {
         id: 501,
         title: "Ngorongoro Crater & Olduvai Gorge",
-        subtitle: "Descend into the world's largest intact volcanic caldera teeming with the Big Five, then stand at the cradle of humankind at Olduvai Gorge where our earliest ancestors walked 3.6 million years ago.",
+        subtitle: "Four days around Ngorongoro. A full day on the crater floor, the Olduvai Gorge museum and a Maasai village visit.",
         duration: "4 Days",
         groupSize: "2–8",
         difficulty: "Easy",
@@ -1098,7 +1098,7 @@ const trips = [
     {
         id: 506,
         title: "Stone Town History & Slavery Trail",
-        subtitle: "A powerful journey through Zanzibar's complex past — from the slave trade that made it infamous to the sultan's palaces, Persian baths and spice empire that made it legendary.",
+        subtitle: "Three days in Stone Town. The slave market and cathedral, the sultan's palace and the old fort, with a local historian.",
         duration: "3 Days",
         groupSize: "2–12",
         difficulty: "Easy",
@@ -1109,8 +1109,8 @@ const trips = [
         image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779037262/stone-town-slavery-trail_gtqbgh.jpg",
         highlights: [
             "Old Slave Market and Anglican Cathedral built on the site",
-            "Palace Museum (Beit al-Sahel) — sultan's royal chambers",
-            "Old Fort (Ngome Kongwe) — Arab fortification 1699",
+            "Palace Museum (Beit al-Sahel), sultan's royal chambers",
+            "Old Fort (Ngome Kongwe), Arab fortification 1699",
             "Narrow alley walking tour with a Zanzibari historian",
         ],
         itinerary: [
@@ -1125,7 +1125,7 @@ const trips = [
     {
         id: 509,
         title: "Dar es Salaam City & Coast Discovery",
-        subtitle: "Tanzania's largest city is a fascinating collision of Arab, Indian, African and colonial heritage — vibrant fish markets, art deco architecture, National Museum, and pristine nearby islands.",
+        subtitle: "Three days in Dar es Salaam. The National Museum, Kariakoo Market and a day on Bongoyo Island.",
         duration: "3 Days",
         groupSize: "2–12",
         difficulty: "Easy",
@@ -1135,9 +1135,9 @@ const trips = [
         category: ["City Tour", "Historical", "Cultural & Heritage"],
         image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779037919/dar-es-salaam_sghrgx.jpg",
         highlights: [
-            "National Museum — home of Zinj skull (1.75m years old)",
-            "Kariakoo Market — East Africa's most chaotic and colourful",
-            "Village Museum — 16 reconstructed traditional homesteads",
+            "National Museum, home of Zinj skull (1.75m years old)",
+            "Kariakoo Market, East Africa's most chaotic and colourful",
+            "Village Museum, 16 reconstructed traditional homesteads",
             "Bongoyo Island snorkel day trip from the city",
         ],
         itinerary: [
@@ -1155,7 +1155,7 @@ const trips = [
     {
         id: 7,
         title: "Maasai Mara Big Five Safari",
-        subtitle: "Kenya's crown jewel delivers Africa at its most dramatic — vast open plains patrolled by all Big Five, where lions hunt at dawn and hot air balloons drift silently over the savanna at sunrise.",
+        subtitle: "Six days in the Maasai Mara. Game drives at dawn, a Maasai village visit and a balloon flight if you want one.",
         duration: "6 Days",
         groupSize: "2–8",
         difficulty: "Easy",
@@ -1165,7 +1165,7 @@ const trips = [
         category: ["Parks & Wildlife", "Eco-Parks"],
         image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777735253/masai-mara_hbvgkj.jpg",
         highlights: [
-            "Big Five guaranteed — lions, leopards, elephants, rhino & buffalo",
+            "Big Five guaranteed, lions, leopards, elephants, rhino & buffalo",
             "Dawn game drives into the golden-hour savanna",
             "Maasai village cultural immersion and bead workshop",
             "Optional hot air balloon at sunrise over the Mara",
@@ -1185,7 +1185,7 @@ const trips = [
     {
         id: 706,
         title: "Mombasa Old Town Heritage Trail",
-        subtitle: "Kenya's oldest city is a palimpsest of Portuguese, Omani Arab and Swahili civilisations — Fort Jesus' bloody ramparts, carved wooden doorways and the aromatic chaos of the old bazaar await.",
+        subtitle: "Three days in Mombasa. Fort Jesus, the carved doors of Old Town and a Swahili cooking class.",
         duration: "3 Days",
         groupSize: "2–12",
         difficulty: "Easy",
@@ -1195,7 +1195,7 @@ const trips = [
         category: ["Historical", "Cultural & Heritage", "City Tour"],
         image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779135432/mombasa-old-town_tw3wc0.webp",
         highlights: [
-            "Fort Jesus — UNESCO World Heritage Site, Portuguese 1593",
+            "Fort Jesus, UNESCO World Heritage Site, Portuguese 1593",
             "Old Town carved Swahili door walking trail",
             "Mombasa Old Harbour dhow wharf and market",
             "Swahili seafood cooking class with a local family",
@@ -1215,7 +1215,7 @@ const trips = [
     {
         id: 1101,
         title: "Bujumbura City & Hidden Heritage",
-        subtitle: "Discover East Africa's most overlooked capital — a lakeside city of Belgian colonial architecture, vibrant drumming culture, Gitega royal drum sanctuaries and the warmest hospitality on the continent.",
+        subtitle: "Three days in Bujumbura and Gitega. The lakeside city, the royal drum sanctuary and the market.",
         duration: "3 Days",
         groupSize: "2–12",
         difficulty: "Easy",
@@ -1225,10 +1225,10 @@ const trips = [
         category: ["City Tour", "Cultural & Heritage", "Historical"],
         image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779286117/bujumbura-city_zrs59t.jpg",
         highlights: [
-            "Livingstone-Stanley Monument — iconic 1871 meeting site",
-            "Gitega Royal Drum Sanctuary — UNESCO Intangible Heritage",
-            "Bujumbura Central Market — most vibrant in Central Africa",
-            "Musée Vivant — living museum with traditional dance performances",
+            "Livingstone-Stanley Monument, iconic 1871 meeting site",
+            "Gitega Royal Drum Sanctuary, UNESCO Intangible Heritage",
+            "Bujumbura central market",
+            "Musée Vivant, living museum with traditional dance performances",
         ],
         itinerary: [
             { day: 1, title: "City Highlights", desc: "Livingstone monument, lakeside & central market" },
@@ -1242,7 +1242,7 @@ const trips = [
     {
         id: 1102,
         title: "Kibira Rainforest Immersion",
-        subtitle: "Burundi's crown ecological jewel — a vast montane rainforest harbouring chimpanzees, olive baboons and over 600 plant species, with virtually no other tourists in sight on any given day.",
+        subtitle: "Four days in Kibira Forest. Track chimpanzees, camp one night in the forest and walk with a ranger.",
         duration: "4 Days",
         groupSize: "2–6",
         difficulty: "Moderate",
@@ -1265,12 +1265,12 @@ const trips = [
         ],
         rating: 4.7,
         reviews: 27,
-        badge: "Hidden Gem",
+        badge: "Quiet Forest",
     },
     {
         id: 1104,
         title: "Rusizi National Park & Delta Safari",
-        subtitle: "Where the Rusizi River meets Lake Tanganyika, an extraordinary delta habitat teams with hippo pods, Nile crocodiles, papyrus warblers and the elusive sitatunga antelope — best explored by flat-bottomed boat.",
+        subtitle: "Three days in the Rusizi delta. Boat safaris among hippos and birds, with a guide who knows the channels.",
         duration: "3 Days",
         groupSize: "2–8",
         difficulty: "Easy",
@@ -1297,7 +1297,7 @@ const trips = [
     {
         id: 1105,
         title: "Gitega Cultural & Royal Heritage Tour",
-        subtitle: "Journey to Burundi's ancient heart — the royal capital of Gitega where the sacred royal drums have beaten for 600 years, and where traditional Intore dancer warriors still perform their warrior art.",
+        subtitle: "Three days in Gitega. The royal drums at Gishora, the national museum and an Intore dance performance.",
         duration: "3 Days",
         groupSize: "2–10",
         difficulty: "Easy",
@@ -1307,8 +1307,8 @@ const trips = [
         category: ["Cultural & Heritage", "Historical"],
         image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1778222822/gishora_drums__1114946_pgk4kh.png",
         highlights: [
-            "Gishora Drum Sanctuary — sacred royal drums of Burundi",
-            "National Museum of Gitega — Burundian art and royal artefacts",
+            "Gishora Drum Sanctuary, sacred royal drums of Burundi",
+            "National Museum of Gitega, Burundian art and royal artefacts",
             "Intore warrior dance performance with traditional drumming",
             "Tea cooperative visit in the Gitega highlands",
         ],
@@ -1324,7 +1324,7 @@ const trips = [
     {
         id: 1109,
         title: "Lake Tanganyika Beach & Wellbeing Retreat",
-        subtitle: "Burundi's lakeside is the least visited stretch of one of Africa's most beautiful inland seas — a quiet retreat of sandy coves, fresh lake breezes and total digital detox in a world that time forgot.",
+        subtitle: "Four days on Lake Tanganyika. A quiet lodge, morning swims, a dhow trip and fresh fish.",
         duration: "4 Days",
         groupSize: "2–8",
         difficulty: "Easy",
@@ -1337,7 +1337,7 @@ const trips = [
             "Private sandy coves with crystal freshwater swimming",
             "Sunrise yoga on the lakeside terrace",
             "Fresh Tanganyika lake fish dinners every evening",
-            "Total digital detox environment — no Wi-Fi zones",
+            "Total digital detox environment, no Wi-Fi zones",
         ],
         itinerary: [
             { day: 1, title: "Arrive & Unwind", desc: "Lakeside lodge, afternoon swim, lake-fish dinner" },
@@ -1352,7 +1352,7 @@ const trips = [
     {
         id: 1110,
         title: "Livingstone & Stanley Explorer",
-        subtitle: "Follow the footsteps of history's most famous meeting — the spot where journalist H.M. Stanley uttered 'Dr Livingstone, I presume?' sits in Burundi and tells the remarkable story of African exploration.",
+        subtitle: "Two days following the Livingstone and Stanley story. The monument, the museum and a boat on the Rusizi.",
         duration: "2 Days",
         groupSize: "2–12",
         difficulty: "Easy",
@@ -1364,7 +1364,7 @@ const trips = [
         highlights: [
             "Livingstone-Stanley Monument on the Rusizi plain",
             "Guided historical narrative of the 1871 encounter",
-            "Bujumbura Museum — exploration artefacts and maps",
+            "Bujumbura Museum, exploration artefacts and maps",
             "Boat excursion on the Rusizi River to the meeting site",
         ],
         itinerary: [
@@ -1381,7 +1381,7 @@ const trips = [
     {
         id: 1202,
         title: "Boma National Park Wildebeest Migration",
-        subtitle: "South Sudan's Boma NP hosts the second largest wildlife migration on the planet — over a million tiang, eland and kob move in a spectacle that rivals Serengeti but sees almost no visitors.",
+        subtitle: "Six days in Boma National Park. Fly in to see the tiang and kob herds, with lions and wild dogs following them.",
         duration: "6 Days",
         groupSize: "2–8",
         difficulty: "Moderate",
@@ -1391,27 +1391,27 @@ const trips = [
         category: ["Parks & Wildlife", "Eco-Parks"],
         image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779288869/boma-national-park_prr9rd.jpg",
         highlights: [
-            "Second largest animal migration on Earth — virtually no crowds",
+            "Second largest animal migration on Earth, virtually no crowds",
             "White-eared kob, tiang and Mongalla gazelle in the millions",
             "African wild dogs and lions following the herds",
-            "Remote fly-in camp — no roads, true wilderness experience",
+            "Remote fly-in camp, no roads, true wilderness experience",
         ],
         itinerary: [
             { day: 1, title: "Fly Juba to Boma", desc: "Charter flight, camp setup, afternoon game drive" },
             { day: 2, title: "Migration Plains", desc: "Full-day tracking the tiang and kob herds" },
             { day: 3, title: "Predator Focus", desc: "Lion and wild dog following the migration" },
-            { day: 4, title: "Aerial Survey", desc: "Charter flight over the plains — aerial migration views" },
+            { day: 4, title: "Aerial Survey", desc: "Charter flight over the plains, aerial migration views" },
             { day: 5, title: "River Systems", desc: "Kangen River wildlife corridor game drive" },
             { day: 6, title: "Fly Juba & Depart", desc: "Morning drive, charter flight to Juba, depart" },
         ],
         rating: 4.9,
         reviews: 8,
-        badge: "Hidden Gem",
+        badge: "Remote Camp",
     },
     {
         id: 1203,
         title: "Juba City & Cultural Introduction",
-        subtitle: "East Africa's youngest capital is raw, fast-growing and deeply fascinating — a city shaped by decades of conflict and now writing its next chapter with extraordinary energy, markets and riverside life.",
+        subtitle: "Three days in Juba. The Garang Mausoleum, the riverside market and a visit to a Mundari cattle camp.",
         duration: "3 Days",
         groupSize: "2–12",
         difficulty: "Easy",
@@ -1421,9 +1421,9 @@ const trips = [
         category: ["City Tour", "Historical", "Cultural & Heritage"],
         image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779289043/juba-city-ss_p35gki.webp",
         highlights: [
-            "John Garang Mausoleum — birthplace of South Sudan's independence",
-            "Juba riverside market — the economic pulse of a young nation",
-            "Gondokoro archaeological site — ancient Nile trading post",
+            "John Garang Mausoleum, birthplace of South Sudan's independence",
+            "Juba riverside market, the economic pulse of a young nation",
+            "Gondokoro archaeological site, ancient Nile trading post",
             "Traditional Mundari cattle camp visit on the Nile banks",
         ],
         itinerary: [

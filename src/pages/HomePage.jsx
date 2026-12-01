@@ -18,11 +18,12 @@ import HeroServices from "../components/homepage/HeroServices";
 export const HomePage = ({ setPage }) => {
   const [trips, setTrips] = useState([]);
   const [tripsLoading, setTripsLoading] = useState(true);
+  const [tripsError, setTripsError] = useState("");
   const [countries, setCountries] = useState([]);
   const [countriesLoading, setCountriesLoading] = useState(true);
   useSEO({
     title: "Home | Rwanda Noble Tours & Travel",
-    description: "Discover unforgettable East African adventures with Rwanda Noble Tours & Travel. From thrilling safaris to cultural immersions, we handle every detail for your perfect trip.",
+    description: "Guided gorilla treks, safaris and city rides in Rwanda and East Africa. Based in Kigali, Rwanda Noble Tours arranges the guides, cars and rooms.",
     breadcrumbs: [
       { name: "Home", url: "/" },
     ],
@@ -39,39 +40,59 @@ export const HomePage = ({ setPage }) => {
   }
 
   useEffect(() => {
-    fetchTrips().then((data) => {
-      setTrips(data.slice(0, 3));
-      setTripsLoading(false);
-    });
+    let active = true;
+    fetchTrips()
+      .then((data) => {
+        if (active) setTrips(data.slice(0, 3));
+      })
+      .catch(() => {
+        if (active) setTripsError("We could not load our trips just now. Please try again in a moment.");
+      })
+      .finally(() => {
+        if (active) setTripsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
 
   useEffect(() => {
-    fetchCountries().then((data) => {
-      setCountries(data);
-      setCountriesLoading(false);
-    });
+    let active = true;
+    fetchCountries()
+      .then((data) => {
+        if (active) setCountries(data);
+      })
+      .catch(() => {
+        if (active) setCountries([]);
+      })
+      .finally(() => {
+        if (active) setCountriesLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const testimonials = [
     {
       name: "Sarah M.",
       country: "United Kingdom",
-      text: "Watching mountain gorillas in their natural habitat was the single most profound experience of my life. IMUT made every detail seamless.",
+      text: "We got within a few metres of a gorilla family in Volcanoes. Our guide knew every step of the trail and told us when to stop and just watch.",
       trip: "Rwanda Gorilla Trek",
       rating: 5,
     },
     {
       name: "James K.",
       country: "United States",
-      text: "From the moment we landed to our departure, everything was handled with incredible professionalism. The guides' knowledge was unmatched.",
+      text: "Our driver was waiting when we landed at Kigali and the room was ready when we arrived. Small things, but they made the first day easy.",
       trip: "Uganda Double Gorilla Safari",
       rating: 5,
     },
     {
       name: "Amara N.",
       country: "Germany",
-      text: "Lake Kivu at sunset with a cup of freshly brewed Rwandan coffee — I still dream about it. IMUT knows how to curate magical moments.",
+      text: "We sat by Lake Kivu at sunset with coffee from a farm we had visited that morning. Nobody rushed us to leave.",
       trip: "Lake Kivu Weekend",
       rating: 5,
     },
@@ -80,7 +101,7 @@ export const HomePage = ({ setPage }) => {
   return (
     <div>
       <HeroServices countries={countries} countriesLoading={countriesLoading} setPage={setPage} fetchCountryFlag={fetchCountryFlag} />
-      <FeaturedTrips trips={trips} tripsLoading={tripsLoading} setPage={setPage} />
+      <FeaturedTrips trips={trips} tripsLoading={tripsLoading} tripsError={tripsError} setPage={setPage} />
       <CallToAction setPage={setPage} />
       <Testimonials testimonials={testimonials} />
     </div>

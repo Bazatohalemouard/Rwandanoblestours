@@ -3,19 +3,15 @@ import PropTypes from "prop-types";
 
 const ServiceCard = ({ service, index, onContact, highlighted, cardRef }) => {
   const Icon = service.icon;
-  const [expanded, setExpanded] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [expanded, setExpanded] = useState(
+    () => typeof window === "undefined" || window.innerWidth >= 768
+  );
 
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    const handleResize = () => setExpanded(window.innerWidth >= 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
-
-  useEffect(() => {
-    setExpanded(!isMobile);
-  }, [isMobile]);
 
   const toggleExpanded = () => {
     setExpanded(!expanded);
@@ -110,9 +106,7 @@ const ServiceCard = ({ service, index, onContact, highlighted, cardRef }) => {
           borderRadius: '20px',
           overflow: 'hidden',
           border: `1.5px solid ${highlighted ? colors.accent : colors.border}`,
-          boxShadow: highlighted 
-            ? `0 8px 32px ${colors.accent}20` 
-            : '0 4px 24px rgba(0,0,0,0.06)',
+          boxShadow: '0 2px 10px rgba(0,0,0,0.05)',
           transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
         }}
       >
@@ -144,55 +138,6 @@ const ServiceCard = ({ service, index, onContact, highlighted, cardRef }) => {
           </svg>
         </div>
 
-        {/* Layer 2: Organic abstract shapes - inspired by African landscapes */}
-        <div style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          pointerEvents: 'none',
-          zIndex: 0
-        }}>
-          {/* Large organic circle - top right */}
-          <div style={{
-            position: 'absolute',
-            top: '-10%',
-            right: '-5%',
-            width: '45%',
-            height: '45%',
-            borderRadius: '63% 37% 54% 46% / 55% 48% 52% 45%',
-            background: `radial-gradient(circle at 30% 30%, ${colors.abstractColor}, transparent)`,
-            filter: 'blur(30px)',
-            transform: 'rotate(-15deg)',
-          }} />
-          
-          {/* Medium organic blob - bottom left */}
-          <div style={{
-            position: 'absolute',
-            bottom: '-5%',
-            left: '-8%',
-            width: '35%',
-            height: '40%',
-            borderRadius: '42% 58% 65% 35% / 40% 45% 55% 60%',
-            background: `radial-gradient(circle at 70% 70%, ${colors.abstractColor}, transparent)`,
-            filter: 'blur(25px)',
-            transform: 'rotate(10deg)',
-          }} />
-
-          {/* Small accent blob - bottom right */}
-          <div style={{
-            position: 'absolute',
-            bottom: '15%',
-            right: '-3%',
-            width: '20%',
-            height: '25%',
-            borderRadius: '60% 40% 35% 65% / 45% 55% 45% 55%',
-            background: `radial-gradient(circle at 40% 60%, ${colors.accent}15, transparent)`,
-            filter: 'blur(20px)',
-          }} />
-        </div>
-
         {/* Layer 3: African architectural geometric lines */}
         <div style={{
           position: 'absolute',
@@ -215,7 +160,7 @@ const ServiceCard = ({ service, index, onContact, highlighted, cardRef }) => {
             </g>
 
             {/* Bottom-right stepped pattern (like African art) */}
-            <g transform="translate(85%, 85%)" opacity="0.25">
+            <g transform="translate(280, 300)" opacity="0.25">
               <path d="M-30,10 L-20,10 L-20,0 L-10,0 L-10,-10 L0,-10" 
                 fill="none" stroke={colors.secondary} strokeWidth="1.5"/>
               <path d="M-30,20 L-15,20 L-15,10 L-5,10 L-5,0 L0,0" 
@@ -245,17 +190,11 @@ const ServiceCard = ({ service, index, onContact, highlighted, cardRef }) => {
                 height: 56,
                 borderRadius: 16,
                 flexShrink: 0,
-                background: service.isPrimary 
-                  ? `${colors.gradient}` 
-                  : `linear-gradient(135deg, ${colors.background}, ${colors.background})`,
+                background: service.isPrimary ? colors.primary : colors.background,
                 border: `2px solid ${service.isPrimary ? 'transparent' : colors.accent}30`,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                boxShadow: service.isPrimary 
-                  ? `0 4px 16px ${colors.accent}40`
-                  : `0 2px 8px rgba(0,0,0,0.04)`,
-                backdropFilter: 'blur(4px)',
               }}
             >
               <Icon 
@@ -333,6 +272,7 @@ const ServiceCard = ({ service, index, onContact, highlighted, cardRef }) => {
                 borderRadius: '20px',
                 cursor: 'pointer',
                 padding: '4px 12px',
+                minHeight: 44,
                 display: 'flex',
                 alignItems: 'center',
                 gap: '4px',
@@ -419,9 +359,7 @@ const ServiceCard = ({ service, index, onContact, highlighted, cardRef }) => {
               onClick={() => onContact(service.id)}
               className="svc-card-cta"
               style={{
-                background: service.isPrimary 
-                  ? colors.gradient
-                  : 'transparent',
+                background: service.isPrimary ? colors.primary : 'transparent',
                 color: service.isPrimary ? "#fff" : colors.primary,
                 border: service.isPrimary 
                   ? 'none'
@@ -436,9 +374,7 @@ const ServiceCard = ({ service, index, onContact, highlighted, cardRef }) => {
                 maxWidth: '240px',
                 margin: '0 auto',
                 display: 'block',
-                boxShadow: service.isPrimary 
-                  ? `0 4px 16px ${colors.primary}30`
-                  : '0 2px 8px rgba(0,0,0,0.04)',
+
                 letterSpacing: '0.02em',
                 position: 'relative',
                 overflow: 'hidden',
@@ -446,7 +382,7 @@ const ServiceCard = ({ service, index, onContact, highlighted, cardRef }) => {
               onMouseEnter={(e) => {
                 if (service.isPrimary) {
                   e.target.style.transform = 'translateY(-2px)';
-                  e.target.style.boxShadow = `0 6px 24px ${colors.primary}40`;
+                  e.target.style.boxShadow = 'none';
                 } else {
                   e.target.style.background = `${colors.accent}10`;
                   e.target.style.borderColor = colors.primary;
@@ -456,7 +392,7 @@ const ServiceCard = ({ service, index, onContact, highlighted, cardRef }) => {
               onMouseLeave={(e) => {
                 if (service.isPrimary) {
                   e.target.style.transform = 'translateY(0)';
-                  e.target.style.boxShadow = `0 4px 16px ${colors.primary}30`;
+                  e.target.style.boxShadow = 'none';
                 } else {
                   e.target.style.background = 'transparent';
                   e.target.style.borderColor = `${colors.accent}40`;
@@ -464,17 +400,7 @@ const ServiceCard = ({ service, index, onContact, highlighted, cardRef }) => {
                 }
               }}
             >
-              {/* Subtle shimmer effect overlay */}
-              <div style={{
-                position: 'absolute',
-                top: 0,
-                left: '-100%',
-                width: '100%',
-                height: '100%',
-                background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)',
-                transition: 'left 0.5s ease',
-              }} className="shimmer-overlay" />
-              {service.isPrimary ? "Book Your Tour" : "Contact Us"}
+              {service.isPrimary ? "Explore Tours" : "Explore & Book"}
             </button>
           </div>
         </div>

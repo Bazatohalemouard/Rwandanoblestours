@@ -172,6 +172,8 @@ export const BookingModal = ({ trip, isOpen, onClose }) => {
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [reference, setReference] = useState("");
+  const [submitError, setSubmitError] = useState("");
 
   // Lock body scroll when open
   useEffect(() => {
@@ -206,6 +208,8 @@ export const BookingModal = ({ trip, isOpen, onClose }) => {
         setForm(INITIAL_FORM);
         setErrors({});
         setSubmitted(false);
+        setReference("");
+        setSubmitError("");
       }, 300);
     }
   }, [isOpen]);
@@ -245,6 +249,7 @@ export const BookingModal = ({ trip, isOpen, onClose }) => {
 
   const handleSubmit = async () => {
     setSubmitting(true);
+    setSubmitError("");
     try {
       trackEvent (
         "Lead",
@@ -253,12 +258,17 @@ export const BookingModal = ({ trip, isOpen, onClose }) => {
       )
       const result = await submitBooking(form, trip);
       if (result.success) {
+        setReference(result.data?.reference || "");
         setSubmitted(true);
       } else {
         console.error('Booking submission failed:', result.error);
+        setSubmitError(
+          "We could not send your request just then. Please try again, or message us on WhatsApp and we will arrange it."
+        );
       }
     } catch (error) {
       console.error('Unexpected error during booking:', error);
+      setSubmitError("Something went wrong on our side. Please try again in a moment.");
     } finally {
       setSubmitting(false);
     }
@@ -857,6 +867,48 @@ export const BookingModal = ({ trip, isOpen, onClose }) => {
                 </p>
               </div>
 
+              {reference ? (
+                <div
+                  style={{
+                    background: "#fff",
+                    border: `1px solid ${colors.sand}`,
+                    borderRadius: 14,
+                    padding: "16px 20px",
+                    width: "100%",
+                    textAlign: "center",
+                  }}
+                >
+                  <p
+                    style={{
+                      fontSize: 11,
+                      fontWeight: 700,
+                      letterSpacing: "0.1em",
+                      textTransform: "uppercase",
+                      color: colors.textMuted,
+                      margin: "0 0 6px",
+                    }}
+                  >
+                    Your booking reference
+                  </p>
+                  <p
+                    style={{
+                      fontSize: 22,
+                      fontWeight: 800,
+                      letterSpacing: "0.04em",
+                      color: colors.brand,
+                      fontFamily: "'Nunito', sans-serif",
+                      margin: 0,
+                    }}
+                  >
+                    {reference}
+                  </p>
+                  <p style={{ fontSize: 12.5, color: colors.textMuted, margin: "8px 0 0" }}>
+                    Keep this number. You can use it with your email to check progress on our
+                    Track booking page.
+                  </p>
+                </div>
+              ) : null}
+
               {/* What's next */}
               <div
                 style={{
@@ -937,6 +989,24 @@ export const BookingModal = ({ trip, isOpen, onClose }) => {
               </button>
             </div>
           )}
+
+          {submitError && !submitted ? (
+            <p
+              role="alert"
+              style={{
+                background: "#FFF3EF",
+                border: "1px solid #E8B7A4",
+                borderRadius: 12,
+                padding: "12px 14px",
+                color: "#9A3B22",
+                fontSize: 13.5,
+                lineHeight: 1.6,
+                margin: "20px 0 0",
+              }}
+            >
+              {submitError}
+            </p>
+          ) : null}
 
           {/* ── Navigation buttons ────────────────────────────────────── */}
           {!submitted && (
@@ -1023,6 +1093,8 @@ export const BookingModal = ({ trip, isOpen, onClose }) => {
 
 BookingModal.propTypes = {
   trip: PropTypes.shape({
+    id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+    serviceLabel: PropTypes.string,
     title: PropTypes.string.isRequired,
     price: PropTypes.number.isRequired,
     currency: PropTypes.string,

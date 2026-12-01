@@ -9,11 +9,13 @@ import ugandaFlag from "../assets/flags/uganda.png";
 import tanzaniaFlag from "../assets/flags/tanzania.png";
 import burundiFlag from "../assets/flags/burundi.png";
 import kenyaFlag from "../assets/flags/kenya.png";
+import southSudanFlag from "../assets/flags/south-sudan.png";
 
 // ─── Locations Page ───────────────────────────────────────────────────────────
 export const LocationsPage = ({ setPage }) => {
   const [locations, setLocations] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [locationsError, setLocationsError] = useState("");
   const [countries, setCountries] = useState([]);
   const [countriesLoading, setCountriesLoading] = useState(true);
 
@@ -25,22 +27,43 @@ export const LocationsPage = ({ setPage }) => {
     if (country === "Tanzania") return tanzaniaFlag;
     if (country === "Burundi") return burundiFlag;
     if (country === "Kenya") return kenyaFlag;
+    if (country === "South Sudan") return southSudanFlag;
     return "";
   }
 
 
   useEffect(() => {
-    fetchLocations().then((data) => {
-      setLocations(data);
-      setLoading(false);
-    });
+    let active = true;
+    fetchLocations()
+      .then((data) => {
+        if (active) setLocations(data);
+      })
+      .catch(() => {
+        if (active) setLocationsError("We could not load our places just now. Please try again in a moment.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {
-    fetchCountries().then((data) => {
-      setCountries(data);
-      setCountriesLoading(false);
-    });
+    let active = true;
+    fetchCountries()
+      .then((data) => {
+        if (active) setCountries(data);
+      })
+      .catch(() => {
+        if (active) setCountries([]);
+      })
+      .finally(() => {
+        if (active) setCountriesLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const filtered =
@@ -90,7 +113,7 @@ export const LocationsPage = ({ setPage }) => {
             lineHeight: 1.7,
           }}
         >
-          You gate way to East Africa starts here. Discover:Rwanda, Uganda, Tanzania, Kenya and Burundi.
+          This is where your East Africa trip starts. We guide in Rwanda, Uganda, Tanzania, Kenya and Burundi.
         </p>
 
         {/* Filter tabs */}
@@ -118,7 +141,7 @@ export const LocationsPage = ({ setPage }) => {
 
                 <img
                   src={fetchCountryFlag(f.name)}
-                  alt={f.name}
+                  alt=""
                   style={{ width: 16, height: 16, borderRadius: "50%", objectFit: "cover" }}
                 />
 
@@ -137,6 +160,7 @@ export const LocationsPage = ({ setPage }) => {
                 >
                 </span>
               )}
+              <span style={{ marginLeft: 6 }}>{f.name}</span>
             </button>
           ))}
         </div>
@@ -145,6 +169,14 @@ export const LocationsPage = ({ setPage }) => {
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "48px 24px" }}>
         {loading ? (
           <Spinner />
+        ) : locationsError ? (
+          <div role="alert" style={{ color: colors.brand, fontSize: 15, lineHeight: 1.7 }}>
+            {locationsError} In the meantime, ask us about a place and we will send you a short guide.
+          </div>
+        ) : filtered.length === 0 ? (
+          <div style={{ color: colors.textMuted, fontSize: 15, lineHeight: 1.7 }}>
+            We are adding place guides. Ask us about Rwanda, Uganda, Tanzania, Kenya or Burundi and we will help you plan.
+          </div>
         ) : (
           <div
             style={{

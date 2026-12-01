@@ -59,11 +59,7 @@ function injectStyles() {
     }
 
     .pgh-title {
-      background: linear-gradient(90deg, #ffffff 0%, #f4ead9 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
+      color: #fff;
     }
 
     /* -----------------------------------------------------------------
@@ -107,6 +103,12 @@ function injectStyles() {
       .pgh-hills-mid { display: block; }
     }
 
+    .pgh-breadcrumb a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .pgh-route path,
       .pgh-route circle {
@@ -146,28 +148,17 @@ export default function PageHeader({
   }, []);
 
   const c = { ...defaultTheme, ...colors };
-  const uid = React.useId ? React.useId().replace(/:/g, "") : "pgh";
+  const uid = React.useId().replace(/:/g, "");
 
   return (
     <header
       className={`pgh-root${className ? ` ${className}` : ''}`}
       style={{
-        background: `linear-gradient(135deg, ${c.jungle} 0%, ${c.jungleLight} 100%)`,
+        background: c.jungle,
         padding: "20px 16px 24px",
         ...style
       }}
     >
-      {/* Dawn glow — the sun catching the ridgelines at first light */}
-      <svg className="pgh-hills-glow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <radialGradient id={`glow-${uid}`} cx="78%" cy="8%" r="55%">
-            <stop offset="0%" stopColor={c.sunset} stopOpacity="0.22" />
-            <stop offset="100%" stopColor={c.sunset} stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <rect width="100" height="100" fill={`url(#glow-${uid})`} />
-      </svg>
-
       {/* Far ridge — faintest, sets the sense of many hills receding into haze */}
       <svg className="pgh-hills-far" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
         <path

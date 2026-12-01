@@ -1,5 +1,5 @@
 /**
- * heroData.js
+ * herodata.js
  * All static content for the Hero section.
  * No JSX, no component logic — pure data only.
  */
@@ -16,7 +16,7 @@ export const SERVICES = [
   {
     id: "tours",
     name: "Tours & Safaris",
-    tagline: "Expert-led safari & cultural tours",
+    tagline: "Gorillas, game drives and good guides",
     icon: IconTrekking,
     isPrimary: false,
     page: "tours",
@@ -24,7 +24,7 @@ export const SERVICES = [
   {
     id: "car-rentals",
     name: "Car Rentals",
-    tagline: "Self-drive or chauffeured",
+    tagline: "Your keys or our driver",
     icon: IconCarSuv,
     isPrimary: false,
     page: "car-rentals",
@@ -32,7 +32,7 @@ export const SERVICES = [
   {
     id: "airport-transfers",
     name: "Airport Transfers",
-    tagline: "Meet & greet included",
+    tagline: "A driver waiting at arrivals",
     icon: IconBuildingAirport,
     isPrimary: false,
     page: "airport-transfers",
@@ -40,7 +40,7 @@ export const SERVICES = [
   {
     id: "taxi",
     name: "Transport Services",
-    tagline: "City & inter-city rides",
+    tagline: "Rides across Kigali and beyond",
     icon: IconCar,
     isPrimary: false,
     page: "taxi",
@@ -48,7 +48,7 @@ export const SERVICES = [
   {
     id: "hotels",
     name: "Hotel Bookings",
-    tagline: "Budget to luxury stays",
+    tagline: "Beds from budget to five star",
     icon: IconBuildingEstate,
     isPrimary: false,
     page: "hotels",
@@ -57,13 +57,13 @@ export const SERVICES = [
 
 // ─── Hero copy ────────────────────────────────────────────────────────────────
 export const HERO_COPY = {
-  badge: "East Africa's Premier Travel Partner",
-  headline: "One Partner.",
-  headlineEm: "For, Every Tour & Safaris Detail.",
+  badge: "Based in Kigali. Guiding East Africa.",
+  headline: "Come for the gorillas.",
+  headlineEm: "Stay for the people.",
   subheadline:
-    "From guided tours & wildlife safaris, to hotel bookings and airport pickups; we handle every detail so you travel with full comfort. Specialized in Rwanda adventures, communities, city tours; and other East Africa destinations.",
-  servicesLabel: "Our services",
-  destinationsLabel: "Where do you want to go?",
-  ctaPrimary: "Explore Trips",
-  ctaSecondary: "Our Services",
+    "We live here and we guide here. We know the trail up to the gorillas in Volcanoes, the canopy walk at Nyungwe, the lions in Akagera and the slow days on Lake Kivu. Tell us your dates and we will sort the rest.",
+  servicesLabel: "What we do",
+  destinationsLabel: "Where to next?",
+  ctaPrimary: "See our trips",
+  ctaSecondary: "Our services",
 };

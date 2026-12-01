@@ -70,7 +70,7 @@ if (typeof document !== "undefined" && !document.getElementById("expedition-hero
  *  templated hero — bolder edges, asymmetric placement, earthy tints only. */
 const GeoShapes = () => (
   <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <span className="absolute -right-16 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,var(--exp-ochre)_0%,transparent_70%)] opacity-20" />
+    <span className="absolute right-0 top-10 hidden h-24 w-24 rotate-6 border border-[var(--exp-sand)]/10 sm:block" />
     <span className="absolute left-[-3.5rem] top-1/3 hidden h-56 w-56 rotate-45 border border-[var(--exp-sand)]/10 sm:block" />
     <span className="absolute bottom-6 right-[10%] hidden h-36 w-36 rotate-12 border border-[var(--exp-ochre)]/25 [clip-path:polygon(50%_0%,0%_100%,100%_100%)] lg:block" />
   </div>
@@ -259,8 +259,7 @@ export const HeroServices = ({ countries, countriesLoading, setPage, fetchCountr
     <section
       className="relative w-full overflow-hidden font-['Inter']"
       style={{
-        backgroundImage:
-          "radial-gradient(circle at 15% -10%, rgba(201,154,59,0.16), transparent 45%), radial-gradient(circle at 100% 115%, rgba(177,80,43,0.18), transparent 50%), linear-gradient(180deg, var(--exp-ink), #10140d)",
+        backgroundColor: "#14160F",
       }}
     >
       <GeoShapes />

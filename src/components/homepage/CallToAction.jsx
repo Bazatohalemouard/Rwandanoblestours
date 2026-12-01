@@ -5,8 +5,8 @@ export const CallToAction = ({ setPage }) => {
   return (
     <section
       style={{
-        background: `linear-gradient(135deg, ${colors.jungle} 0%, ${colors.jungleLight} 100%)`,
-        padding: "80px 24px",
+        background: colors.jungle,
+        padding: "72px 20px",
         textAlign: "center",
       }}
     >
@@ -20,7 +20,7 @@ export const CallToAction = ({ setPage }) => {
             margin: "0 0 16px",
           }}
         >
-          Ready for Your African Adventure?
+          Let's plan the days you will talk about
         </h2>
         <p
           style={{
@@ -30,8 +30,8 @@ export const CallToAction = ({ setPage }) => {
             margin: "0 0 36px",
           }}
         >
-          Our expert team is ready to craft your perfect itinerary. Every
-          journey is unique — let's build yours together.
+          Tell us the places you want to see and the days you have. We will send
+          back a simple plan with honest prices.
         </p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
           <button

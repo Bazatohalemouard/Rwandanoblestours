@@ -125,7 +125,9 @@ export const Navbar = ({ activePage, setPage }) => {
             display: "none",
             flexDirection: "column",
             gap: 5,
-            padding: 8,
+            padding: 10,
+            minWidth: 44,
+            minHeight: 44,
           }}
         >
           {[0, 1, 2].map((i) => (

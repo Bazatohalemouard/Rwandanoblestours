@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import { Spinner } from "../../components/Spinner";
 import { TripCard } from "../../components/TripCard";
 
-export const FeaturedTrips = ({ trips, tripsLoading, setPage }) => {
+export const FeaturedTrips = ({ trips, tripsLoading, tripsError, setPage }) => {
     return (
         <section style={{ background: "#fff", padding: "80px 24px" }}>
             <div style={{ maxWidth: 1200, margin: "0 auto" }}>
@@ -28,7 +28,7 @@ export const FeaturedTrips = ({ trips, tripsLoading, setPage }) => {
                                 marginBottom: 8,
                             }}
                         >
-                            Featured Journeys
+                            Out on the trail
                         </p>
                         <h2
                             style={{
@@ -39,7 +39,7 @@ export const FeaturedTrips = ({ trips, tripsLoading, setPage }) => {
                                 margin: 0,
                             }}
                         >
-                            Most Popular Trips
+                            Trips people ask for most
                         </h2>
                     </div>
                     <button
@@ -64,12 +64,20 @@ export const FeaturedTrips = ({ trips, tripsLoading, setPage }) => {
                             e.currentTarget.style.color = colors.brand;
                         }}
                     >
-                        View All Trips
+                        See every trip
                     </button>
                 </div>
 
                 {tripsLoading ? (
                     <Spinner />
+                ) : tripsError ? (
+                    <p role="alert" style={{ color: colors.brand, fontSize: 15, lineHeight: 1.7, margin: 0 }}>
+                        {tripsError} If you still need ideas, send us a note and we will reply with a short list.
+                    </p>
+                ) : trips.length === 0 ? (
+                    <p style={{ color: colors.textMuted, fontSize: 15, lineHeight: 1.7, margin: 0 }}>
+                        Our published trips are being updated. Tell us the dates and places you have in mind and we will send you a plan with prices.
+                    </p>
                 ) : (
                     <div
                         style={{
@@ -91,5 +99,6 @@ export const FeaturedTrips = ({ trips, tripsLoading, setPage }) => {
 FeaturedTrips.propTypes = {
     trips: PropTypes.array.isRequired,
     tripsLoading: PropTypes.bool.isRequired,
+    tripsError: PropTypes.string,
     setPage: PropTypes.func.isRequired
 };

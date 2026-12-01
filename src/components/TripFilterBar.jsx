@@ -29,7 +29,7 @@ function injectStyles() {
     .tfb-seam {
       height: 3px;
       width: 100%;
-      background: linear-gradient(90deg, ${accent.sunset} 0%, ${accent.jungleLight} 65%, ${accent.jungle} 100%);
+      background: ${accent.jungle};
     }
 
     .tfb-toggle {

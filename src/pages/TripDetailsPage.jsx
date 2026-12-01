@@ -495,7 +495,7 @@ export const TripDetailsPage = ({ setPage }) => {
               {[
                 { icon: secureIcon, text: "Secure booking" },
                 { icon: guaranteeIcon, text: "Required permits guaranteed" },
-              ].map((item, i) => (
+              ].map((item) => (
                 <div key={item.text} style={{ display: "flex", alignItems: "center", gap: 10 }}>
                   <img src={item.icon} alt={item.text} style={{ width: 18, height: 18, objectFit: "contain", flexShrink: 0 }} />
                   <span style={{ fontSize: 12.5, color: colors.brand, fontWeight: 500 }}>{item.text}</span>

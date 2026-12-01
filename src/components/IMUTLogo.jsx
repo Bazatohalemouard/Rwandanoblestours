@@ -6,6 +6,7 @@ export const IMUTLogo = ({ size = 40, light = false }) => (
     src="/imut-logo.png"
     alt="Rwanda Noble Tours"
     className="imut-logo"
+    data-light={light}
     style={{
       height: size,
       width: "auto",

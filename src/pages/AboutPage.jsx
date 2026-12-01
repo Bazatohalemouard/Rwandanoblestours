@@ -1,10 +1,6 @@
 import PropTypes from "prop-types";
 import { colors } from "../theme/colors";
 import { useSEO, buildOrganizationSchema, buildWebPageSchema } from "../utils/useSEO";
-import conservationIcon from "../assets/icons/forest-conservation.png";
-import communityIcon from "../assets/icons/teamwork.png";
-import authenticIcon from "../assets/icons/authenticity.png";
-import excellenceIcon from "../assets/icons/excellence.png";
 import ceoIcon from "../assets/icons/man.png";
 import guideIcon from "../assets/icons/tour-guide.png";
 import customerSupportIcon from "../assets/icons/customer-service.png";
@@ -12,14 +8,59 @@ import emailIcon from "../assets/icons/email.png";
 import phoneIcon from "../assets/icons/phone.png";
 import PageHeader from "../components/PageHeader";
 
-// ─── About Page ───────────────────────────────────────────────────────────────
+const PHOTOS = {
+  gorillas:
+    "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777731334/gorilla_3_vetgvl.png",
+  kigali:
+    "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777731890/kigali_city_gvww9w.jpg",
+  nyungwe:
+    "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777731321/canopy_2_detqqd.jpg",
+  akagera:
+    "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777731330/akagera_5_ivojur.jpg",
+  kivu: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777731332/kivu_boat_3_nscpws.png",
+};
+
+const fallBack = (event) => {
+  if (event.currentTarget.dataset.fallback) return;
+  event.currentTarget.dataset.fallback = "true";
+  event.currentTarget.src = "/images/img_placeholder.png";
+};
+
+const sectionStyle = {
+  maxWidth: 1100,
+  margin: "0 auto",
+};
+
+const labelStyle = {
+  color: colors.gold,
+  fontSize: 12.5,
+  fontWeight: 800,
+  letterSpacing: "0.12em",
+  textTransform: "uppercase",
+  margin: "0 0 10px",
+};
+
+const headingStyle = {
+  fontSize: "clamp(26px, 4vw, 40px)",
+  color: colors.brand,
+  fontFamily: "'Nunito', sans-serif",
+  fontWeight: 700,
+  margin: "0 0 14px",
+};
+
 export const AboutPage = ({ setPage }) => {
   useSEO({
     title: "About Us | Rwanda Noble Tours & Travel",
-    description: "Rwanda Noble Tours leads authentic safaris across Rwanda, with expert-guided tours extending into Uganda, Kenya, Tanzania, Burundi, and South Sudan.",
+    description:
+      "Meet the Kigali team behind Rwanda Noble Tours. We guide gorilla treks in Volcanoes, game drives in Akagera and forest walks in Nyungwe.",
     schemas: [
       buildOrganizationSchema(),
-      buildWebPageSchema({ name: "About Us", description: "Rwanda Noble Tours leads authentic safaris across Rwanda, with expert-guided tours extending into Uganda, Kenya, Tanzania, Burundi, and South Sudan.", path: "/about" }),
+      buildWebPageSchema({
+        name: "About Us",
+        description:
+          "Meet the Kigali team behind Rwanda Noble Tours. We guide gorilla treks in Volcanoes, game drives in Akagera and forest walks in Nyungwe.",
+        path: "/about",
+      }),
     ],
     breadcrumbs: [
       { name: "Home", url: "/" },
@@ -31,81 +72,109 @@ export const AboutPage = ({ setPage }) => {
     {
       name: "Jean Bosco Nshimiyimana",
       role: "Managing Director",
-      email: 'nshimiyebosco@rwandanoble.tours',
-      phone: '(+250) 788 608 794',
+      email: "nshimiyebosco@rwandanoble.tours",
+      phone: "(+250) 788 608 794",
       emoji: ceoIcon,
     },
     {
       name: "Mathieu Uwashema",
-      role: "Head of tour guide.",
-      email: 'uwamathieu@rwandanoble.tours',
-      phone: '(+250) 780 375 925',
+      role: "Head of guides",
+      email: "uwamathieu@rwandanoble.tours",
+      phone: "(+250) 780 375 925",
       emoji: guideIcon,
     },
     {
       name: "Customer Support",
-      role: "Reach us for any inquiries",
-      email: 'customer.support@rwandanoble.tours',
-      phone: '(+250) 789 925 766',
+      role: "Here for your questions",
+      email: "customer.support@rwandanoble.tours",
+      phone: "(+250) 789 925 766",
       emoji: customerSupportIcon,
     },
   ];
 
   const values = [
     {
-      icon: conservationIcon,
-      title: "Conservation First",
-      desc: "10% of every booking goes directly to gorilla and chimpanzee conservation programs.",
+      image: PHOTOS.gorillas,
+      title: "Keep the wild wild",
+      desc: "Part of every booking goes to gorilla and chimpanzee conservation. We follow the park rules on every trek.",
+      wide: true,
     },
     {
-      icon: communityIcon,
-      title: "Community Rooted",
-      desc: "We employ local guides, partner with community lodges, and support village development.",
+      image: PHOTOS.kigali,
+      title: "Hire close to home",
+      desc: "Our guides, drivers and cooks live in the places we visit. We buy supplies from local shops.",
     },
     {
-      icon: authenticIcon,
-      title: "Authentic Experiences",
-      desc: "No cookie-cutter tours — every itinerary is crafted to feel genuinely East African.",
+      image: PHOTOS.nyungwe,
+      title: "Plan for real people",
+      desc: "Some days you want a dawn start. Some days you want a late breakfast. We ask, then we build the day.",
     },
     {
-      icon: excellenceIcon,
-      title: "Excellence Always",
-      desc: "From airport pickup to the last game drive, every detail is carefully managed.",
+      image: PHOTOS.akagera,
+      title: "Take care of the details",
+      desc: "Permits, park fees, seats and rooms are checked before you travel. You get one name to call if anything changes.",
     },
   ];
 
   return (
-    <div style={{ paddingTop: 68, minHeight: "100vh" }}>
-      <PageHeader title={'Who We Are'} breadcrumb={
-        <span>
-          <a href="/">Home</a> / <span>About Us</span>
-        </span>
-      } />
+    <div style={{ paddingTop: 68, minHeight: "100vh", background: colors.cream }}>
+      <PageHeader
+        title="Who we are"
+        breadcrumb={
+          <span>
+            <a href="/">Home</a> / <span>About Us</span>
+          </span>
+        }
+      />
 
-      {/* Story section */}
-      <section style={{ background: colors.cream, padding: "15px 20px" }}>
+      {/* Story: photo sits beside the copy, then swaps sides further down */}
+      <section style={{ background: colors.cream, padding: "44px 20px 64px" }}>
         <div
           style={{
-            maxWidth: 1200,
-            margin: "0 auto",
+            ...sectionStyle,
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-            gap: 40,
+            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+            gap: "clamp(24px, 5vw, 56px)",
             alignItems: "center",
           }}
         >
-          <div>
-            <h2
-              style={{
-                fontSize: "clamp(26px, 3.5vw, 40px)",
-                color: colors.brand,
-                fontFamily: "'Nunito', sans-serif",
-                fontWeight: 700,
-                margin: "0 0 10px",
-              }}
-            >
-              Get to know us
-            </h2>
+          <div style={{ order: 2 }}>
+            <div style={{ position: "relative", paddingTop: 8 }}>
+              <div
+                style={{
+                  position: "absolute",
+                  top: 0,
+                  left: 18,
+                  right: -10,
+                  bottom: -14,
+                  border: `1px solid ${colors.gold}`,
+                  borderRadius: 20,
+                }}
+              />
+              <img
+                src={PHOTOS.gorillas}
+                alt="Mountain gorillas in Volcanoes National Park"
+                loading="lazy"
+                onError={fallBack}
+                style={{
+                  position: "relative",
+                  display: "block",
+                  width: "100%",
+                  minHeight: 260,
+                  maxHeight: 420,
+                  objectFit: "cover",
+                  borderRadius: 18,
+                }}
+              />
+            </div>
+            <p style={{ fontSize: 12.5, color: colors.textMuted, margin: "16px 0 0" }}>
+              Volcanoes National Park, early morning.
+            </p>
+          </div>
+
+          <div style={{ order: 1 }}>
+            <p style={labelStyle}>A little background</p>
+            <h2 style={headingStyle}>We started with luggage, not safaris</h2>
             <p
               style={{
                 color: colors.textMuted,
@@ -114,9 +183,9 @@ export const AboutPage = ({ setPage }) => {
                 margin: "0 0 16px",
               }}
             >
-              IMUT stands for International Marathon United Technology, a name rooted in our origins as a logistics company.
-              Our hearts, though, were always drawn to the wild. That passion led us to create Rwanda Noble Tours, a specialist division dedicated to authentic East African adventures.
-
+              IMUT began as International Marathon United Technology, moving people and
+              equipment around East Africa. We learned the roads, the border crossings and
+              how to fix a problem at short notice.
             </p>
             <p
               style={{
@@ -126,7 +195,10 @@ export const AboutPage = ({ setPage }) => {
                 margin: "0 0 24px",
               }}
             >
-              While Rwanda remains the heart of what we do, our guides also lead tours through Uganda, Kenya, Tanzania, Burundi, and South Sudan, bringing the same depth of local knowledge and care to every region we cover.
+              Rwanda Noble Tours grew out of that work. We are based in Kigali. Our guides
+              lead treks to the gorillas in Volcanoes, walks through the canopy at Nyungwe,
+              drives among the lions in Akagera and quiet days on Lake Kivu. We also take
+              travellers to Uganda, Kenya, Tanzania, Burundi and South Sudan.
             </p>
             <button
               onClick={() => setPage("contact", null, "About Us Page")}
@@ -136,222 +208,227 @@ export const AboutPage = ({ setPage }) => {
                 border: "none",
                 cursor: "pointer",
                 padding: "14px 28px",
+                minHeight: 48,
                 borderRadius: 12,
                 fontSize: 15,
                 fontWeight: 600,
               }}
             >
-              Get in Touch
+              Talk to us
             </button>
           </div>
         </div>
       </section>
 
-      {/* Values */}
-      <section style={{ background: "#fff", padding: "20px 20px" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: 48 }}>
+      {/* A wider pause in the page, image first on small screens */}
+      <section style={{ background: "#fff", padding: "0 20px 56px" }}>
+        <div
+          style={{
+            ...sectionStyle,
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gap: "clamp(20px, 4vw, 40px)",
+            alignItems: "center",
+          }}
+        >
+          <img
+            src={PHOTOS.kivu}
+            alt="Boats on Lake Kivu"
+            loading="lazy"
+            onError={fallBack}
+            style={{
+              width: "100%",
+              height: "clamp(220px, 32vw, 360px)",
+              objectFit: "cover",
+              borderRadius: 18,
+              display: "block",
+            }}
+          />
+          <div>
+            <p style={labelStyle}>Why we do it</p>
+            <h2 style={headingStyle}>The country stays with you</h2>
             <p
               style={{
-                color: colors.gold,
-                fontSize: 13,
-                fontWeight: 700,
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                marginBottom: 12,
+                color: colors.textMuted,
+                fontSize: 15.5,
+                lineHeight: 1.8,
+                margin: "0 0 12px",
               }}
             >
-              What Guides Us
+              An hour with a gorilla family in the mist changes how you see the world. So does
+              a boat ride on Lake Kivu with the volcanoes behind you, or a first sighting of
+              elephants in Akagera.
             </p>
-            <h2
+            <p
               style={{
-                fontSize: "clamp(26px, 4vw, 40px)",
-                color: colors.brand,
-                fontFamily: "'Nunito', sans-serif",
-                fontWeight: 700,
+                color: colors.textMuted,
+                fontSize: 15.5,
+                lineHeight: 1.8,
                 margin: 0,
               }}
             >
-              Our Core Values
-            </h2>
+              We still get that feeling when we plan a trip. That is why we keep our groups
+              small and our guides with the same families for years.
+            </p>
           </div>
+        </div>
+      </section>
+
+      {/* Values: one wider photo, then an uneven pair */}
+      <section style={{ background: colors.cream, padding: "48px 20px 64px" }}>
+        <div style={sectionStyle}>
+          <p style={labelStyle}>What matters to us</p>
+          <h2 style={{ ...headingStyle, marginBottom: 32 }}>How we work</h2>
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-              gap: 24,
+              gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
+              gap: 20,
             }}
           >
             {values.map((v) => (
               <div
                 key={v.title}
                 style={{
-                  background: colors.cream,
+                  background: "#fff",
                   borderRadius: 16,
-                  padding: "28px 22px",
+                  overflow: "hidden",
                   border: `1px solid ${colors.sand}`,
                 }}
               >
-                <img alt={v.title} src={v.icon} style={{ width: 48, height: 48, marginBottom: 14 }} />
-                <h3
+                <img
+                  src={v.image}
+                  alt=""
+                  loading="lazy"
+                  onError={fallBack}
                   style={{
-                    fontSize: 17,
-                    fontWeight: 700,
-                    color: colors.brand,
-                    margin: "0 0 10px",
-                    fontFamily: "'Nunito', sans-serif",
+                    width: "100%",
+                    height: v.wide ? 190 : 150,
+                    objectFit: "cover",
+                    display: "block",
                   }}
-                >
-                  {v.title}
-                </h3>
-                <p
-                  style={{
-                    fontSize: 14,
-                    color: colors.textMuted,
-                    lineHeight: 1.7,
-                    margin: 0,
-                  }}
-                >
-                  {v.desc}
-                </p>
+                />
+                <div style={{ padding: "20px 22px 24px" }}>
+                  <h3
+                    style={{
+                      fontSize: 17,
+                      fontWeight: 700,
+                      color: colors.brand,
+                      margin: "0 0 8px",
+                      fontFamily: "'Nunito', sans-serif",
+                    }}
+                  >
+                    {v.title}
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: 14,
+                      color: colors.textMuted,
+                      lineHeight: 1.7,
+                      margin: 0,
+                    }}
+                  >
+                    {v.desc}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Team */}
-      <section style={{ background: colors.cream, padding: "40px 24px" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-
-          {/* Header */}
-          <div style={{ textAlign: "center", marginBottom: 48 }}>
-            <p style={{
-              color: colors.gold,
-              fontSize: 13,
-              fontWeight: 700,
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
-              marginBottom: 12,
-            }}>
-              The Leadership Behind IMUT
-            </p>
-            <h2 style={{
-              fontSize: "clamp(26px, 4vw, 40px)",
-              color: colors.brand,
-              fontFamily: "'Nunito', sans-serif",
-              fontWeight: 700,
-              margin: 0,
-            }}>
-              Meet Our Team
-            </h2>
-          </div>
-
-          {/* Cards grid — always centered regardless of count */}
-          <div style={{
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "center",
-            gap: 24,
-          }}>
+      {/* Team: no stock portraits, just the people you can actually call */}
+      <section style={{ background: "#fff", padding: "48px 20px 72px" }}>
+        <div style={sectionStyle}>
+          <p style={labelStyle}>The people you deal with</p>
+          <h2 style={{ ...headingStyle, marginBottom: 28 }}>Reach a real person</h2>
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 20,
+            }}
+          >
             {team.map((member) => (
               <div
                 key={member.name}
                 style={{
-                  background: "#fff",
-                  borderRadius: 20,
-                  padding: "32px 24px",
-                  textAlign: "center",
+                  background: colors.cream,
+                  borderRadius: 18,
+                  padding: "24px 22px",
                   border: `1px solid ${colors.sand}`,
                   flex: "1 1 240px",
-                  maxWidth: 300,
+                  maxWidth: 320,
                 }}
               >
-                <div style={{
-                  width: 72,
-                  height: 72,
-                  background: colors.brand,
-                  borderRadius: "50%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: 32,
-                  margin: "0 auto 16px",
-                }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
                   <img
                     src={member.emoji}
-                    alt={member.name}
-                    style={{
-                      width: "70%",
-                      height: "70%",
-                      objectFit: "cover",
-                    }}
+                    alt=""
+                    style={{ width: 44, height: 44, objectFit: "contain", flexShrink: 0 }}
                   />
+                  <div>
+                    <h3
+                      style={{
+                        fontSize: 16,
+                        fontWeight: 700,
+                        color: colors.brand,
+                        fontFamily: "'Nunito', sans-serif",
+                        margin: 0,
+                      }}
+                    >
+                      {member.name}
+                    </h3>
+                    <p
+                      style={{
+                        fontSize: 12,
+                        fontWeight: 700,
+                        color: colors.gold,
+                        letterSpacing: "0.06em",
+                        textTransform: "uppercase",
+                        margin: "2px 0 0",
+                      }}
+                    >
+                      {member.role}
+                    </p>
+                  </div>
                 </div>
-                <h3 style={{
-                  fontSize: 17,
-                  fontWeight: 700,
-                  color: colors.brand,
-                  fontFamily: "'Nunito', sans-serif",
-                  margin: "0 0 4px",
-                }}>
-                  {member.name}
-                </h3>
-                <p style={{
-                  fontSize: 12,
-                  fontWeight: 700,
-                  color: colors.gold,
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  margin: "0 0 12px",
-                }}>
-                  {member.role}
-                </p>
-                <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-
-                  <a href={`mailto:${member.email}`}
+                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  <a
+                    href={`mailto:${member.email}`}
                     style={{
                       display: "flex",
                       alignItems: "center",
-                      justifyContent: "center",
-                      gap: 6,
+                      gap: 8,
+                      minHeight: 40,
                       fontSize: 13,
                       color: colors.brand,
                       textDecoration: "none",
+                      overflowWrap: "anywhere",
                     }}
                   >
-                    <img
-                      src={emailIcon}
-                      alt="Email"
-                      style={{ width: 16, height: 16, flexShrink: 0 }}
-                    />
+                    <img src={emailIcon} alt="" style={{ width: 16, height: 16, flexShrink: 0 }} />
                     {member.email}
                   </a>
-
-
-                  <a href={`tel:${member.phone}`}
+                  <a
+                    href={`tel:${member.phone.replace(/[^+\d]/g, "")}`}
                     style={{
                       display: "flex",
                       alignItems: "center",
-                      justifyContent: "center",
-                      gap: 6,
+                      gap: 8,
+                      minHeight: 40,
                       fontSize: 13,
                       color: colors.brand,
                       textDecoration: "none",
                     }}
                   >
-                    <img
-                      src={phoneIcon}
-                      alt="Phone"
-                      style={{ width: 16, height: 16, flexShrink: 0 }}
-                    />
+                    <img src={phoneIcon} alt="" style={{ width: 16, height: 16, flexShrink: 0 }} />
                     {member.phone}
                   </a>
                 </div>
               </div>
             ))}
           </div>
-
         </div>
       </section>
     </div>

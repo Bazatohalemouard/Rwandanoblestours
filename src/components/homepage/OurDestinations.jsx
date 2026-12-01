@@ -3,10 +3,11 @@ import { colors } from "../../theme/colors";
 import { Spinner } from "../../components/Spinner";
 
 export const OurDestinations = ({ countries, countriesLoading, fetchCountryFlag }) => {
+    const names = countries.map((c) => (typeof c === "string" ? c : c.name)).filter(Boolean);
     const countryText =
-        countries.length > 1
-            ? `${countries.slice(0, -1).join(", ")} and ${countries.slice(-1)}`
-            : countries[0];
+        names.length > 1
+            ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`
+            : names[0] || "Rwanda and its neighbours";
 
     return (
         <section
@@ -62,9 +63,9 @@ export const OurDestinations = ({ countries, countriesLoading, fetchCountryFlag 
                             margin: "0 0 20px",
                         }}
                     >
-                        East Africa,
+                        Places we know
                         <br />
-                        Endless Wonder
+                        well enough to guide
                     </h2>
                     <p
                         style={{
@@ -74,9 +75,8 @@ export const OurDestinations = ({ countries, countriesLoading, fetchCountryFlag 
                             margin: "0 0 32px",
                         }}
                     >
-                        Rwanda Noble Tours operates deep in the heart of East Africa — our
-                        destinations span {countryText}, each with its own wild beauty and
-                        unforgettable experiences.
+                        Our guides work across {countryText}. They know the trails, the
+                        border posts and the best place to stop for coffee.
                     </p>
                 </div>
                 <div
@@ -87,6 +87,11 @@ export const OurDestinations = ({ countries, countriesLoading, fetchCountryFlag 
                     }}
                 >
                     {countriesLoading && (<Spinner />)}
+                    {!countriesLoading && countries.length === 0 && (
+                        <p style={{ color: "rgba(255,255,255,0.75)", fontSize: 14, lineHeight: 1.7 }}>
+                            We are adding our destination guides. Ask us about Rwanda, Uganda, Kenya, Tanzania or Burundi and we will help you plan.
+                        </p>
+                    )}
                     {!countriesLoading && countries.map((c) => (
                         <div
                             key={c.name}
@@ -95,7 +100,6 @@ export const OurDestinations = ({ countries, countriesLoading, fetchCountryFlag 
                                 border: "1px solid rgba(255,255,255,0.15)",
                                 borderRadius: 16,
                                 padding: "24px 20px",
-                                backdropFilter: "blur(8px)",
                             }}
                         >
                             <img

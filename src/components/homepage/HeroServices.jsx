@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import PropTypes from "prop-types";
 import { IconTrekking, IconChevronDown } from "@tabler/icons-react";
 import { SERVICES, HERO_COPY } from "../../api/datasets/herodata";
@@ -89,20 +90,6 @@ if (typeof document !== "undefined" && !document.getElementById("tours-hero-styl
  * Mobile-optimized with reduced complexity but maintained visual impact.
  */
 const AbstractOverlay = () => {
-  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
-
-  useEffect(() => {
-    const updateDimensions = () => {
-      setDimensions({
-        width: window.innerWidth,
-        height: window.innerHeight
-      });
-    };
-    updateDimensions();
-    window.addEventListener('resize', updateDimensions);
-    return () => window.removeEventListener('resize', updateDimensions);
-  }, []);
-
   return (
     <div style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 1, overflow: "hidden" }}>
 
@@ -165,7 +152,7 @@ const AbstractOverlay = () => {
             height: "3px",
             borderRadius: "50%",
             background: "rgba(242,183,5,0.6)",
-            boxShadow: "0 0 8px rgba(242,183,5,0.4)",
+
             animationDelay: `${i * 0.8}s`,
           }} />
         ))}
@@ -184,7 +171,7 @@ const AbstractOverlay = () => {
             height: "2px",
             borderRadius: "50%",
             background: "rgba(232,121,42,0.5)",
-            boxShadow: "0 0 6px rgba(232,121,42,0.3)",
+
             // animationDelay: `${i * 1s}`,
           }} />
         ))}
@@ -203,7 +190,7 @@ const AbstractOverlay = () => {
             height: "2.5px",
             borderRadius: "50%",
             background: "rgba(45,90,39,0.4)",
-            boxShadow: "0 0 5px rgba(45,90,39,0.3)",
+
             animation: `gentlePulse ${3 + i}s ease-in-out ${i * 0.6}s infinite`,
           }} />
         ))}
@@ -221,14 +208,15 @@ const AbstractOverlay = () => {
 
 // ─── Service Card (Compact, Horizontal Layout) ───────────────────────────────
 
-const ServiceCard = ({ service, setPage, index }) => {
+const ServiceCard = ({ service, index }) => {
   const Icon = service.icon;
+  const navigate = useNavigate();
   const [isPressed, setIsPressed] = useState(false);
 
   return (
     <button
       type="button"
-      onClick={() => setPage("services", { id: service.id }, "Hero Section")}
+      onClick={() => navigate(`/services/${service.id}`)}
       onMouseDown={() => setIsPressed(true)}
       onMouseUp={() => setIsPressed(false)}
       onMouseLeave={() => setIsPressed(false)}
@@ -242,7 +230,7 @@ const ServiceCard = ({ service, setPage, index }) => {
         background: service.isPrimary
           ? "white" // Changed to pure white for clarity
           : "white", // Changed to pure white for clarity
-        backdropFilter: "blur(8px)",
+
         border: service.isPrimary
           ? "1.5px solid rgba(45,90,39,0.1)"
           : "1px solid rgba(45,90,39,0.08)",
@@ -251,36 +239,19 @@ const ServiceCard = ({ service, setPage, index }) => {
         textAlign: "left",
         transition: "all 0.2s ease",
         transform: isPressed ? "scale(0.98)" : "scale(1)",
-        boxShadow: service.isPrimary
-          ? "0 4px 16px rgba(20,8,4,0.08)"
-          : "0 2px 8px rgba(20,8,4,0.05)",
+        boxShadow: "none",
         position: "relative",
         overflow: "hidden",
         animationDelay: `${index * 0.1}s`,
       }}
-      aria-label={'Go to ${service.name}'}
+      aria-label={`Go to ${service.name}`}
     >
-      {/* Hover shimmer effect */}
-      <div style={{
-        position: "absolute",
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        background: "linear-gradient(90deg, transparent, rgba(242,183,5,0.06), transparent)",
-        backgroundSize: "200% 100%",
-        animation: "shimmer 3s ease-in-out infinite",
-        opacity: service.isPrimary ? 1 : 0.5,
-      }} />
-
       {/* Icon container */}
       <div style={{
         width: "42px",
         height: "42px",
         borderRadius: "10px",
-        background: service.isPrimary
-          ? "linear-gradient(135deg, rgba(45,90,39,0.08), rgba(74,140,65,0.04))"
-          : "rgba(45,90,39,0.04)",
+        background: "rgba(45,90,39,0.08)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -359,7 +330,7 @@ const ServiceCard = ({ service, setPage, index }) => {
 
 // ─── Hero Section ─────────────────────────────────────────────────────────────
 
-export const HeroServices = ({ countries, countriesLoading, setPage, fetchCountryFlag }) => {
+export const HeroServices = ({ setPage }) => {
   const [visibleServices, setVisibleServices] = useState(4);
   const [showAllMobile, setShowAllMobile] = useState(false);
   const servicesRef = useRef(null);
@@ -393,7 +364,7 @@ export const HeroServices = ({ countries, countriesLoading, setPage, fetchCountr
       display: "flex",
       flexDirection: "column",
       overflow: "hidden",
-      background: "linear-gradient(155deg, #26100A 0%, #5E2B16 48%, #C45A1E 100%)",
+      background: "#3A1C10",
       fontFamily: "'Inter', 'Segoe UI', sans-serif",
     }}>
       {/* Background image */}
@@ -411,7 +382,7 @@ export const HeroServices = ({ countries, countriesLoading, setPage, fetchCountr
       <div style={{
         position: "absolute",
         inset: 0,
-        background: "linear-gradient(180deg, rgba(38,16,9,0.5) 0%, rgba(94,43,22,0.45) 50%, rgba(38,16,9,0.6) 100%)",
+        background: "rgba(32,15,8,0.62)",
         zIndex: 1,
       }} />
 
@@ -441,7 +412,7 @@ export const HeroServices = ({ countries, countriesLoading, setPage, fetchCountr
             lineHeight: 1.2,
             color: "#FFF8EE",
             margin: "20px 0 12px",
-            textShadow: "0 2px 12px rgba(18,7,3,0.5)",
+
           }}>
             {HERO_COPY.headline}{" "}
             <em style={{
@@ -465,7 +436,7 @@ export const HeroServices = ({ countries, countriesLoading, setPage, fetchCountr
               lineHeight: isDesktop ? 1.9 : 1.6,
               maxWidth: "1000px",
               margin: "20px 0 20px",
-              textShadow: "0 1px 8px rgba(18,7,3,0.4)",
+
             }}
           >
             {HERO_COPY.subheadline}
@@ -490,18 +461,18 @@ export const HeroServices = ({ countries, countriesLoading, setPage, fetchCountr
               fontWeight: 600,
               cursor: "pointer",
               fontFamily: "'Inter', sans-serif",
-              boxShadow: "0 4px 12px rgba(45,90,39,0.3)",
+
               transition: "all 0.2s",
               position: "relative",
               overflow: "hidden",
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = "translateY(-1px)";
-              e.currentTarget.style.boxShadow = "0 6px 16px rgba(45,90,39,0.4)";
+              e.currentTarget.style.boxShadow = "none";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = "translateY(0)";
-              e.currentTarget.style.boxShadow = "0 4px 12px rgba(45,90,39,0.3)";
+              e.currentTarget.style.boxShadow = "none";
             }}
           >
             <IconTrekking aria-hidden="true" size={18} />
@@ -544,7 +515,6 @@ export const HeroServices = ({ countries, countriesLoading, setPage, fetchCountr
               <ServiceCard
                 key={service.id}
                 service={service}
-                setPage={setPage}
                 index={index}
               />
             ))}
@@ -562,6 +532,7 @@ export const HeroServices = ({ countries, countriesLoading, setPage, fetchCountr
                 width: "100%",
                 marginTop: "10px",
                 padding: "10px",
+                minHeight: 44,
                 background: "rgba(251,241,228,0.1)",
                 border: "1px solid rgba(251,241,228,0.15)",
                 borderRadius: "10px",
@@ -570,7 +541,7 @@ export const HeroServices = ({ countries, countriesLoading, setPage, fetchCountr
                 fontWeight: 500,
                 cursor: "pointer",
                 fontFamily: "'Inter', sans-serif",
-                backdropFilter: "blur(4px)",
+
                 transition: "all 0.2s",
               }}
               onMouseEnter={(e) => {
@@ -608,7 +579,7 @@ export const HeroServices = ({ countries, countriesLoading, setPage, fetchCountr
         <div style={{
           width: "1px",
           height: "24px",
-          background: "linear-gradient(to bottom, rgba(251,241,228,0.3), transparent)",
+          background: "rgba(251,241,228,0.35)",
         }} />
       </div>
     </section>

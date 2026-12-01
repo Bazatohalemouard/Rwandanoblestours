@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import LoadingSpinner from "../../components/Elements/LoadingSpinner";
 import { ContentContainer, Section, SectionTitle, SectionText, FileTitle } from "../../style/policies.styles";

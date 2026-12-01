@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ListingType {
+  TRIP
+  HOTEL
+  CAR_RENTAL
+  TRANSFER
+  OTHER
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+model Admin {
+  id           String          @id @default(cuid())
+  email        String          @unique
+  passwordHash String
+  createdAt    DateTime        @default(now())
+  resets       PasswordReset[]
+}
+
+model PasswordReset {
+  id        String    @id @default(cuid())
+  adminId   String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  admin     Admin     @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([adminId])
+}
+
+model Listing {
+  id         String      @id @default(cuid())
+  type       ListingType @default(TRIP)
+  service    String?
+  title      String
+  subtitle   String?
+  country    String      @default("")
+  price      Decimal     @default(0) @db.Decimal(10, 2)
+  currency   String      @default("USD")
+  duration   String?
+  groupSize  String?
+  difficulty String?
+  badge      String?
+  image      String?
+  gallery    String[]    @default([])
+  categories String[]    @default([])
+  highlights String[]    @default([])
+  itinerary  Json        @default("[]")
+  extra      Json?
+  rating     Float       @default(0)
+  reviews    Int         @default(0)
+  isActive   Boolean     @default(true)
+  createdAt  DateTime    @default(now())
+  bookings   Booking[]
+
+  @@index([type, isActive])
+  @@index([service, isActive])
+}
+
+model Booking {
+  id              String        @id @default(cuid())
+  reference       String        @unique
+  listingId       String?
+  name            String
+  email           String
+  phone           String?
+  nationality     String?
+  travelers       Int           @default(1)
+  startDate       DateTime?
+  accommodation   String?
+  dietaryNeeds    String?
+  specialRequests String?
+  status          BookingStatus @default(PENDING)
+  adminNote       String?
+  createdAt       DateTime      @default(now())
+  listing         Listing?      @relation(fields: [listingId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([listingId])
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([isRead, createdAt])
+}
