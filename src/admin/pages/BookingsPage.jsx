@@ -109,10 +109,10 @@ export default function BookingsPage() {
     }
   };
 
-  const deleteBooking = async () => {
-    if (!selected) return;
+  const deleteBooking = async (booking = selected) => {
+    if (!booking) return;
     const confirmed = window.confirm(
-      `Delete booking ${selected.reference}? This cannot be undone.`
+      `Delete booking ${booking.reference}? This cannot be undone.`
     );
     if (!confirmed) return;
 
@@ -120,10 +120,10 @@ export default function BookingsPage() {
     setError("");
     setSaved("");
     try {
-      await api.delete(`/api/admin/bookings/${selected.id}`);
-      setItems((current) => current.filter((item) => item.id !== selected.id));
+      await api.delete(`/api/admin/bookings/${booking.id}`);
+      setItems((current) => current.filter((item) => item.id !== booking.id));
       setMeta((current) => ({ ...current, total: Math.max(0, current.total - 1) }));
-      closeBooking();
+      if (selected?.id === booking.id) closeBooking();
       if (items.length === 1 && page > 1) {
         setPage((current) => current - 1);
       } else {
@@ -189,6 +189,7 @@ export default function BookingsPage() {
                     <th className="px-4 py-3 font-semibold">Start</th>
                     <th className="px-4 py-3 font-semibold">Status</th>
                     <th className="px-4 py-3 font-semibold">Created</th>
+                    <th className="px-4 py-3 text-right font-semibold">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-sand">
@@ -217,6 +218,21 @@ export default function BookingsPage() {
                       <td className="whitespace-nowrap px-4 py-3 text-xs text-muted">
                         {formatDateTime(booking.createdAt)}
                       </td>
+                      <td className="px-4 py-3 text-right">
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            deleteBooking(booking);
+                          }}
+                          disabled={deleting}
+                          aria-label={`Delete booking ${booking.reference}`}
+                          title="Delete booking"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted transition hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          <Trash2 size={16} aria-hidden="true" />
+                        </button>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -225,24 +241,37 @@ export default function BookingsPage() {
 
             <div className="divide-y divide-sand md:hidden">
               {items.map((booking) => (
-                <button
-                  key={booking.id}
-                  type="button"
-                  onClick={() => openBooking(booking)}
-                  className="block w-full p-4 text-left transition hover:bg-cream"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold text-brand">
-                      {booking.reference}
-                    </span>
-                    <StatusBadge status={booking.status} />
+                <div key={booking.id} className="flex items-stretch transition hover:bg-cream">
+                  <button
+                    type="button"
+                    onClick={() => openBooking(booking)}
+                    className="min-w-0 flex-1 p-4 text-left"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold text-brand">
+                        {booking.reference}
+                      </span>
+                      <StatusBadge status={booking.status} />
+                    </div>
+                    <p className="mt-2 font-semibold text-brand">{booking.name}</p>
+                    <p className="text-xs text-muted">{booking.email}</p>
+                    <p className="mt-1 text-xs text-muted">
+                      {booking.listing?.title || "General"} · {formatDate(booking.startDate)}
+                    </p>
+                  </button>
+                  <div className="flex items-center pr-3">
+                    <button
+                      type="button"
+                      onClick={() => deleteBooking(booking)}
+                      disabled={deleting}
+                      aria-label={`Delete booking ${booking.reference}`}
+                      title="Delete booking"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted transition hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <Trash2 size={17} aria-hidden="true" />
+                    </button>
                   </div>
-                  <p className="mt-2 font-semibold text-brand">{booking.name}</p>
-                  <p className="text-xs text-muted">{booking.email}</p>
-                  <p className="mt-1 text-xs text-muted">
-                    {booking.listing?.title || "General"} · {formatDate(booking.startDate)}
-                  </p>
-                </button>
+                </div>
               ))}
             </div>
 
@@ -260,7 +289,7 @@ export default function BookingsPage() {
           <div className="flex justify-end gap-2">
             <Button
               variant="danger"
-              onClick={deleteBooking}
+              onClick={() => deleteBooking(selected)}
               loading={deleting}
               disabled={saving}
               type="button"
