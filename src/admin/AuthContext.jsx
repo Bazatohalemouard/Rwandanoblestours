@@ -12,7 +12,7 @@ export function AdminAuthProvider({ children }) {
   const refresh = useCallback(async () => {
     try {
       const { data } = await api.get("/api/admin/me");
-      setAdmin(data.admin);
+      setAdmin(data?.admin ?? null);
     } catch {
       setAdmin(null);
     } finally {
@@ -34,6 +34,9 @@ export function AdminAuthProvider({ children }) {
 
   const login = useCallback(async (email, password) => {
     const { data } = await api.post("/api/admin/login", { email, password });
+    if (!data?.admin) {
+      throw new Error("Unexpected response from login endpoint.");
+    }
     setAdmin(data.admin);
     return data.admin;
   }, []);

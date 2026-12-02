@@ -14,17 +14,31 @@ const app = express();
 app.disable("x-powered-by");
 app.set("trust proxy", 1);
 
+function isOriginAllowed(origin, req) {
+  if (!origin) return true;
+  if (env.allowedOrigins.includes(origin)) return true;
+
+  const requestHost = req.get("x-forwarded-host") || req.get("host");
+  if (!requestHost) return false;
+
+  try {
+    return new URL(origin).host === requestHost;
+  } catch {
+    return false;
+  }
+}
+
 app.use(helmet());
-app.use(
+app.use((req, res, next) =>
   cors({
     origin(origin, callback) {
-      if (!origin || origin === env.frontendUrl) {
+      if (isOriginAllowed(origin, req)) {
         return callback(null, true);
       }
       return callback(Object.assign(new Error("Not allowed by CORS"), { status: 403 }));
     },
     credentials: true,
-  })
+  })(req, res, next)
 );
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: false, limit: "1mb" }));

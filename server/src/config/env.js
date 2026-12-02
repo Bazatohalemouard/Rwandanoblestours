@@ -18,14 +18,34 @@ function bool(value, fallback = false) {
 const nodeEnv = process.env.NODE_ENV || "development";
 
 function normalizeOrigin(url) {
-  return url.replace(/\/+$/, "");
+  return url.trim().replace(/\/+$/, "");
 }
+
+function buildAllowedOrigins() {
+  const configured = (process.env.FRONTEND_URL || "http://localhost:5173")
+    .split(",")
+    .map(normalizeOrigin)
+    .filter(Boolean);
+
+  const vercelHosts = [
+    process.env.VERCEL_URL,
+    process.env.VERCEL_BRANCH_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  ]
+    .filter(Boolean)
+    .map((host) => `https://${normalizeOrigin(host.replace(/^https?:\/\//, ""))}`);
+
+  return Array.from(new Set([...configured, ...vercelHosts]));
+}
+
+const allowedOrigins = buildAllowedOrigins();
 
 export const env = {
   nodeEnv,
   isProd: nodeEnv === "production",
   port: Number(process.env.PORT || 4000),
-  frontendUrl: normalizeOrigin(process.env.FRONTEND_URL || "http://localhost:5173"),
+  frontendUrl: allowedOrigins[0] || "http://localhost:5173",
+  allowedOrigins,
   databaseUrl: required("DATABASE_URL"),
   jwtSecret: required("JWT_SECRET"),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",

@@ -15,6 +15,7 @@ import PageTracking from "./utils/PageTracking";
 import { trackEvent } from "./utils/analytics";
 import { AdminAuthProvider } from "./admin/AuthContext";
 import { AdminGate } from "./admin/AdminGate";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 
 const AdminLayout = lazy(() => import("./admin/AdminLayout"));
 const AdminLoginPage = lazy(() => import("./admin/pages/LoginPage"));
@@ -99,39 +100,41 @@ export default function App() {
       <main>
         {!isAdmin ? <PageTracking /> : null}
         <AdminAuthProvider>
-          <Suspense fallback={<AdminFallback />}>
-            <Routes>
-              <Route path="/" element={<HomePage setPage={setPage} />} />
-              <Route path="/locations" element={<LocationsPage setPage={setPage} />} />
-              <Route path="/trips" element={<TripsPage setPage={setPage} />} />
-              <Route path="/trips/:tripId" element={<TripDetailsPage setPage={setPage} />} />
-              <Route path="/about" element={<AboutPage setPage={setPage} />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/services" element={<ServicesPage setPage={setPage} />} />
-              <Route path="/services/:slug" element={<ServiceDetailPage />} />
-              <Route path="/track" element={<TrackBookingPage />} />
+          <ErrorBoundary>
+            <Suspense fallback={<AdminFallback />}>
+              <Routes>
+                <Route path="/" element={<HomePage setPage={setPage} />} />
+                <Route path="/locations" element={<LocationsPage setPage={setPage} />} />
+                <Route path="/trips" element={<TripsPage setPage={setPage} />} />
+                <Route path="/trips/:tripId" element={<TripDetailsPage setPage={setPage} />} />
+                <Route path="/about" element={<AboutPage setPage={setPage} />} />
+                <Route path="/contact" element={<ContactPage />} />
+                <Route path="/services" element={<ServicesPage setPage={setPage} />} />
+                <Route path="/services/:slug" element={<ServiceDetailPage />} />
+                <Route path="/track" element={<TrackBookingPage />} />
 
-              <Route path="/admin/login" element={<AdminLoginPage />} />
-              <Route path="/admin/forgot-password" element={<AdminForgotPasswordPage />} />
-              <Route path="/admin/reset-password" element={<AdminResetPasswordPage />} />
-              <Route
-                path="/admin"
-                element={
-                  <AdminGate>
-                    <AdminLayout />
-                  </AdminGate>
-                }
-              >
-                <Route index element={<AdminDashboardPage />} />
-                <Route path="listings" element={<AdminListingsPage />} />
-                <Route path="bookings" element={<AdminBookingsPage />} />
-                <Route path="messages" element={<AdminMessagesPage />} />
-                <Route path="settings" element={<AdminSettingsPage />} />
-              </Route>
+                <Route path="/admin/login" element={<AdminLoginPage />} />
+                <Route path="/admin/forgot-password" element={<AdminForgotPasswordPage />} />
+                <Route path="/admin/reset-password" element={<AdminResetPasswordPage />} />
+                <Route
+                  path="/admin"
+                  element={
+                    <AdminGate>
+                      <AdminLayout />
+                    </AdminGate>
+                  }
+                >
+                  <Route index element={<AdminDashboardPage />} />
+                  <Route path="listings" element={<AdminListingsPage />} />
+                  <Route path="bookings" element={<AdminBookingsPage />} />
+                  <Route path="messages" element={<AdminMessagesPage />} />
+                  <Route path="settings" element={<AdminSettingsPage />} />
+                </Route>
 
-              <Route path="*" element={<HomePage setPage={setPage} />} />
-            </Routes>
-          </Suspense>
+                <Route path="*" element={<HomePage setPage={setPage} />} />
+              </Routes>
+            </Suspense>
+          </ErrorBoundary>
         </AdminAuthProvider>
       </main>
       {!isAdmin ? <Footer setPage={setPage} /> : null}

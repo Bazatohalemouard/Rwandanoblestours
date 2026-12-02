@@ -128,7 +128,7 @@ origin.
 ## Deploying to Vercel
 
 The repository is configured for a single Vercel project: Vite serves the
-frontend, and `api/[...path].js` runs the Express API as a Vercel Function.
+frontend, and `api/index.js` runs the Express API as a Vercel Function.
 Vercel supplies the public `*.vercel.app` URL; no custom domain is required.
 
 The API still requires a hosted PostgreSQL database. For a free preview, create

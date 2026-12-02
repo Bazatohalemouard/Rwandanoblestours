@@ -20,23 +20,27 @@ async function apiRequest(endpoint, options = {}) {
     ...options,
   });
 
-  let data = {};
+  let data;
 
   try {
     data = await response.json();
   } catch {
-    // Ignore empty responses
+    data = null;
   }
 
   if (!response.ok) {
     throw new Error(
-      data.error ||
-      data.message ||
+      data?.error ||
+      data?.message ||
       `Request failed (${response.status})`
     );
   }
 
-  return data;
+  if (data === null && response.status !== 204) {
+    throw new Error("Unexpected non-JSON response from server");
+  }
+
+  return data ?? {};
 }
 
 /**
