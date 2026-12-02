@@ -20,9 +20,10 @@ export const SITE = {
   name:    "Rwanda Noble Tours & Travel",
   url:     "https://www.imut-tours.com",
   phone:   "+250 788 608 794",
-  email:   "customer.supportrwandanoble.tours",
+  email:   "rwandanobletoursltd250@gmail.com",
   locale:  "en_RW",
   address: {
+    street:   "KN 67 Street, Kiyovu, Nyarugenge",
     country:  "RW",
     locality: "Kigali",
   },
@@ -38,6 +39,7 @@ export function buildProvider() {
     "email":     SITE.email,
     "address": {
       "@type":           "PostalAddress",
+      "streetAddress":   SITE.address.street,
       "addressCountry":  SITE.address.country,
       "addressLocality": SITE.address.locality,
     },
@@ -155,6 +157,7 @@ export function buildOrganizationSchema() {
     "email":      SITE.email,
     "address": {
       "@type":           "PostalAddress",
+      "streetAddress":   SITE.address.street,
       "addressCountry":  SITE.address.country,
       "addressLocality": SITE.address.locality,
     },

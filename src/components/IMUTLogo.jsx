@@ -3,14 +3,15 @@ import "../styles/IMUTLogo.css";
 
 export const IMUTLogo = ({ size = 40, light = false }) => (
   <img
-    src="/imut-logo.png"
-    alt="Rwanda Noble Tours"
+    src="/logo-rwanda-nobles.png"
+    alt="Rwanda Nobles Tours Ltd"
     className="imut-logo"
     data-light={light}
     style={{
       height: size,
-      width: "auto",
-      objectFit: "contain",
+      width: size,
+      objectFit: "cover",
+      borderRadius: "50%",
       display: "block",
       flexShrink: 0,
       marginTop: 5,

@@ -3,15 +3,44 @@ import { IMUTLogo } from "../components/IMUTLogo";
 import { colors } from "../theme/colors";
 import { trackEvent } from "../utils/analytics";
 import rwandaFlag from "../assets/flags/rwanda.png";
+import {
+  IconBrandFacebook,
+  IconBrandInstagram,
+  IconBrandYoutube,
+  IconBrandWhatsapp,
+} from "@tabler/icons-react";
 
 const offices = [
   {
     flag: rwandaFlag,
     city: "Kigali",
     country: "Rwanda",
-    address: "KK 35 Ave, Kigali",
+    address: "KN 67 Street, Kiyovu, Nyarugenge, Kigali, Rwanda",
     phone: "+250 788 608 794",
-    email: "customer.support@rwandanoble.tours",
+    email: "rwandanobletoursltd250@gmail.com",
+  },
+];
+
+const socials = [
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61597033894080&mibextid=ZbWKwL",
+    Icon: IconBrandFacebook,
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/rwandanobletoursltd?hvrq=MWh6bzN0azByeHlmZA==",
+    Icon: IconBrandInstagram,
+  },
+  {
+    label: "YouTube",
+    href: "https://youtube.com/@rwandanoblestoursltd?si=Oc8v7kR-4VDYrtme",
+    Icon: IconBrandYoutube,
+  },
+  {
+    label: "WhatsApp",
+    href: "https://wa.me/250788608794",
+    Icon: IconBrandWhatsapp,
   },
 ];
 
@@ -97,12 +126,6 @@ export const Footer = ({ setPage }) => (
             pages: ["services", "services", "services", "services", "services"],
             newTab: false,
           },
-          {
-            title: "Keep in touch",
-            links: ["Instagram", "WhatsApp"],
-            pages: ["https://www.instagram.com/imut_tours/", "https://wa.me/250788608794"],
-            newTab: true,
-          },
         ].map((col) => (
           <div key={col.title}>
             <h4
@@ -138,6 +161,71 @@ export const Footer = ({ setPage }) => (
             </ul>
           </div>
         ))}
+
+        <div>
+          <h4
+            style={{
+              fontSize: 11,
+              fontWeight: 700,
+              letterSpacing: "0.12em",
+              textTransform: "uppercase",
+              color: colors.goldLight,
+              margin: "0 0 10px",
+            }}
+          >
+            Follow us
+          </h4>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 4 }}>
+            {socials.map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                title={label}
+                onClick={() => trackEvent("Social", `Clicked ${label}`, "Footer section")}
+                style={{
+                  width: 42,
+                  height: 42,
+                  borderRadius: "50%",
+                  border: "1px solid rgba(255,255,255,0.22)",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "#fff",
+                  background: "rgba(255,255,255,0.06)",
+                  transition: "background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = colors.goldLight;
+                  e.currentTarget.style.borderColor = colors.goldLight;
+                  e.currentTarget.style.color = colors.jungle;
+                  e.currentTarget.style.transform = "translateY(-2px)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = "rgba(255,255,255,0.06)";
+                  e.currentTarget.style.borderColor = "rgba(255,255,255,0.22)";
+                  e.currentTarget.style.color = "#fff";
+                  e.currentTarget.style.transform = "translateY(0)";
+                }}
+              >
+                <Icon size={20} stroke={1.8} />
+              </a>
+            ))}
+          </div>
+          <p
+            style={{
+              color: "rgba(255,255,255,0.55)",
+              fontSize: 12.5,
+              lineHeight: 1.7,
+              margin: "14px 0 0",
+              maxWidth: 220,
+            }}
+          >
+            Follow our guides and see the places we visit.
+          </p>
+        </div>
       </div>
 
       <div

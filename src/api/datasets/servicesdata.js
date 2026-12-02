@@ -32,7 +32,7 @@ export const SERVICES_COPY = {
   contactCta: "Send us a message",
   contactAlt: "Or call us",
   phone: "+250 788 608 794",
-  email: "customer.support@rwandanoble.tours",
+  email: "rwandanobletoursltd250@gmail.com",
   whatsapp: "https://wa.me/250788608794",
 };
 

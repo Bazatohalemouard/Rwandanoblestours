@@ -78,9 +78,9 @@ export const ContactPage = () => {
       flag: rwandaFlag,
       city: "Kigali",
       country: "Rwanda",
-      address: "KK 35 Ave, Kigali",
+      address: "KN 67 Street, Kiyovu, Nyarugenge, Kigali, Rwanda",
       phone: "+250 788 608 794",
-      email: "customer.support@rwandanoble.tours",
+      email: "rwandanobletoursltd250@gmail.com",
     },
     // {
     //   flag: southSudanFlag,

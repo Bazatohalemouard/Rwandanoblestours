@@ -83,6 +83,17 @@ if (typeof document !== "undefined" && !document.getElementById("tours-hero-styl
   document.head.appendChild(tag);
 }
 
+// Real photography used in the homepage background slideshow.
+const HERO_SLIDES = [
+  "/images/giraffe-bg.jpg",
+  "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777731334/gorilla_3_vetgvl.png",
+  "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779015355/rhinos_brmlth.jpg",
+  "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1778223270/lake-kivu_hp35n8.jpg",
+  "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779014938/kigali_car_free_zone_iuljt2.jpg",
+  "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1778223117/nyungwe-chimps_rpeuoo.jpg",
+  "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80",
+];
+
 // ─── Abstract Background Elements ────────────────────────────────────────────
 
 /**
@@ -333,8 +344,20 @@ const ServiceCard = ({ service, index }) => {
 export const HeroServices = ({ setPage }) => {
   const [visibleServices, setVisibleServices] = useState(4);
   const [showAllMobile, setShowAllMobile] = useState(false);
+  const [slideIndex, setSlideIndex] = useState(0);
   const servicesRef = useRef(null);
   const isDesktop = window.innerWidth >= 1200;
+
+  // Crossfade the hero background through real photos of the places we guide.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+    const timer = window.setInterval(() => {
+      setSlideIndex((index) => (index + 1) % HERO_SLIDES.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   // Responsive service display logic
   useEffect(() => {
@@ -367,16 +390,26 @@ export const HeroServices = ({ setPage }) => {
       background: "#3A1C10",
       fontFamily: "'Inter', 'Segoe UI', sans-serif",
     }}>
-      {/* Background image */}
-      <div style={{
-        position: "absolute",
-        inset: 0,
-        backgroundImage: "url('/images/giraffe-bg.jpg')",
-        backgroundSize: "cover",
-        backgroundPosition: "center 30%",
-        backgroundRepeat: "no-repeat",
-        zIndex: 0,
-      }} />
+      {/* Background slideshow — real photos of the places we guide */}
+      {HERO_SLIDES.map((src, index) => (
+        <div
+          key={src}
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: 0,
+            backgroundImage: `url('${src}')`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+            opacity: index === slideIndex ? 1 : 0,
+            transform: index === slideIndex ? "scale(1.08)" : "scale(1)",
+            transition: "opacity 1.8s ease-in-out, transform 8s ease-out",
+            willChange: "opacity, transform",
+            zIndex: 0,
+          }}
+        />
+      ))}
 
       {/* Warm overlay */}
       <div style={{
