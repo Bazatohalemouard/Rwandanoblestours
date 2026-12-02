@@ -4,7 +4,9 @@ import tanzaniaFlag from "../assets/flags/tanzania.png";
 import kenyaFlag from "../assets/flags/kenya.png";
 import burundiFlag from "../assets/flags/burundi.png";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? "http://localhost:4000" : "");
 
 /**
  * Generic API request helper
