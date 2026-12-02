@@ -10,14 +10,14 @@ import PageHeader from "../components/PageHeader";
 
 const PHOTOS = {
   gorillas:
-    "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777731334/gorilla_3_vetgvl.png",
+    "/images/library/gorilla_3_vetgvl.png",
   kigali:
-    "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777731890/kigali_city_gvww9w.jpg",
+    "/images/library/kigali_city_gvww9w.jpg",
   nyungwe:
-    "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777731321/canopy_2_detqqd.jpg",
+    "/images/library/canopy_2_detqqd.jpg",
   akagera:
-    "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777731330/akagera_5_ivojur.jpg",
-  kivu: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777731332/kivu_boat_3_nscpws.png",
+    "/images/library/akagera_5_ivojur.jpg",
+  kivu: "/images/library/kivu_boat_3_nscpws.png",
 };
 
 const fallBack = (event) => {

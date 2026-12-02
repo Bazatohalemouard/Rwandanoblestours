@@ -14,7 +14,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Parks & Wildlife", "Eco-Parks"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777731334/gorilla_3_vetgvl.png",
+        image: "/images/library/gorilla_3_vetgvl.png",
         highlights: [
             "Gorilla trekking permit fully included",
             "Expert ORTPN-certified naturalist guide",
@@ -41,7 +41,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["City Tour", "Cultural & Heritage", "Historical"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779014938/kigali_car_free_zone_iuljt2.jpg",
+        image: "/images/library/kigali_car_free_zone_iuljt2.jpg",
         highlights: [
             "Kigali Genocide Memorial guided tour",
             "Inema Arts Centre & local artist studios",
@@ -67,7 +67,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Historical", "Cultural & Heritage", "Parks & Wildlife"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1778223347/rwanda-genocide-memorial_iboujz.jpg",
+        image: "/images/library/rwanda-genocide-memorial_iboujz.jpg",
         highlights: [
             "Kigali Genocide Memorial, guided reflection with a survivor",
             "Village homestay with a reconciliation cooperative",
@@ -96,7 +96,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Eco-Parks", "Parks & Wildlife"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1778223117/nyungwe-chimps_rpeuoo.jpg",
+        image: "/images/library/nyungwe-chimps_rpeuoo.jpg",
         highlights: [
             "Chimpanzee and colobus monkey tracking",
             "70-metre suspended canopy walkway",
@@ -124,7 +124,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Leisure", "Relax"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1778223270/lake-kivu_hp35n8.jpg",
+        image: "/images/library/lake-kivu_hp35n8.jpg",
         highlights: [
             "Scenic island boat tour on Lake Kivu",
             "Specialty coffee farm visit & cupping session",
@@ -151,7 +151,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Parks & Wildlife", "Eco-Parks"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779015355/rhinos_brmlth.jpg",
+        image: "/images/library/rhinos_brmlth.jpg",
         highlights: [
             "Game drives for the Big Five including reintroduced rhino",
             "Guided boat safari on Lake Ihema",
@@ -178,7 +178,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Parks & Wildlife", "Cultural & Heritage", "Historical"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779015497/bisoke_crater_lake_zwbt6p.jpg",
+        image: "/images/library/bisoke_crater_lake_zwbt6p.jpg",
         highlights: [
             "Hike Bisoke or Karisimbi volcano crater",
             "Dian Fossey Tomb & Karisoke Research Centre",
@@ -206,7 +206,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Eco-Tourism", "Cultural & Heritage", "Adventure"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779016029/congo_nile_trail_yrtojs.jpg",
+        image: "/images/library/congo_nile_trail_yrtojs.jpg",
         highlights: [
             "Guided cycling along the scenic Congo Nile Trail",
             "Community exchange with lakeside fishing and farming villages",
@@ -235,7 +235,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Eco-Parks", "Cultural & Heritage", "Parks & Wildlife"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779016988/gorilla_scenic_o88uhp.png",
+        image: "/images/library/gorilla_scenic_o88uhp.png",
         highlights: [
             "Gorilla trekking experience in Volcanoes National Park",
             "Scenic Lake Kivu sunsets and panoramic hill viewpoints",
@@ -265,7 +265,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["City Tour", "Leisure", "Cultural & Heritage"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779017176/kigali_arts_gallery_vfjaja.jpg",
+        image: "/images/library/kigali_arts_gallery_vfjaja.jpg",
         highlights: [
             "Guided tour of Inema Arts Centre and independent galleries",
             "Kimironko market tour",
@@ -292,7 +292,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Leisure", "Parks & Wildlife", "Cultural & Heritage"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779017518/twin-lakes-rwanda_qgmujg.jpg",
+        image: "/images/library/twin-lakes-rwanda_qgmujg.jpg",
         highlights: [
             "Visit Twin Lakes: Lake Burera and Ruhondo",
             "Guided tea tour and tasting in Mulindi",
@@ -320,7 +320,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Eco-Parks", "Parks & Wildlife"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779017879/golden-monkey_kz0lxb.jpg",
+        image: "/images/library/golden-monkey_kz0lxb.jpg",
         highlights: [
             "Both gorilla and golden monkey permits included",
             "Expert primatologist guide for both treks",
@@ -348,7 +348,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Parks & Wildlife", "Cultural & Heritage", "Leisure"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779018007/akagera-boat-cruise_fznjvj.jpg",
+        image: "/images/library/akagera-boat-cruise_fznjvj.jpg",
         highlights: [
             "Golden monkey trek deep into Volcanoes National Park forest",
             "Akagera open-vehicle Big Five game drives, lion, rhino & elephant",
@@ -379,7 +379,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Eco-Parks", "City Tour", "Leisure"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1782244107/grey-crowned-cranes_sj2dlr.jpg",
+        image: "/images/library/grey-crowned-cranes_sj2dlr.jpg",
         highlights: [
             "Guided walk through Umusambi Village, sanctuary for rescued grey crowned cranes",
             "Cycling and birdwatching along Nyandungu Eco-Park's wetland trails",
@@ -405,7 +405,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["City Tour", "Leisure", "Cultural & Heritage"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1782244850/kigali-sunset_pw2uhi.jpg",
+        image: "/images/library/kigali-sunset_pw2uhi.jpg",
         highlights: [
             "Guided street food walk through Kimironko Market and neighborhood grills",
             "Coffee cupping session at a specialty Kigali coffee house",
@@ -431,7 +431,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Eco-Parks", "Parks & Wildlife"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1782245000/gishwati-golden-monkey_nmadme.jpg",
+        image: "/images/library/gishwati-golden-monkey_nmadme.jpg",
         highlights: [
             "Guided chimpanzee trekking permit in Gishwati Forest",
             "L'Hoest's and golden monkey spotting along forest trails",
@@ -458,7 +458,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Cultural & Heritage", "Historical", "Eco-Parks"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1782245201/buhanga_ecopark_vzg34s.jpg",
+        image: "/images/library/buhanga_ecopark_vzg34s.jpg",
         highlights: [
             "Guided walk through Buhanga Eco-Park's sacred coronation forest",
             "Visit to the Unity Tree and the kings' ceremonial cleansing spring",
@@ -485,7 +485,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Leisure", "Relax", "Eco-Tourism"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1782245381/karongi-island_a7za0o.jpg",
+        image: "/images/library/karongi-island_a7za0o.jpg",
         highlights: [
             "Boat tour to Lake Kivu's island chain, including a bat-colony island",
             "Fishing village visit at golden hour",
@@ -512,7 +512,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Cultural & Heritage", "Historical"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1782245533/Rwanda-Ethnographic-Museum-_lo2oct.jpg",
+        image: "/images/library/Rwanda-Ethnographic-Museum-_lo2oct.jpg",
         highlights: [
             "Guided tour of King's Palace Museum and the royal Inyambo cattle",
             "Ethnographic Museum visit in Huye",
@@ -539,7 +539,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Leisure", "Historical", "Cultural & Heritage"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1782245796/Lake-Muhazi_rywwyw.jpg",
+        image: "/images/library/Lake-Muhazi_rywwyw.jpg",
         highlights: [
             "Boat tour and birdwatching on Lake Muhazi",
             "Farm walk and lakeside lunch at Eagle View Farm, Gashora",
@@ -566,7 +566,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Cultural & Heritage", "Eco-Parks", "Parks & Wildlife", "Historical", "Leisure"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1782246134/umusambi-village_k4iikl.jpg",
+        image: "/images/library/umusambi-village_k4iikl.jpg",
         highlights: [
             "Nyandungu and Umusambi wetland mornings in Kigali",
             "Chimpanzee trekking in Gishwati-Mukura National Park",
@@ -601,7 +601,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Eco-Parks", "Leisure"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1782246349/nyandungu-ecopark_kfieyg.jpg",
+        image: "/images/library/nyandungu-ecopark_kfieyg.jpg",
         highlights: [
             "Pickup from any Convention Centre-area hotel within minutes of your last session",
             "Guided wetland walk through Nyandungu Eco-Park's papyrus marshes and birdlife",
@@ -626,7 +626,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Leisure"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1782650344/kigali-golf_v7vqg1.jpg",
+        image: "/images/library/kigali-golf_v7vqg1.jpg",
         highlights: [
             "Round of golf at Kigali Golf Resort & Villas, Rwanda's first 18-hole course",
             "Clubhouse lunch and lounge time for informal networking",
@@ -651,7 +651,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Parks & Wildlife"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777731334/gorilla_3_vetgvl.png",
+        image: "/images/library/gorilla_3_vetgvl.png",
         highlights: [
             "Confirmed mountain gorilla trekking permit and ranger briefing at Kinigi",
             "Same-day return to Kigali, no overnight stay required",
@@ -676,7 +676,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Parks & Wildlife", "Corporate & MICE"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1782650566/akagera-buffalo_gjmv0f.jpg",
+        image: "/images/library/akagera-buffalo_gjmv0f.jpg",
         highlights: [
             "Morning game drive through Akagera's savanna and lakeshore",
             "Boat safari on Lake Ihema among hippos and fish eagles",
@@ -701,7 +701,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Leisure"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1782245796/Lake-Muhazi_rywwyw.jpg",
+        image: "/images/library/Lake-Muhazi_rywwyw.jpg",
         highlights: [
             "Facilitated team-building exercises on private lakeside lawns",
             "Boat-based icebreaker session and birdwatching on Lake Muhazi",
@@ -726,7 +726,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["City Tour", "Cultural & Heritage"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1782658040/kigali-genocide-memorial_wu5a75.jpg",
+        image: "/images/library/kigali-genocide-memorial_wu5a75.jpg",
         highlights: [
             "Guided visit to the Kigali Genocide Memorial",
             "Kimironko Market walk for crafts, coffee and fabric",
@@ -751,7 +751,7 @@ const trips = [
         currency: "USD",
         country: "Rwanda",
         category: ["Leisure", "Relax"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1782658270/lake-kivu-rwanda_pap6xx.webp",
+        image: "/images/library/lake-kivu-rwanda_pap6xx.webp",
         highlights: [
             "Private transfer from Kigali to a Lake Kivu lodge in Rubavu or Karongi",
             "Full spa treatment and lakeside relaxation time",
@@ -780,7 +780,7 @@ const trips = [
         currency: "USD",
         country: "Uganda",
         category: ["Eco-Parks", "Parks & Wildlife"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777732709/bwindi_impenetrable_avezon.jpg",
+        image: "/images/library/bwindi_impenetrable_avezon.jpg",
         highlights: [
             "Two fully permitted gorilla treks in Bwindi",
             "Big Five game drives in Queen Elizabeth NP",
@@ -811,7 +811,7 @@ const trips = [
         currency: "USD",
         country: "Uganda",
         category: ["Parks & Wildlife", "Eco-Parks"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777732851/murchisson-falls_pdzfch.jpg",
+        image: "/images/library/murchisson-falls_pdzfch.jpg",
         highlights: [
             "Boat cruise to the base of Murchison Falls",
             "Hike to the falls summit for Nile panoramas",
@@ -840,7 +840,7 @@ const trips = [
         currency: "USD",
         country: "Uganda",
         category: ["Eco-Parks", "Parks & Wildlife"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779029553/bwindi-impenetrable_jplljz.jpg",
+        image: "/images/library/bwindi-impenetrable_jplljz.jpg",
         highlights: [
             "4-hour habituation experience permit (vs 1-hour standard)",
             "Accompany researchers observing gorilla behaviour",
@@ -868,7 +868,7 @@ const trips = [
         currency: "USD",
         country: "Uganda",
         category: ["Eco-Parks", "Parks & Wildlife"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777732911/kibale_forest_kqugft.jpg",
+        image: "/images/library/kibale_forest_kqugft.jpg",
         highlights: [
             "Chimpanzee tracking permit in Kibale NP",
             "Optional chimpanzee habituation experience",
@@ -896,7 +896,7 @@ const trips = [
         currency: "USD",
         country: "Uganda",
         category: ["Parks & Wildlife", "Eco-Parks"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777732605/queen_elizabeth_bssclm.jpg",
+        image: "/images/library/queen_elizabeth_bssclm.jpg",
         highlights: [
             "Ishasha tree-climbing lions",
             "Kazinga Channel boat cruise, massive hippo pods",
@@ -924,7 +924,7 @@ const trips = [
         currency: "USD",
         country: "Uganda",
         category: ["Historical", "Leisure", "City Tour"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779030216/jinja-boat-cruise_gonl8a.webp",
+        image: "/images/library/jinja-boat-cruise_gonl8a.webp",
         highlights: [
             "Boat ride to the Source of the Nile marker on Lake Victoria",
             "Class V white-water rafting on the Nile rapids",
@@ -952,7 +952,7 @@ const trips = [
         currency: "USD",
         country: "Uganda",
         category: ["Parks & Wildlife", "Eco-Parks", "Cultural & Heritage"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777733421/kidepo_park_n30wza.jpg",
+        image: "/images/library/kidepo_park_n30wza.jpg",
         highlights: [
             "Fly-in safari with very few other visitors",
             "Cheetah, caracal and bat-eared fox sightings",
@@ -981,7 +981,7 @@ const trips = [
         currency: "USD",
         country: "Uganda",
         category: ["Eco-Parks", "Parks & Wildlife"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779030951/uganda-bird-watching_uhdc6x.jpg",
+        image: "/images/library/uganda-bird-watching_uhdc6x.jpg",
         highlights: [
             "Shoebill stork search in Mabamba Swamp",
             "Birding in Bwindi, Albertine Rift endemics",
@@ -1016,7 +1016,7 @@ const trips = [
         currency: "USD",
         country: "Tanzania",
         category: ["Parks & Wildlife", "Eco-Parks"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1778223636/serengeti-migration_oj8mfp.jpg",
+        image: "/images/library/serengeti-migration_oj8mfp.jpg",
         highlights: [
             "Mara River wildebeest crossing viewpoints",
             "Ngorongoro Crater full-day game drive",
@@ -1048,7 +1048,7 @@ const trips = [
         currency: "USD",
         country: "Tanzania",
         category: ["Leisure", "Cultural & Heritage", "Historical", "Relax"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1778225333/stonetown-zanzibar_vixdcg.jpg",
+        image: "/images/library/stonetown-zanzibar_vixdcg.jpg",
         highlights: [
             "UNESCO Stone Town Swahili architecture walking tour",
             "Spice farm tour, cloves, vanilla, black pepper",
@@ -1078,7 +1078,7 @@ const trips = [
         currency: "USD",
         country: "Tanzania",
         category: ["Parks & Wildlife", "Historical", "Cultural & Heritage"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777734238/ngorongoro_crater_wfbhro.jpg",
+        image: "/images/library/ngorongoro_crater_wfbhro.jpg",
         highlights: [
             "Full-day game drive inside Ngorongoro Crater",
             "Olduvai Gorge archaeological site and museum",
@@ -1106,7 +1106,7 @@ const trips = [
         currency: "USD",
         country: "Tanzania",
         category: ["Historical", "Cultural & Heritage", "City Tour"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779037262/stone-town-slavery-trail_gtqbgh.jpg",
+        image: "/images/library/stone-town-slavery-trail_gtqbgh.jpg",
         highlights: [
             "Old Slave Market and Anglican Cathedral built on the site",
             "Palace Museum (Beit al-Sahel), sultan's royal chambers",
@@ -1133,7 +1133,7 @@ const trips = [
         currency: "USD",
         country: "Tanzania",
         category: ["City Tour", "Historical", "Cultural & Heritage"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779037919/dar-es-salaam_sghrgx.jpg",
+        image: "/images/library/dar-es-salaam_sghrgx.jpg",
         highlights: [
             "National Museum, home of Zinj skull (1.75m years old)",
             "Kariakoo Market, East Africa's most chaotic and colourful",
@@ -1163,7 +1163,7 @@ const trips = [
         currency: "USD",
         country: "Kenya",
         category: ["Parks & Wildlife", "Eco-Parks"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777735253/masai-mara_hbvgkj.jpg",
+        image: "/images/library/masai-mara_hbvgkj.jpg",
         highlights: [
             "Big Five guaranteed, lions, leopards, elephants, rhino & buffalo",
             "Dawn game drives into the golden-hour savanna",
@@ -1193,7 +1193,7 @@ const trips = [
         currency: "USD",
         country: "Kenya",
         category: ["Historical", "Cultural & Heritage", "City Tour"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779135432/mombasa-old-town_tw3wc0.webp",
+        image: "/images/library/mombasa-old-town_tw3wc0.webp",
         highlights: [
             "Fort Jesus, UNESCO World Heritage Site, Portuguese 1593",
             "Old Town carved Swahili door walking trail",
@@ -1223,7 +1223,7 @@ const trips = [
         currency: "USD",
         country: "Burundi",
         category: ["City Tour", "Cultural & Heritage", "Historical"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779286117/bujumbura-city_zrs59t.jpg",
+        image: "/images/library/bujumbura-city_zrs59t.jpg",
         highlights: [
             "Livingstone-Stanley Monument, iconic 1871 meeting site",
             "Gitega Royal Drum Sanctuary, UNESCO Intangible Heritage",
@@ -1250,7 +1250,7 @@ const trips = [
         currency: "USD",
         country: "Burundi",
         category: ["Eco-Parks", "Parks & Wildlife"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779287939/kibira-rainforest_hqdrhy.jpg",
+        image: "/images/library/kibira-rainforest_hqdrhy.jpg",
         highlights: [
             "Extended chimpanzee habituation tracking",
             "Olive baboon and Angolan colobus monkey encounters",
@@ -1278,7 +1278,7 @@ const trips = [
         currency: "USD",
         country: "Burundi",
         category: ["Parks & Wildlife", "Eco-Parks"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1778222613/rusizi-national-park_wpsiqs.jpg",
+        image: "/images/library/rusizi-national-park_wpsiqs.jpg",
         highlights: [
             "Flat-bottomed boat safari deep into hippo territory",
             "Sitatunga antelope tracking in papyrus wetlands",
@@ -1305,7 +1305,7 @@ const trips = [
         currency: "USD",
         country: "Burundi",
         category: ["Cultural & Heritage", "Historical"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1778222822/gishora_drums__1114946_pgk4kh.png",
+        image: "/images/library/gishora_drums__1114946_pgk4kh.png",
         highlights: [
             "Gishora Drum Sanctuary, sacred royal drums of Burundi",
             "National Museum of Gitega, Burundian art and royal artefacts",
@@ -1332,7 +1332,7 @@ const trips = [
         currency: "USD",
         country: "Burundi",
         category: ["Relax", "Leisure"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1778222766/bj-lake-side_kaaziq.jpg",
+        image: "/images/library/bj-lake-side_kaaziq.jpg",
         highlights: [
             "Private sandy coves with crystal freshwater swimming",
             "Sunrise yoga on the lakeside terrace",
@@ -1360,7 +1360,7 @@ const trips = [
         currency: "USD",
         country: "Burundi",
         category: ["Historical", "City Tour"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779288341/stanley-livingstone_dvtnx8.jpg",
+        image: "/images/library/stanley-livingstone_dvtnx8.jpg",
         highlights: [
             "Livingstone-Stanley Monument on the Rusizi plain",
             "Guided historical narrative of the 1871 encounter",
@@ -1389,7 +1389,7 @@ const trips = [
         currency: "USD",
         country: "South Sudan",
         category: ["Parks & Wildlife", "Eco-Parks"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779288869/boma-national-park_prr9rd.jpg",
+        image: "/images/library/boma-national-park_prr9rd.jpg",
         highlights: [
             "Second largest animal migration on Earth, virtually no crowds",
             "White-eared kob, tiang and Mongalla gazelle in the millions",
@@ -1419,7 +1419,7 @@ const trips = [
         currency: "USD",
         country: "South Sudan",
         category: ["City Tour", "Historical", "Cultural & Heritage"],
-        image: "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779289043/juba-city-ss_p35gki.webp",
+        image: "/images/library/juba-city-ss_p35gki.webp",
         highlights: [
             "John Garang Mausoleum, birthplace of South Sudan's independence",
             "Juba riverside market, the economic pulse of a young nation",

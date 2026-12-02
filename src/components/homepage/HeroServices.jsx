@@ -86,12 +86,12 @@ if (typeof document !== "undefined" && !document.getElementById("tours-hero-styl
 // Real photography used in the homepage background slideshow.
 const HERO_SLIDES = [
   "/images/giraffe-bg.jpg",
-  "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1777731334/gorilla_3_vetgvl.png",
-  "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779015355/rhinos_brmlth.jpg",
-  "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1778223270/lake-kivu_hp35n8.jpg",
-  "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1779014938/kigali_car_free_zone_iuljt2.jpg",
-  "https://res.cloudinary.com/dht699doy/image/upload/q_auto/f_auto/v1778223117/nyungwe-chimps_rpeuoo.jpg",
-  "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80",
+  "/images/library/gorilla_3_vetgvl.png",
+  "/images/library/rhinos_brmlth.jpg",
+  "/images/library/lake-kivu_hp35n8.jpg",
+  "/images/library/kigali_car_free_zone_iuljt2.jpg",
+  "/images/library/nyungwe-chimps_rpeuoo.jpg",
+  "/images/library/unsplash-photo-1566073771259-6a8506099945.jpg",
 ];
 
 // ─── Abstract Background Elements ────────────────────────────────────────────
