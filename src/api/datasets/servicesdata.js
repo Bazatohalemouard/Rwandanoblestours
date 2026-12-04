@@ -18,18 +18,18 @@ import {
 
 // ─── Page-level copy ─────────────────────────────────────────────────────────
 export const SERVICES_COPY = {
-  badge: "Trips, rides and rooms",
-  headline: "Everything you need",
-  headlineEm: "in one place.",
+  badge: "What we arrange",
+  headline: "The practical side",
+  headlineEm: "of your trip.",
   subheadline:
-    "Land at Kigali airport or set off from home. We arrange the guide, the car, the room and the paperwork, so you can spend your time watching gorillas in Volcanoes or driving the shore of Lake Kivu.",
+    "Cars, drivers, guides and rooms, arranged by a Kigali team that knows the roads. Tell us your dates and we will send one plan, with the price written down before you commit.",
   ctaLabel: "Get in touch",
   ctaSubtext: "We reply within one working day",
-  contactLabel: "Ready when you are",
-  contactHeadline: "Tell us what you have in mind",
+  contactLabel: "Start with a message",
+  contactHeadline: "Tell us your dates",
   contactBody:
-    "Give us your dates, your budget and the places you want to see. We will send back a simple plan with prices for the guides, transfers and rooms. No obligation, and no pushy follow-ups.",
-  contactCta: "Send us a message",
+    "Send your dates, how many are travelling and what you want to see. We will reply with a simple plan and a price. There is no deposit needed to ask, and no follow-up unless you want one.",
+  contactCta: "Email us",
   contactAlt: "Or call us",
   phone: "+250 788 608 794",
   email: "rwandanobletoursltd250@gmail.com",
@@ -45,6 +45,8 @@ export const SERVICES_LIST = [
     description:
       "We build the day around what you want to see. Track gorillas in Volcanoes, walk the canopy at Nyungwe, look for lions in Akagera or spend a slow afternoon on Lake Kivu. Join a small group or travel privately. We arrange the permits, the car and the guide, and you set the pace.",
     icon: IconTrekking,
+    image: "/images/library/gorilla_3_vetgvl.png",
+    cta: "See the trips",
     isPrimary: true,
     highlights: [
       "Private, small group and family trips",
@@ -62,6 +64,8 @@ export const SERVICES_LIST = [
     description:
       "Our cars are serviced and insured for city streets and upcountry roads. Take the wheel yourself, or ask for one of our drivers who knows the way. If you want to cross into Uganda or Tanzania, we arrange the permit.",
     icon: IconCarSuv,
+    image: "/images/fleet/land-cruiser-rwanda.jpg",
+    cta: "See the cars",
     isPrimary: false,
     highlights: [
       "Self-drive, on your own schedule",
@@ -79,6 +83,8 @@ export const SERVICES_LIST = [
     description:
       "Need a lift across Kigali, a drop at the airport or a ride to Musanze? We quote one price before you get in. There is no surge pricing and no surprise at the end. Message us on WhatsApp or by email and we will confirm your driver.",
     icon: IconCar,
+    image: "/images/fleet/kigali-taxis.jpg",
+    cta: "Book a ride",
     isPrimary: false,
     highlights: [
       "Rides around Kigali",
@@ -95,6 +101,8 @@ export const SERVICES_LIST = [
     description:
       "We book rooms in Kigali, by Lake Kivu, near Volcanoes and inside the parks. That can be a simple guesthouse or a lodge with a view over the savanna. Tell us your budget and we will find a bed that suits you.",
     icon: IconBuildingEstate,
+    image: "/images/library/lake-kivu_hp35n8.jpg",
+    cta: "See the stays",
     isPrimary: false,
     highlights: [
       "Lodges and larger hotels",
@@ -112,6 +120,8 @@ export const SERVICES_LIST = [
     description:
       "We follow your flight, so a driver is there when you land. We hold a sign with your name, help with your bags and drive you to your hotel in a clean car. Going home, we get you to the terminal with time to spare.",
     icon: IconBuildingAirport,
+    image: "/images/fleet/kigali-airport.jpg",
+    cta: "Book a transfer",
     isPrimary: false,
     highlights: [
       "Your name on a board at arrivals",
@@ -128,6 +138,8 @@ export const SERVICES_LIST = [
     description:
       "Entry rules change, and it helps to have someone check them for you. We tell you which visa to apply for, what documents to carry and what health rules apply. If anything changes before you fly, we will let you know.",
     icon: IconIdBadge2,
+    image: "/images/library/kigali_car_free_zone_iuljt2.jpg",
+    cta: "Ask about your visa",
     isPrimary: false,
     highlights: [
       "Tourist visa guidance",

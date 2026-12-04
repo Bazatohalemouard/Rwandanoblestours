@@ -17,7 +17,17 @@ import { trackEvent } from "../utils/analytics";
 const PLACEHOLDER = "/images/img_placeholder.png";
 
 const STYLES = `
-  @import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,700;0,800;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  .sdp-intro {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .sdp-intro { grid-template-columns: 1.4fr 1fr; gap: 40px; }
+  }
 
   .sdp-grid {
     display: grid;
@@ -29,6 +39,11 @@ const STYLES = `
   }
   @media (min-width: 1080px) {
     .sdp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .sdp-grid-single {
+    max-width: 380px;
+    margin: 0 auto;
+    grid-template-columns: 1fr;
   }
 
   .sdp-card {
@@ -298,7 +313,7 @@ function ListingCard({ listing, service, onBook }) {
         <h3
           style={{
             margin: "5px 0 6px",
-            fontFamily: "'Nunito', sans-serif",
+            fontFamily: "'Playfair Display', Georgia, serif",
             fontSize: 18,
             fontWeight: 800,
             lineHeight: 1.25,
@@ -381,7 +396,7 @@ function ListingCard({ listing, service, onBook }) {
             </span>
             <strong
               style={{
-                fontFamily: "'Nunito', sans-serif",
+                fontFamily: "'Playfair Display', Georgia, serif",
                 fontSize: 21,
                 color: colors.brand,
               }}
@@ -440,7 +455,7 @@ function EmptyState({ service, copy }) {
       <h2
         style={{
           margin: "0 0 10px",
-          fontFamily: "'Nunito', sans-serif",
+          fontFamily: "'Playfair Display', Georgia, serif",
           fontSize: "clamp(20px, 3vw, 26px)",
           color: colors.brand,
         }}
@@ -558,7 +573,7 @@ export default function ServiceDetailPage() {
         <h1
           style={{
             margin: 0,
-            fontFamily: "'Nunito', sans-serif",
+            fontFamily: "'Playfair Display', Georgia, serif",
             fontSize: 26,
             color: colors.brand,
           }}
@@ -618,14 +633,7 @@ export default function ServiceDetailPage() {
       <main style={{ fontFamily: "'DM Sans', 'Segoe UI', sans-serif" }}>
         <section style={{ background: colors.cream, padding: "40px 24px 8px" }}>
           <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-            <div
-              style={{
-                display: "grid",
-                gap: 24,
-                alignItems: "start",
-              }}
-              className="lg:grid-cols-[1.4fr_1fr]"
-            >
+            <div className="sdp-intro">
               <div>
                 <p
                   style={{
@@ -642,7 +650,7 @@ export default function ServiceDetailPage() {
                 <h2
                   style={{
                     margin: "0 0 14px",
-                    fontFamily: "'Nunito', sans-serif",
+                    fontFamily: "'Playfair Display', Georgia, serif",
                     fontSize: "clamp(24px, 4vw, 38px)",
                     fontWeight: 800,
                     lineHeight: 1.15,
@@ -729,7 +737,7 @@ export default function ServiceDetailPage() {
               <h2
                 style={{
                   margin: 0,
-                  fontFamily: "'Nunito', sans-serif",
+                  fontFamily: "'Playfair Display', Georgia, serif",
                   fontSize: "clamp(20px, 3vw, 28px)",
                   color: colors.brand,
                 }}
@@ -766,7 +774,7 @@ export default function ServiceDetailPage() {
             ) : listings.length === 0 ? (
               <EmptyState service={service} copy={copy} />
             ) : (
-              <div className="sdp-grid">
+              <div className={`sdp-grid${listings.length === 1 ? " sdp-grid-single" : ""}`}>
                 {listings.map((listing) => (
                   <ListingCard
                     key={listing.id}
@@ -799,7 +807,7 @@ export default function ServiceDetailPage() {
               <h2
                 style={{
                   margin: "0 0 8px",
-                  fontFamily: "'Nunito', sans-serif",
+                  fontFamily: "'Playfair Display', Georgia, serif",
                   fontSize: "clamp(20px, 3vw, 28px)",
                   color: "#fff",
                 }}

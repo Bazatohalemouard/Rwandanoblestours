@@ -239,9 +239,50 @@ export const Footer = ({ setPage }) => (
           gap: 12,
         }}
       >
-        <p style={{ color: "rgba(255,255,255,0.58)", fontSize: 12.5, lineHeight: 1.6, margin: 0 }}>
-          © 2026 Rwanda Noble Tours Ltd. All rights reserved.
-        </p>
+        <div>
+          <p style={{ color: "rgba(255,255,255,0.58)", fontSize: 12.5, lineHeight: 1.6, margin: 0 }}>
+            © 2026 Rwanda Noble Tours Ltd. All rights reserved.
+          </p>
+          <p style={{ color: "rgba(255,255,255,0.42)", fontSize: 11.5, lineHeight: 1.6, margin: "4px 0 0" }}>
+            Airport, taxi and safari vehicle photos by Hanay, Dave Proffer and Zameer Jivraj via{" "}
+            <a
+              href="https://commons.wikimedia.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "rgba(255,255,255,0.55)", textDecoration: "underline" }}
+            >
+              Wikimedia Commons
+            </a>{" "}
+            (
+            <a
+              href="https://creativecommons.org/licenses/by/2.0"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "rgba(255,255,255,0.55)", textDecoration: "underline" }}
+            >
+              CC BY 2.0
+            </a>
+            ,{" "}
+            <a
+              href="https://creativecommons.org/licenses/by-sa/3.0"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "rgba(255,255,255,0.55)", textDecoration: "underline" }}
+            >
+              CC BY-SA 3.0
+            </a>
+            ,{" "}
+            <a
+              href="https://creativecommons.org/licenses/by-sa/4.0"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "rgba(255,255,255,0.55)", textDecoration: "underline" }}
+            >
+              CC BY-SA 4.0
+            </a>
+            ).
+          </p>
+        </div>
         <button
           onClick={() => setPage("track", null, "Footer section")}
           style={{ ...linkStyle, minHeight: 44, color: "rgba(255,255,255,0.72)" }}
