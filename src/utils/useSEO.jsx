@@ -18,7 +18,7 @@ import { useEffect, useRef } from "react";
 // Single source of truth — update once, reflected everywhere.
 export const SITE = {
   name:    "Rwanda Noble Tours & Travel",
-  url:     "https://www.imut-tours.com",
+  url:     "https://rwandanoblestours.vercel.app",
   phone:   "+250 788 608 794",
   email:   "rwandanobletoursltd250@gmail.com",
   locale:  "en_RW",

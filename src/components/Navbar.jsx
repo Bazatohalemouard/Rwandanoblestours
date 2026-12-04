@@ -1,7 +1,7 @@
 // ─── Navigation ───────────────────────────────────────────────────────────────
 import PropTypes from "prop-types";
 import { useState, useEffect } from "react";
-import { IMUTLogo } from "../components/IMUTLogo";
+import { BrandLogo } from "../components/BrandLogo";
 import { colors } from "../theme/colors";
 
 const navItems = [
@@ -53,7 +53,7 @@ export const Navbar = ({ activePage, setPage }) => {
           onClick={() => { setPage("home"); setMenuOpen(false); }}
           style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}
         >
-          <IMUTLogo size={86} light={transparent} />
+          <BrandLogo size={86} light={transparent} />
         </button>
 
         {/* Desktop links */}

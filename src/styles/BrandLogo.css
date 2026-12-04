@@ -1,10 +1,10 @@
-.imut-logo {
+.brand-logo {
   position: relative;
 }
 
 /* Mobile screens only */
 @media (max-width: 767px) {
-  .imut-logo {
+  .brand-logo {
     left: -10px;
   }
 }

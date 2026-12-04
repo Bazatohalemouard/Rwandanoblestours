@@ -57,13 +57,13 @@ export const SERVICES = [
 
 // ─── Hero copy ────────────────────────────────────────────────────────────────
 export const HERO_COPY = {
-  badge: "Based in Kigali. Guiding East Africa.",
-  headline: "Come for the gorillas.",
-  headlineEm: "Stay for the people.",
+  badge: "Car rental, transport and tours in Kigali.",
+  headline: "Rent a car. Book a driver.",
+  headlineEm: "Explore Rwanda.",
   subheadline:
-    "We live here and we guide here. We know the trail up to the gorillas in Volcanoes, the canopy walk at Nyungwe, the lions in Akagera and the slow days on Lake Kivu. Tell us your dates and we will sort the rest.",
+    "Private cars, airport transfers and trusted drivers in Kigali, plus guided tours and safaris across Rwanda and East Africa. Tell us your dates and we will handle the road.",
   servicesLabel: "What we do",
   destinationsLabel: "Where to next?",
-  ctaPrimary: "See our trips",
+  ctaPrimary: "Explore our services",
   ctaSecondary: "Our services",
 };

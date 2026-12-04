@@ -23,7 +23,7 @@ export const HomePage = ({ setPage }) => {
   const [countriesLoading, setCountriesLoading] = useState(true);
   useSEO({
     title: "Home | Rwanda Noble Tours & Travel",
-    description: "Guided gorilla treks, safaris and city rides in Rwanda and East Africa. Based in Kigali, Rwanda Noble Tours arranges the guides, cars and rooms.",
+    description: "Car rental, airport transfers, private drivers and guided tours in Kigali and across Rwanda and East Africa. Rwanda Noble Tours arranges the car, the driver and the trip.",
     breadcrumbs: [
       { name: "Home", url: "/" },
     ],

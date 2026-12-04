@@ -52,13 +52,13 @@ export const AboutPage = ({ setPage }) => {
   useSEO({
     title: "About Us | Rwanda Noble Tours & Travel",
     description:
-      "Meet the Kigali team behind Rwanda Noble Tours. We guide gorilla treks in Volcanoes, game drives in Akagera and forest walks in Nyungwe.",
+      "Meet the Kigali team behind Rwanda Noble Tours. We rent private cars, run airport transfers and guide tours across Rwanda and East Africa.",
     schemas: [
       buildOrganizationSchema(),
       buildWebPageSchema({
         name: "About Us",
         description:
-          "Meet the Kigali team behind Rwanda Noble Tours. We guide gorilla treks in Volcanoes, game drives in Akagera and forest walks in Nyungwe.",
+          "Meet the Kigali team behind Rwanda Noble Tours. We rent private cars, run airport transfers and guide tours across Rwanda and East Africa.",
         path: "/about",
       }),
     ],
@@ -174,7 +174,7 @@ export const AboutPage = ({ setPage }) => {
 
           <div style={{ order: 1 }}>
             <p style={labelStyle}>A little background</p>
-            <h2 style={headingStyle}>We started with luggage, not safaris</h2>
+            <h2 style={headingStyle}>We started on the road, not in an office</h2>
             <p
               style={{
                 color: colors.textMuted,
@@ -183,9 +183,9 @@ export const AboutPage = ({ setPage }) => {
                 margin: "0 0 16px",
               }}
             >
-              IMUT began as International Marathon United Technology, moving people and
-              equipment around East Africa. We learned the roads, the border crossings and
-              how to fix a problem at short notice.
+              Rwanda Noble Tours started in Kigali with a simple idea: reliable cars,
+              honest drivers and carefully planned journeys. We learned the roads, the
+              border crossings and how to solve a problem at short notice.
             </p>
             <p
               style={{
@@ -195,10 +195,10 @@ export const AboutPage = ({ setPage }) => {
                 margin: "0 0 24px",
               }}
             >
-              Rwanda Noble Tours grew out of that work. We are based in Kigali. Our guides
-              lead treks to the gorillas in Volcanoes, walks through the canopy at Nyungwe,
-              drives among the lions in Akagera and quiet days on Lake Kivu. We also take
-              travellers to Uganda, Kenya, Tanzania, Burundi and South Sudan.
+              Today we rent private cars, provide airport transfers and drivers across
+              Kigali, and guide trips to the gorillas in Volcanoes, the canopy at Nyungwe,
+              the lions in Akagera and the quiet shores of Lake Kivu. We also arrange
+              travel to Uganda, Kenya, Tanzania, Burundi and South Sudan.
             </p>
             <button
               onClick={() => setPage("contact", null, "About Us Page")}

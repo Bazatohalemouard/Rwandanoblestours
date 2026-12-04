@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import { IMUTLogo } from "../components/IMUTLogo";
+import { BrandLogo } from "../components/BrandLogo";
 import { colors } from "../theme/colors";
 import { trackEvent } from "../utils/analytics";
 import rwandaFlag from "../assets/flags/rwanda.png";
@@ -76,7 +76,7 @@ export const Footer = ({ setPage }) => (
         }}
       >
         <div>
-          <IMUTLogo size={36} light />
+          <BrandLogo size={36} light />
           <p style={{ color: "rgba(255,255,255,0.68)", fontSize: 13.5, lineHeight: 1.7, margin: "14px 0 18px" }}>
             We live in Kigali and guide trips across Rwanda and its neighbours. Call us and a person will answer.
           </p>
@@ -240,7 +240,7 @@ export const Footer = ({ setPage }) => (
         }}
       >
         <p style={{ color: "rgba(255,255,255,0.58)", fontSize: 12.5, lineHeight: 1.6, margin: 0 }}>
-          © 2026 Rwanda Noble Tours. A division of International Marathon United Technology Rwanda Ltd.
+          © 2026 Rwanda Noble Tours Ltd. All rights reserved.
         </p>
         <button
           onClick={() => setPage("track", null, "Footer section")}

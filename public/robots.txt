@@ -1,5 +1,5 @@
 # ==============================================================
-# robots.txt — imut-tours.com
+# robots.txt — rwandanoblestours.vercel.app
 # Generated: 2026-06-02
 # Purpose: Control crawler access, protect non-public paths,
 #          maximise crawl budget on revenue-generating pages
@@ -244,7 +244,7 @@ Disallow: /logs/
 # Always declare your sitemap here — crawlers check this file
 # first and use it to discover all your URLs
 # ==============================================================
-Sitemap: https://imut-tours.com/sitemap.xml
+Sitemap: https://rwandanoblestours.vercel.app/sitemap.xml
 
 # ==============================================================
 # CRAWL DELAY (optional — remove if hosting is fast/scalable)

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import PropTypes from "prop-types";
-import { IconTrekking, IconChevronDown } from "@tabler/icons-react";
+import { IconCarSuv, IconChevronDown } from "@tabler/icons-react";
 import { SERVICES, HERO_COPY } from "../../api/datasets/herodata";
 
 const STYLES = `
@@ -85,13 +85,15 @@ if (typeof document !== "undefined" && !document.getElementById("tours-hero-styl
 
 // Real photography used in the homepage background slideshow.
 const HERO_SLIDES = [
-  "/images/giraffe-bg.jpg",
+  "/images/fleet/private-suv.jpg",
+  "/images/fleet/city-car.jpg",
+  "/images/fleet/sedan.jpg",
   "/images/library/gorilla_3_vetgvl.png",
-  "/images/library/rhinos_brmlth.jpg",
   "/images/library/lake-kivu_hp35n8.jpg",
+  "/images/library/rhinos_brmlth.jpg",
   "/images/library/kigali_car_free_zone_iuljt2.jpg",
   "/images/library/nyungwe-chimps_rpeuoo.jpg",
-  "/images/library/unsplash-photo-1566073771259-6a8506099945.jpg",
+  "/images/giraffe-bg.jpg",
 ];
 
 // ─── Abstract Background Elements ────────────────────────────────────────────
@@ -480,7 +482,7 @@ export const HeroServices = ({ setPage }) => {
         <div style={{ marginBottom: "clamp(28px, 5vh, 20px)" }}>
           <button
             type="button"
-            onClick={() => setPage("trips", null, "Hero section")}
+            onClick={() => setPage("services", null, "Hero section")}
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -508,7 +510,7 @@ export const HeroServices = ({ setPage }) => {
               e.currentTarget.style.boxShadow = "none";
             }}
           >
-            <IconTrekking aria-hidden="true" size={18} />
+            <IconCarSuv aria-hidden="true" size={18} />
             {HERO_COPY.ctaPrimary}
           </button>
         </div>

@@ -6,9 +6,18 @@ const emptyToNull = (value) =>
 const optionalString = (max = 500) =>
   z.preprocess(emptyToNull, z.string().trim().max(max).nullable().optional());
 
-const optionalUrl = z.preprocess(
+const imageUrlValue = z
+  .string()
+  .trim()
+  .max(2048)
+  .refine(
+    (value) => value.startsWith("/") || /^https?:\/\/\S+$/i.test(value),
+    "Must be a valid URL or a path starting with /"
+  );
+
+const optionalImageUrl = z.preprocess(
   emptyToNull,
-  z.string().trim().url("Must be a valid URL").max(2048).nullable().optional()
+  imageUrlValue.nullable().optional()
 );
 
 export const listingTypeSchema = z.enum([
@@ -46,8 +55,8 @@ export const listingCreateSchema = z.object({
   groupSize: optionalString(120),
   difficulty: optionalString(120),
   badge: optionalString(120),
-  image: optionalUrl,
-  gallery: z.array(z.string().trim().url().max(2048)).max(50).default([]),
+  image: optionalImageUrl,
+  gallery: z.array(imageUrlValue).max(50).default([]),
   categories: z.array(z.string().trim().min(1).max(100)).max(50).default([]),
   highlights: z.array(z.string().trim().min(1).max(500)).max(100).default([]),
   itinerary: z.array(itineraryDaySchema).max(100).default([]),

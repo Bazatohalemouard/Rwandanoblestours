@@ -1,11 +1,11 @@
 import PropTypes from "prop-types";
-import "../styles/IMUTLogo.css";
+import "../styles/BrandLogo.css";
 
-export const IMUTLogo = ({ size = 40, light = false }) => (
+export const BrandLogo = ({ size = 40, light = false }) => (
   <img
     src="/logo-rwanda-nobles.png"
-    alt="Rwanda Nobles Tours Ltd"
-    className="imut-logo"
+    alt="Rwanda Noble Tours Ltd logo"
+    className="brand-logo"
     data-light={light}
     style={{
       height: size,
@@ -19,7 +19,7 @@ export const IMUTLogo = ({ size = 40, light = false }) => (
   />
 );
 
-IMUTLogo.propTypes = {
+BrandLogo.propTypes = {
   size: PropTypes.number,
   light: PropTypes.bool,
 };

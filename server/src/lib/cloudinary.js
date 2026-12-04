@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { v2 as cloudinary } from "cloudinary";
 import { env } from "../config/env.js";
 
@@ -42,7 +43,14 @@ export async function uploadImage(buffer, folder = env.cloudinary.folder) {
 
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
-      { folder, resource_type: "image" },
+      {
+        folder,
+        resource_type: "image",
+        // Always create a fresh asset so an upload can never reuse an older
+        // image URL with the same filename.
+        public_id: `${Date.now()}-${randomUUID().slice(0, 8)}`,
+        overwrite: false,
+      },
       (error, result) => {
         if (error) return reject(error);
         resolve({ url: result.secure_url, publicId: result.public_id });

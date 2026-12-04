@@ -143,7 +143,9 @@ export function ListingForm({ open, listing, onClose, onSaved }) {
         urls.push(response.data.url);
       }
       setForm((current) => {
-        if (asCover) {
+        // Uploading as cover replaces the cover. Uploading to the gallery keeps
+        // the current cover, but a listing must never end up without one.
+        if (asCover || !current.image) {
           return {
             ...current,
             image: urls[0],
@@ -164,7 +166,11 @@ export function ListingForm({ open, listing, onClose, onSaved }) {
   const addGalleryUrl = () => {
     const url = galleryUrl.trim();
     if (!url) return;
-    setForm((current) => ({ ...current, gallery: [...current.gallery, url] }));
+    setForm((current) => {
+      // A pasted gallery URL should also become the cover when none is set.
+      if (!current.image) return { ...current, image: url };
+      return { ...current, gallery: [...current.gallery, url] };
+    });
     setGalleryUrl("");
   };
 
@@ -175,12 +181,23 @@ export function ListingForm({ open, listing, onClose, onSaved }) {
     }));
   };
 
+  const removeCover = () =>
+    setForm((current) => ({
+      ...current,
+      image: current.gallery[0] || "",
+      gallery: current.gallery.slice(1),
+    }));
+
   const setCover = (url) => set("image", url);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
 
+    if (uploading) {
+      setError("Please wait for the image upload to finish before saving.");
+      return;
+    }
     if (!form.title.trim()) {
       setError("Title is required.");
       return;
@@ -190,6 +207,7 @@ export function ListingForm({ open, listing, onClose, onSaved }) {
       return;
     }
 
+    const gallery = form.gallery.filter(Boolean);
     const payload = {
       type: form.type,
       service: trimOrNull(form.service),
@@ -202,8 +220,8 @@ export function ListingForm({ open, listing, onClose, onSaved }) {
       groupSize: trimOrNull(form.groupSize),
       difficulty: trimOrNull(form.difficulty),
       badge: trimOrNull(form.badge),
-      image: trimOrNull(form.image),
-      gallery: form.gallery.filter(Boolean),
+      image: trimOrNull(form.image) || gallery[0] || null,
+      gallery,
       categories: splitComma(form.categories),
       highlights: splitLines(form.highlights),
       itinerary:
@@ -256,8 +274,13 @@ export function ListingForm({ open, listing, onClose, onSaved }) {
           <Button variant="ghost" onClick={onClose} type="button">
             Cancel
           </Button>
-          <Button type="submit" form="listing-form" loading={saving}>
-            {listing ? "Save changes" : "Create listing"}
+          <Button
+            type="submit"
+            form="listing-form"
+            loading={saving}
+            disabled={saving || uploading}
+          >
+            {uploading ? "Uploading image…" : listing ? "Save changes" : "Create listing"}
           </Button>
         </div>
       }
@@ -462,14 +485,25 @@ export function ListingForm({ open, listing, onClose, onSaved }) {
 
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">Images</p>
+          <p className="mb-3 text-xs leading-relaxed text-muted">
+            The cover is the main photo shown on the website. If you add gallery images
+            without a cover, the first one becomes the cover automatically.
+          </p>
 
           <div className="rounded-xl border border-sand bg-white p-3">
             {form.image ? (
               <div className="relative mb-3 overflow-hidden rounded-lg">
-                <img src={form.image} alt="Cover" className="h-40 w-full object-cover" />
+                <img
+                  src={form.image}
+                  alt="Cover"
+                  className="h-40 w-full object-cover"
+                  onError={(event) => {
+                    event.currentTarget.src = "/images/img_placeholder.png";
+                  }}
+                />
                 <button
                   type="button"
-                  onClick={() => set("image", "")}
+                  onClick={removeCover}
                   className="absolute right-2 top-2 rounded-full bg-brand/80 p-1 text-white hover:bg-brand"
                   aria-label="Remove cover"
                 >
@@ -486,7 +520,7 @@ export function ListingForm({ open, listing, onClose, onSaved }) {
                 {uploading ? "Uploading…" : "Upload cover"}
                 <input
                   type="file"
-                  accept="image/*"
+                  accept="image/png,image/jpeg,image/webp,image/avif"
                   className="hidden"
                   disabled={uploading}
                   onChange={(event) => {
@@ -501,7 +535,7 @@ export function ListingForm({ open, listing, onClose, onSaved }) {
                 Add gallery images
                 <input
                   type="file"
-                  accept="image/*"
+                  accept="image/png,image/jpeg,image/webp,image/avif"
                   multiple
                   className="hidden"
                   disabled={uploading}
@@ -512,6 +546,12 @@ export function ListingForm({ open, listing, onClose, onSaved }) {
                 />
               </label>
             </div>
+
+            {uploading ? (
+              <p className="mt-2 text-xs font-medium text-gold" role="status">
+                Uploading your image. Keep this form open until it finishes.
+              </p>
+            ) : null}
 
             <div className="mt-3 flex gap-2">
               <Input
@@ -536,8 +576,15 @@ export function ListingForm({ open, listing, onClose, onSaved }) {
               <div className="mt-3 grid grid-cols-3 gap-2">
                 {form.gallery.map((url, index) => (
                   <div key={`${url}-${index}`} className="group relative overflow-hidden rounded-lg">
-                    <img src={url} alt="" className="h-20 w-full object-cover" />
-                    <div className="absolute inset-0 flex items-center justify-center gap-1 bg-brand/60 opacity-0 transition group-hover:opacity-100">
+                    <img
+                      src={url}
+                      alt=""
+                      className="h-20 w-full object-cover"
+                      onError={(event) => {
+                        event.currentTarget.src = "/images/img_placeholder.png";
+                      }}
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center gap-1 bg-brand/60 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100">
                       <button
                         type="button"
                         onClick={() => setCover(url)}

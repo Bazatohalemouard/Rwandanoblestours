@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   ============================================================
-  SITEMAP.XML — imut-tours.com
+  SITEMAP.XML — rwandanoblestours.vercel.app
   Generated: 2026-06-02
   Coverage: Rwanda, Uganda, Kenya, Tanzania, Burundi, South Sudan
   Strategy: Priority + changefreq tuned for SEO & crawl budget
@@ -38,35 +38,35 @@
        ====================================================== -->
 
   <url>
-    <loc>https://imut-tours.com/</loc>
+    <loc>https://rwandanoblestours.vercel.app/</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://imut-tours.com/about</loc>
+    <loc>https://rwandanoblestours.vercel.app/about</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://imut-tours.com/contact</loc>
+    <loc>https://rwandanoblestours.vercel.app/contact</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://imut-tours.com/services</loc>
+    <loc>https://rwandanoblestours.vercel.app/services</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -78,45 +78,45 @@
        ====================================================== -->
 
   <url>
-    <loc>https://imut-tours.com/trips/1</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/1</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/2</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/2</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/5</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/5</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://imut-tours.com/trips/6</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/6</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://imut-tours.com/trips/7</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/7</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://imut-tours.com/trips/8</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/8</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://imut-tours.com/trips/11</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/11</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -128,7 +128,7 @@
        ====================================================== -->
 
   <url>
-    <loc>https://imut-tours.com/trips/1</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/1</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -136,7 +136,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/2</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/2</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -144,7 +144,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/3</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/3</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -152,7 +152,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/4</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/4</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -160,7 +160,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/5</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/5</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -168,7 +168,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/6</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/6</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -176,7 +176,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/7</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/7</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -184,7 +184,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/8</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/8</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -192,7 +192,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/9</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/9</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -200,7 +200,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/10</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/10</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -208,7 +208,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/11</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/11</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -216,7 +216,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/12</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/12</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -224,7 +224,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/13</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/13</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -232,7 +232,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/14</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/14</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -240,7 +240,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/15</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/15</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -248,7 +248,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/16</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/16</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -256,7 +256,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/17</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/17</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -264,7 +264,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/18</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/18</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -272,7 +272,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/19</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/19</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -280,7 +280,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/20</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/20</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -288,7 +288,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/21</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/21</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -296,7 +296,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/22</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/22</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -304,7 +304,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/23</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/23</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -312,7 +312,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/24</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/24</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -320,7 +320,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/25</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/25</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -328,7 +328,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/26</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/26</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -336,7 +336,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/27</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/27</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -344,7 +344,7 @@
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/28</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/28</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -356,35 +356,35 @@
        ====================================================== -->
 
   <url>
-    <loc>https://imut-tours.com/trips/2</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/2</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/201</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/201</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/202</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/202</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/203</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/203</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/206</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/206</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -395,14 +395,14 @@
        ====================================================== -->
 
   <url>
-    <loc>https://imut-tours.com/trips/7</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/7</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/8</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/8</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -413,28 +413,28 @@
        ====================================================== -->
 
   <url>
-    <loc>https://imut-tours.com/trips/5</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/5</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/6</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/6</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/13</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/13</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/501</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/501</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -445,28 +445,28 @@
        ====================================================== -->
 
   <url>
-    <loc>https://imut-tours.com/trips/11</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/11</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/1101</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/1101</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/1102</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/1102</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/1104</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/1104</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -477,14 +477,14 @@
        ====================================================== -->
 
   <url>
-    <loc>https://imut-tours.com/trips/1202</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/1202</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://imut-tours.com/trips/1203</loc>
+    <loc>https://rwandanoblestours.vercel.app/trips/1203</loc>
     <lastmod>2026-06-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
