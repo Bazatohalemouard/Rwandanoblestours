@@ -186,6 +186,10 @@ export default function ListingsPage() {
                                 alt=""
                                 className="h-full w-full object-cover"
                                 loading="lazy"
+                                onError={(event) => {
+                                  event.currentTarget.onerror = null;
+                                  event.currentTarget.src = "/images/img_placeholder.png";
+                                }}
                               />
                             ) : null}
                           </div>
@@ -265,7 +269,16 @@ export default function ListingsPage() {
                   <div className="flex gap-3">
                     <div className="h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-sand">
                       {listing.image ? (
-                        <img src={listing.image} alt="" className="h-full w-full object-cover" loading="lazy" />
+                        <img
+                          src={listing.image}
+                          alt=""
+                          className="h-full w-full object-cover"
+                          loading="lazy"
+                          onError={(event) => {
+                            event.currentTarget.onerror = null;
+                            event.currentTarget.src = "/images/img_placeholder.png";
+                          }}
+                        />
                       ) : null}
                     </div>
                     <div className="min-w-0 flex-1">

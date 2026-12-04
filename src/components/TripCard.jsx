@@ -469,6 +469,10 @@ export const TripCard = ({ trip }) => {
           loading="lazy"
           decoding="async"
           onLoad={() => setLoaded(true)}
+          onError={(event) => {
+            event.currentTarget.onerror = null;
+            event.currentTarget.src = "/images/img_placeholder.png";
+          }}
           className={`tc-image${loaded ? " is-loaded" : ""}`}
         />
         <div className="tc-image-scrim" aria-hidden="true" />

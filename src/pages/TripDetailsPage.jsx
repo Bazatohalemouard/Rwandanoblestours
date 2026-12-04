@@ -154,6 +154,11 @@ export const TripDetailsPage = ({ setPage }) => {
           src={trip.image}
           alt={trip.title}
           onLoad={() => setImgLoaded(true)}
+          onError={(event) => {
+            event.currentTarget.onerror = null;
+            event.currentTarget.src = "/images/img_placeholder.png";
+            setImgLoaded(true);
+          }}
           style={{
             position: "absolute", inset: 0, width: "100%", height: "100%",
             objectFit: "cover",
