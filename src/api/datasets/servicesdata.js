@@ -138,7 +138,7 @@ export const SERVICES_LIST = [
     description:
       "Entry rules change, and it helps to have someone check them for you. We tell you which visa to apply for, what documents to carry and what health rules apply. If anything changes before you fly, we will let you know.",
     icon: IconIdBadge2,
-    image: "/images/library/visa-passport.jpg",
+    image: "/images/library/visa-east-africa.jpg",
     cta: "Ask about your visa",
     isPrimary: false,
     highlights: [

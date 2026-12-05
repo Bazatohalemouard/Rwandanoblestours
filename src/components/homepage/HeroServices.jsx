@@ -94,7 +94,6 @@ const HERO_SLIDES = [
   "/images/fleet/private-suv.jpg",
   "/images/fleet/city-car.jpg",
   "/images/fleet/sedan.jpg",
-  "/images/fleet/kigali-taxis.jpg",
   "/images/library/unsplash-photo-1582719478250-c89cae4dc85b.jpg",
   "/images/library/unsplash-photo-1566073771259-6a8506099945.jpg",
   "/images/library/gorilla_3_vetgvl.png",
