@@ -101,7 +101,7 @@ export const SERVICES_LIST = [
     description:
       "We book rooms in Kigali, by Lake Kivu, near Volcanoes and inside the parks. That can be a simple guesthouse or a lodge with a view over the savanna. Tell us your budget and we will find a bed that suits you.",
     icon: IconBuildingEstate,
-    image: "/images/library/lake-kivu_hp35n8.jpg",
+    image: "/images/library/unsplash-photo-1582719478250-c89cae4dc85b.jpg",
     cta: "See the stays",
     isPrimary: false,
     highlights: [
@@ -138,7 +138,7 @@ export const SERVICES_LIST = [
     description:
       "Entry rules change, and it helps to have someone check them for you. We tell you which visa to apply for, what documents to carry and what health rules apply. If anything changes before you fly, we will let you know.",
     icon: IconIdBadge2,
-    image: "/images/library/kigali_car_free_zone_iuljt2.jpg",
+    image: "/images/library/visa-passport.jpg",
     cta: "Ask about your visa",
     isPrimary: false,
     highlights: [

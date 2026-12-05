@@ -1,5 +1,4 @@
 import PropTypes from "prop-types";
-import { Link } from "react-router-dom";
 import { BrandLogo } from "../components/BrandLogo";
 import { colors } from "../theme/colors";
 import { trackEvent } from "../utils/analytics";
@@ -232,19 +231,13 @@ export const Footer = ({ setPage }) => (
         <p style={{ color: "rgba(255,255,255,0.58)", fontSize: 12.5, lineHeight: 1.6, margin: 0 }}>
           © 2026 Rwanda Noble Tours Ltd. All rights reserved.
         </p>
-        <Link
-          to="/credits"
-          style={{
-            color: "rgba(255,255,255,0.58)",
-            fontSize: 12.5,
-            textDecoration: "none",
-            minHeight: 44,
-            display: "inline-flex",
-            alignItems: "center",
-          }}
+        <button
+          type="button"
+          onClick={() => setPage("track", null, "Footer section")}
+          style={{ ...linkStyle, minHeight: 44, color: "rgba(255,255,255,0.72)" }}
         >
-          Photo credits
-        </Link>
+          Check a booking
+        </button>
       </div>
     </div>
   </footer>

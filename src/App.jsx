@@ -11,7 +11,6 @@ import { TripDetailsPage } from "./pages/TripDetailsPage";
 import ServicesPage from "./pages/ServicesPage";
 import ServiceDetailPage from "./pages/ServiceDetailPage";
 import TrackBookingPage from "./pages/TrackBookingPage";
-import PhotoCreditsPage from "./pages/PhotoCreditsPage";
 import PageTracking from "./utils/PageTracking";
 import { trackEvent } from "./utils/analytics";
 import { AdminAuthProvider } from "./admin/AuthContext";
@@ -113,7 +112,6 @@ export default function App() {
                 <Route path="/services" element={<ServicesPage setPage={setPage} />} />
                 <Route path="/services/:slug" element={<ServiceDetailPage />} />
                 <Route path="/track" element={<TrackBookingPage />} />
-                <Route path="/credits" element={<PhotoCreditsPage />} />
 
                 <Route path="/admin/login" element={<AdminLoginPage />} />
                 <Route path="/admin/forgot-password" element={<AdminForgotPasswordPage />} />

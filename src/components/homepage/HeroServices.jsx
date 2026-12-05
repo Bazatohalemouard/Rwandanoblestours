@@ -87,17 +87,21 @@ if (typeof document !== "undefined" && !document.getElementById("tours-hero-styl
   document.head.appendChild(tag);
 }
 
-// Real photography used in the homepage background slideshow.
+// Real photography used in the homepage background slideshow: private cars,
+// hotels, safaris and places we visit.
 const HERO_SLIDES = [
   "/images/fleet/land-cruiser-rwanda.jpg",
+  "/images/fleet/private-suv.jpg",
+  "/images/fleet/city-car.jpg",
+  "/images/fleet/sedan.jpg",
   "/images/fleet/kigali-taxis.jpg",
-  "/images/fleet/kigali-airport.jpg",
+  "/images/library/unsplash-photo-1582719478250-c89cae4dc85b.jpg",
+  "/images/library/unsplash-photo-1566073771259-6a8506099945.jpg",
   "/images/library/gorilla_3_vetgvl.png",
+  "/images/library/akagera_5_ivojur.jpg",
+  "/images/library/kigali_city_gvww9w.jpg",
   "/images/library/lake-kivu_hp35n8.jpg",
-  "/images/library/rhinos_brmlth.jpg",
-  "/images/library/kigali_car_free_zone_iuljt2.jpg",
-  "/images/library/nyungwe-chimps_rpeuoo.jpg",
-  "/images/giraffe-bg.jpg",
+  "/images/library/twin-lakes-rwanda_qgmujg.jpg",
 ];
 
 // ─── Abstract Background Elements ────────────────────────────────────────────
