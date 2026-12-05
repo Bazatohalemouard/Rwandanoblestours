@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { Link } from "react-router-dom";
 import { BrandLogo } from "../components/BrandLogo";
 import { colors } from "../theme/colors";
 import { trackEvent } from "../utils/analytics";
@@ -104,7 +105,7 @@ export const Footer = ({ setPage }) => (
                 </a>
                 <a
                   href={`mailto:${office.email}`}
-                  style={{ color: "rgba(255,255,255,0.6)", fontSize: 13, lineHeight: 1.9, textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44, overflowWrap: "anywhere" }}
+                  style={{ color: "rgba(255,255,255,0.6)", fontSize: 12, lineHeight: 1.9, textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: 44, overflowWrap: "anywhere" }}
                 >
                   {office.email}
                 </a>
@@ -214,17 +215,6 @@ export const Footer = ({ setPage }) => (
               </a>
             ))}
           </div>
-          <p
-            style={{
-              color: "rgba(255,255,255,0.55)",
-              fontSize: 12.5,
-              lineHeight: 1.7,
-              margin: "14px 0 0",
-              maxWidth: 220,
-            }}
-          >
-            Follow our guides and see the places we visit.
-          </p>
         </div>
       </div>
 
@@ -239,56 +229,22 @@ export const Footer = ({ setPage }) => (
           gap: 12,
         }}
       >
-        <div>
-          <p style={{ color: "rgba(255,255,255,0.58)", fontSize: 12.5, lineHeight: 1.6, margin: 0 }}>
-            © 2026 Rwanda Noble Tours Ltd. All rights reserved.
-          </p>
-          <p style={{ color: "rgba(255,255,255,0.42)", fontSize: 11.5, lineHeight: 1.6, margin: "4px 0 0" }}>
-            Airport, taxi and safari vehicle photos by Hanay, Dave Proffer and Zameer Jivraj via{" "}
-            <a
-              href="https://commons.wikimedia.org"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "rgba(255,255,255,0.55)", textDecoration: "underline" }}
-            >
-              Wikimedia Commons
-            </a>{" "}
-            (
-            <a
-              href="https://creativecommons.org/licenses/by/2.0"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "rgba(255,255,255,0.55)", textDecoration: "underline" }}
-            >
-              CC BY 2.0
-            </a>
-            ,{" "}
-            <a
-              href="https://creativecommons.org/licenses/by-sa/3.0"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "rgba(255,255,255,0.55)", textDecoration: "underline" }}
-            >
-              CC BY-SA 3.0
-            </a>
-            ,{" "}
-            <a
-              href="https://creativecommons.org/licenses/by-sa/4.0"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "rgba(255,255,255,0.55)", textDecoration: "underline" }}
-            >
-              CC BY-SA 4.0
-            </a>
-            ).
-          </p>
-        </div>
-        <button
-          onClick={() => setPage("track", null, "Footer section")}
-          style={{ ...linkStyle, minHeight: 44, color: "rgba(255,255,255,0.72)" }}
+        <p style={{ color: "rgba(255,255,255,0.58)", fontSize: 12.5, lineHeight: 1.6, margin: 0 }}>
+          © 2026 Rwanda Noble Tours Ltd. All rights reserved.
+        </p>
+        <Link
+          to="/credits"
+          style={{
+            color: "rgba(255,255,255,0.58)",
+            fontSize: 12.5,
+            textDecoration: "none",
+            minHeight: 44,
+            display: "inline-flex",
+            alignItems: "center",
+          }}
         >
-          Check a booking
-        </button>
+          Photo credits
+        </Link>
       </div>
     </div>
   </footer>

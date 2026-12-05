@@ -42,6 +42,14 @@ model PasswordReset {
   @@index([adminId])
 }
 
+model UploadedImage {
+  id        String   @id @default(cuid())
+  mimeType  String
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now())
+}
+
 model Listing {
   id         String      @id @default(cuid())
   type       ListingType @default(TRIP)

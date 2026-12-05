@@ -1,6 +1,11 @@
 import { Router } from "express";
 import { prisma } from "../lib/prisma.js";
-import { createUploadSignature, uploadImage } from "../lib/cloudinary.js";
+import {
+  cloudinaryEnabled,
+  createUploadSignature,
+  uploadImage,
+} from "../lib/cloudinary.js";
+import { storeImage } from "../lib/imageStore.js";
 import { requireAuth } from "../middleware/auth.js";
 import { validate } from "../middleware/validate.js";
 import { uploadImageMiddleware } from "../middleware/upload.js";
@@ -25,11 +30,20 @@ router.post("/uploads", uploadImageMiddleware, async (req, res) => {
     return res.status(400).json({ error: "No image uploaded (field: image)" });
   }
 
-  const result = await uploadImage(req.file.buffer);
+  const result = cloudinaryEnabled
+    ? await uploadImage(req.file.buffer)
+    : await storeImage(req.file.buffer, req.file.mimetype);
+
   res.status(201).json(result);
 });
 
 router.post("/uploads/signature", (_req, res) => {
+  if (!cloudinaryEnabled) {
+    return res.status(503).json({
+      error: "Direct browser uploads need Cloudinary. Use /api/admin/uploads instead.",
+    });
+  }
+
   res.json(createUploadSignature());
 });
 

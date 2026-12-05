@@ -50,6 +50,9 @@ app.use(
     limit: 300,
     standardHeaders: "draft-7",
     legacyHeaders: false,
+    // Uploaded images are cached by the browser and should never be throttled,
+    // otherwise a gallery page can exhaust the limit for a shared IP.
+    skip: (req) => req.path.startsWith("/images/"),
     message: { error: "Too many requests. Try again later." },
   })
 );

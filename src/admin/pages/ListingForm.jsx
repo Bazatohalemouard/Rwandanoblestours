@@ -42,6 +42,51 @@ const trimOrNull = (value) => {
   return trimmed || null;
 };
 
+const MAX_UPLOAD_BYTES = 3.5 * 1024 * 1024;
+const MAX_IMAGE_EDGE = 1800;
+
+/**
+ * Resize and compress large phone photos before upload. Vercel caps request
+ * bodies at 4.5 MB, and most camera files are larger than that.
+ */
+async function prepareImage(file) {
+  if (!file.type.startsWith("image/") || file.type === "image/gif") return file;
+
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, MAX_IMAGE_EDGE / Math.max(bitmap.width, bitmap.height));
+    const shouldCompress = scale < 1 || file.size > MAX_UPLOAD_BYTES;
+
+    if (!shouldCompress) {
+      bitmap.close?.();
+      return file;
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+
+    const context = canvas.getContext("2d");
+    if (!context) {
+      bitmap.close?.();
+      return file;
+    }
+
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close?.();
+
+    const blob = await new Promise((resolve) =>
+      canvas.toBlob(resolve, "image/jpeg", 0.82)
+    );
+    if (!blob) return file;
+
+    const baseName = file.name.replace(/\.[^.]+$/, "") || "photo";
+    return new File([blob], `${baseName}.jpg`, { type: "image/jpeg" });
+  } catch {
+    return file;
+  }
+}
+
 function initialState(listing) {
   const extra = listing?.extra || {};
   const itinerary = Array.isArray(listing?.itinerary) && listing.itinerary.length
@@ -137,8 +182,9 @@ export function ListingForm({ open, listing, onClose, onSaved }) {
     try {
       const urls = [];
       for (const file of files) {
+        const prepared = await prepareImage(file);
         const data = new FormData();
-        data.append("image", file);
+        data.append("image", prepared);
         const response = await api.post("/api/admin/uploads", data);
         urls.push(response.data.url);
       }
@@ -156,7 +202,7 @@ export function ListingForm({ open, listing, onClose, onSaved }) {
       });
     } catch (requestError) {
       setError(
-        apiError(requestError, "Image upload failed. Check Cloudinary settings or paste a URL.")
+        apiError(requestError, "Image upload failed. Try a smaller photo or paste an image URL.")
       );
     } finally {
       setUploading(false);

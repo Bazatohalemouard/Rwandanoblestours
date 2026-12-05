@@ -14,20 +14,28 @@ import {
 
 export const SERVICES = [
   {
-    id: "tours",
-    name: "Tours & Safaris",
-    tagline: "Gorillas, game drives and good guides",
-    icon: IconTrekking,
-    isPrimary: false,
-    page: "tours",
-  },
-  {
     id: "car-rentals",
     name: "Car Rentals",
     tagline: "Your keys or our driver",
     icon: IconCarSuv,
     isPrimary: false,
     page: "car-rentals",
+  },
+  {
+    id: "hotels",
+    name: "Hotel Bookings",
+    tagline: "Beds from budget to five star",
+    icon: IconBuildingEstate,
+    isPrimary: false,
+    page: "hotels",
+  },
+  {
+    id: "tours",
+    name: "Tours & Safaris",
+    tagline: "Gorillas, game drives and good guides",
+    icon: IconTrekking,
+    isPrimary: false,
+    page: "tours",
   },
   {
     id: "airport-transfers",
@@ -45,14 +53,6 @@ export const SERVICES = [
     isPrimary: false,
     page: "taxi",
   },
-  {
-    id: "hotels",
-    name: "Hotel Bookings",
-    tagline: "Beds from budget to five star",
-    icon: IconBuildingEstate,
-    isPrimary: false,
-    page: "hotels",
-  },
 ];
 
 // ─── Hero copy ────────────────────────────────────────────────────────────────
@@ -66,4 +66,5 @@ export const HERO_COPY = {
   destinationsLabel: "Where to next?",
   ctaPrimary: "Explore our services",
   ctaSecondary: "Our services",
+  ctaHotel: "Book a hotel",
 };

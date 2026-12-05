@@ -1,7 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import PropTypes from "prop-types";
-import { IconCarSuv, IconChevronDown } from "@tabler/icons-react";
+import {
+  IconBuildingEstate,
+  IconCarSuv,
+  IconChevronDown,
+} from "@tabler/icons-react";
 import { SERVICES, HERO_COPY } from "../../api/datasets/herodata";
 
 const STYLES = `
@@ -85,9 +89,9 @@ if (typeof document !== "undefined" && !document.getElementById("tours-hero-styl
 
 // Real photography used in the homepage background slideshow.
 const HERO_SLIDES = [
-  "/images/fleet/private-suv.jpg",
-  "/images/fleet/city-car.jpg",
-  "/images/fleet/sedan.jpg",
+  "/images/fleet/land-cruiser-rwanda.jpg",
+  "/images/fleet/kigali-taxis.jpg",
+  "/images/fleet/kigali-airport.jpg",
   "/images/library/gorilla_3_vetgvl.png",
   "/images/library/lake-kivu_hp35n8.jpg",
   "/images/library/rhinos_brmlth.jpg",
@@ -344,6 +348,7 @@ const ServiceCard = ({ service, index }) => {
 // ─── Hero Section ─────────────────────────────────────────────────────────────
 
 export const HeroServices = ({ setPage }) => {
+  const navigate = useNavigate();
   const [visibleServices, setVisibleServices] = useState(4);
   const [showAllMobile, setShowAllMobile] = useState(false);
   const [slideIndex, setSlideIndex] = useState(0);
@@ -479,7 +484,14 @@ export const HeroServices = ({ setPage }) => {
         </div>
 
         {/* CTA - compact */}
-        <div style={{ marginBottom: "clamp(28px, 5vh, 20px)" }}>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "10px",
+            marginBottom: "clamp(28px, 5vh, 20px)",
+          }}
+        >
           <button
             type="button"
             onClick={() => setPage("services", null, "Hero section")}
@@ -496,7 +508,6 @@ export const HeroServices = ({ setPage }) => {
               fontWeight: 600,
               cursor: "pointer",
               fontFamily: "'Inter', sans-serif",
-
               transition: "all 0.2s",
               position: "relative",
               overflow: "hidden",
@@ -512,6 +523,37 @@ export const HeroServices = ({ setPage }) => {
           >
             <IconCarSuv aria-hidden="true" size={18} />
             {HERO_COPY.ctaPrimary}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate("/services/hotels")}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
+              background: "rgba(255,248,238,0.08)",
+              color: "#FFF8EE",
+              border: "1px solid rgba(255,248,238,0.45)",
+              padding: "clamp(10px, 2vh, 14px) clamp(20px, 4vw, 28px)",
+              borderRadius: "10px",
+              fontSize: "clamp(13px, 2vw, 15px)",
+              fontWeight: 600,
+              cursor: "pointer",
+              fontFamily: "'Inter', sans-serif",
+              transition: "all 0.2s",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = "rgba(255,248,238,0.16)";
+              e.currentTarget.style.transform = "translateY(-1px)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = "rgba(255,248,238,0.08)";
+              e.currentTarget.style.transform = "translateY(0)";
+            }}
+          >
+            <IconBuildingEstate aria-hidden="true" size={18} />
+            {HERO_COPY.ctaHotel}
           </button>
         </div>
 

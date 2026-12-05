@@ -23,6 +23,23 @@ const LEGACY_SERVICE_TYPES = {
   "airport-transfers": "TRANSFER",
 };
 
+// Images uploaded through the admin are stored in Postgres when Cloudinary is
+// not configured. They are served from here with a long-lived cache header.
+router.get("/images/:id", async (req, res) => {
+  const image = await prisma.uploadedImage.findUnique({
+    where: { id: req.params.id },
+    select: { mimeType: true, data: true },
+  });
+
+  if (!image) {
+    return res.status(404).json({ error: "Image not found" });
+  }
+
+  res.set("Content-Type", image.mimeType);
+  res.set("Cache-Control", "public, max-age=31536000, immutable");
+  res.send(Buffer.from(image.data));
+});
+
 router.get("/trips/", async (_req, res) => {
   const trips = await prisma.listing.findMany({
     where: { type: "TRIP", isActive: true },

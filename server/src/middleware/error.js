@@ -26,7 +26,7 @@ export function errorHandler(err, _req, res, _next) {
   }
 
   if (err?.code === "LIMIT_FILE_SIZE") {
-    return res.status(400).json({ error: "Image is too large (max 8 MB)" });
+    return res.status(400).json({ error: "Image is too large. Please choose a file under 4 MB." });
   }
 
   const status = Number(err?.status || err?.statusCode || 500);
