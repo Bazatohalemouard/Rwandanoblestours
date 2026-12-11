@@ -70,7 +70,7 @@ export const SERVICES_LIST = [
     highlights: [
       "Self-drive, on your own schedule",
       "Driver included if you prefer to sit back",
-      "Long drops between Kigali, Musanze and Kivu",
+      "Road trips and journeys across Rwanda",
       "4x4s for rough roads",
       "Minivans for groups",
       "Insurance and roadside help included",
